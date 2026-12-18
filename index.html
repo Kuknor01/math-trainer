@@ -3872,7 +3872,8 @@ function gWSeq9(L) {
     return { ready: !!(BASE && KEY && GROUP_CODE) };
   }
 
-  /* Регистрация/переименование ученика (upsert по группе + устройству). */
+  /* Регистрация/переименование ученика: сначала вставка,
+     при повторе (уже есть такая пара группа+устройство) — обновляем имя. */
   async function joinAs(name) {
     if (!BASE) throw new Error('TrainerSync не инициализирован');
     const id = await ensureId();
@@ -3883,11 +3884,21 @@ function gWSeq9(L) {
       device_id: deviceId(),
       name: String(name || 'Ученик').slice(0, 40)
     };
-    await api('/rest/v1/students?on_conflict=group_id,device_id', {
-      method: 'POST',
-      headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
-      body: JSON.stringify(row)
-    });
+    try {
+      await api('/rest/v1/students', {
+        method: 'POST',
+        headers: { 'Prefer': 'return=minimal' },
+        body: JSON.stringify(row)
+      });
+    } catch (e) {
+      const m = String(e && e.message || e);
+      if (m.indexOf('23505') < 0 && m.indexOf('duplicate key') < 0 && m.indexOf('409') < 0) throw e;
+      await api('/rest/v1/students?group_id=eq.' + encodeURIComponent(id) + '&device_id=eq.' + encodeURIComponent(deviceId()), {
+        method: 'PATCH',
+        headers: { 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ name: row.name })
+      });
+    }
     return deviceId();
   }
 
