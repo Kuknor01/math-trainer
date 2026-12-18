@@ -3927,6 +3927,14 @@ function gWSeq9(L) {
       ok: r.ok | 0,
       total: r.total | 0
     };
+    if (Array.isArray(r.details)) {
+      row.details = r.details.slice(0, 10).map(d => ({
+        q: String(d && d.q || '').slice(0, 200),
+        a: String(d && d.a || '').slice(0, 120),
+        ans: String(d && d.ans || '').slice(0, 60),
+        ok: !!(d && d.ok)
+      }));
+    }
     try {
       await api('/rest/v1/sessions', {
         method: 'POST',
@@ -3945,6 +3953,7 @@ function gWSeq9(L) {
 })();
 
 try { TrainerSync.init('https://sjoakovkupsoltjqzdwa.supabase.co', 'sb_publishable_vrpLqUhiwN6q_ArTE--CcQ_f8FlZrYl', localStorage.getItem('mtSyncCode') || 'XK3JMY'); } catch (e) {}
+var sessionLog = [];
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -4084,6 +4093,7 @@ function renderTopics() {
 
 function startSession(t, L) {
   topic = t; level = L || 1; isBoss = false; qNum = 0; okCount = 0; streak = 0;
+  sessionLog = [];
   $('playTopic').textContent = t.n + ' · уровень: ' + LVL[level-1];
   $('summary').hidden = true;
   $('teacherPanel').hidden = true;
@@ -4099,6 +4109,7 @@ function startBoss() {
   let pool = TOPICS.filter(t => t.g === grade && [1,2,3].some(i => (best[t.id+'__L'+i] || 0) >= 1));
   if (pool.length < 3) pool = TOPICS.filter(t => t.g === grade);
   isBoss = true; topic = null; level = 1; qNum = 0; okCount = 0; streak = 0;
+  sessionLog = [];
   window.bossPool = pool;
   $('playTopic').textContent = '⚔ Встреча с боссом — микс тем';
   $('summary').hidden = true;
@@ -4191,7 +4202,7 @@ function showNext() {
 function finish() {
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
-  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g }); } catch (e) {} }
+  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g, details: sessionLog.slice(0, 10) }); } catch (e) {} }
   if (!isBoss) {
     const best = loadBest();
     const key = topic.id + '__L' + level;
@@ -4212,6 +4223,7 @@ function submit(userAnswer) {
   locked = true;
   stopTimer();
   const ok = cur.check ? cur.check(userAnswer) : ansEqual(cur.a, userAnswer);
+  try { sessionLog.push({ q: String(cur.q || '').slice(0,200), a: String(cur.a || '').slice(0,120), ans: String(userAnswer).slice(0,60), ok: !!ok }); } catch (e) {}
   markDot(qNum-1, ok);
   record(curTid, ok);
   if (ok) {
@@ -4789,6 +4801,7 @@ $('btnSkip').onclick = () => {
   if (locked) return;
   locked = true; stopTimer();
   streak = 0; markDot(qNum-1, false); record(curTid, false);
+  try { sessionLog.push({ q: String(cur.q || '').slice(0,200), a: String(cur.a || '').slice(0,120), ans: '—', ok: false }); } catch (e) {}
   $('feedback').className = 'feedback bad';
   $('feedback').textContent = cur.check ? 'Пропущено. Пример верного ответа: ' + cur.a : 'Пропущено. Правильный ответ: ' + cur.a;
   showSolution();
@@ -4804,6 +4817,7 @@ $('btnAgain').onclick = () => {
   $('qcard').hidden = false;
   $('summary').hidden = true;
   qNum = 0; okCount = 0; streak = 0;
+  sessionLog = [];
   nextQuestion();
 };
 
