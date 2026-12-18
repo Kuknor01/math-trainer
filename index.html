@@ -145,6 +145,122 @@
   .reflab { position: relative; z-index: 1; }
   .refcnt { display: inline-block; min-width: 20px; font-weight: 800; color: #b98f00; margin-right: 4px; }
   .refhint { color: #77736a; font-size: 14px; padding: 6px 0; }
+
+  /* ===== Дизайн v2: современное оформление (правки только визуала) ===== */
+  :root {
+    --ink: #23262f; --ink2: #5c6070; --sun: #ffc93c; --sun2: #ff9f1c;
+    --ok: #2f9e44; --bad: #e03131; --radius: 18px;
+    --shadow: 0 6px 20px rgba(35,38,47,.08);
+  }
+  body {
+    background:
+      radial-gradient(1100px 480px at 88% -8%, rgba(255,201,60,.20), transparent 60%),
+      radial-gradient(900px 420px at -12% 18%, rgba(76,110,245,.10), transparent 55%),
+      linear-gradient(180deg, #faf7ee 0%, #f1efe7 100%);
+    color: var(--ink);
+  }
+  .app { padding-top: 26px; }
+  header { margin-bottom: 22px; }
+  .logo {
+    width: 50px; height: 50px; border-radius: 15px; font-size: 26px;
+    background: linear-gradient(135deg, #ffd95c, #ffae1c);
+    box-shadow: 0 6px 16px rgba(255,160,20,.35);
+  }
+  h1 { font-size: 23px; letter-spacing: -.2px; }
+  .sub { color: var(--ink2); }
+
+  .grades button {
+    border: none; background: rgba(255,255,255,.9); color: var(--ink2);
+    border-radius: 999px; padding: 9px 16px;
+    box-shadow: 0 1px 4px rgba(35,38,47,.10);
+    transition: transform .12s, box-shadow .12s, background .12s;
+  }
+  .grades button:hover { transform: translateY(-1px); }
+  .grades button.active {
+    background: linear-gradient(135deg, #2a2d37, #171921); color: #ffd54d;
+    box-shadow: 0 4px 12px rgba(23,25,33,.28);
+  }
+
+  .toolbar .tool {
+    border: none; border-radius: 12px;
+    background: linear-gradient(135deg, #fff4cf, #ffe7a3); color: #7a5b00;
+    box-shadow: 0 2px 8px rgba(255,170,20,.18); transition: transform .12s, box-shadow .12s;
+  }
+  .toolbar .tool:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(255,170,20,.30); }
+  .toolbar .tool.grey { background: #eceae2; color: var(--ink2); box-shadow: none; }
+
+  .topics { gap: 12px; }
+  .topic {
+    border: none; border-radius: var(--radius); box-shadow: var(--shadow);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .topic:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(35,38,47,.14); }
+  .topic .tstars { color: #d99e00; }
+
+  .dot { width: 13px; height: 13px; background: #dcd7c8; transition: background .15s; }
+  .dot.cur { background: var(--sun); box-shadow: 0 0 0 4px rgba(255,201,60,.35); outline: none; }
+
+  .qcard {
+    border: none; border-radius: 22px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(35,38,47,.10); position: relative;
+  }
+  .qcard::before {
+    content: ''; position: absolute; left: 0; top: 0; right: 0; height: 5px;
+    background: linear-gradient(90deg, #ffd54d, #ff9f1c, #ffd54d);
+  }
+  .qtag { background: linear-gradient(135deg, #fff4cf, #ffe7a3); color: #7a5b00; }
+  .qtext { font-size: 22px; }
+
+  #answer {
+    border: 2px solid #e2ddd0; border-radius: 14px; background: #fbfaf6;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  #answer:focus { border-color: #ffc93c; box-shadow: 0 0 0 4px rgba(255,201,60,.25); background: #fff; }
+
+  .btn { border-radius: 14px; transition: transform .12s, box-shadow .12s, border-color .12s, background .12s; }
+  .btn:hover:not(:disabled) { transform: translateY(-1px); }
+  .btn-primary {
+    background: linear-gradient(135deg, #2a2d37, #171921); color: #ffd54d;
+    box-shadow: 0 5px 14px rgba(23,25,33,.28);
+  }
+  .btn-ghost { border: 1.5px solid #ddd8ca; background: #fff; }
+  .btn-ghost:hover { border-color: #ffc93c; background: #fffaf0; }
+
+  .timer { height: 8px; border-radius: 99px; background: #ece8db; }
+  .timer > div { background: linear-gradient(90deg, #ffd54d, #ff9f1c); transition: width .3s linear; }
+
+  .hintbox { background: #fff7dd; border: 1px solid #f2e3a4; border-radius: 14px; }
+  .solution { background: #ecf7ef; border: 1px solid #cfe7d3; border-radius: 14px; }
+
+  .overlay { background: rgba(24,26,33,.55); backdrop-filter: blur(4px); }
+  .authcard { border-radius: 22px; box-shadow: 0 24px 60px rgba(15,17,22,.35); }
+  .ainput { border: 2px solid #e2ddd0; border-radius: 12px; transition: border-color .15s, box-shadow .15s; }
+  .ainput:focus { border-color: #ffc93c; box-shadow: 0 0 0 4px rgba(255,201,60,.25); }
+
+  .teacher { border: none; border-radius: 20px; box-shadow: var(--shadow); }
+  .teacher tr:nth-child(odd) td { background: #faf9f4; }
+  .lvbtn { border-radius: 999px; border: none; background: #f1efe6; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .lvbtn:hover { background: #fff4cf; }
+  .refcard { border: none; border-radius: 16px; box-shadow: 0 3px 12px rgba(35,38,47,.07); }
+  .refclose { border-radius: 999px; }
+
+  @media (max-width: 480px) {
+    .qtext { font-size: 19px; }
+    .btn { padding: 12px 16px; }
+    .logo { width: 44px; height: 44px; font-size: 23px; }
+    h1 { font-size: 20px; }
+  }
+  #summary .btn { display: block; margin: 10px auto 0; max-width: 320px; }
+.qtabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+  .qtab { font-size: 13px; padding: 7px 14px; border-radius: 999px; border: none; background: #fff; color: #5c6070; font-weight: 700; font-family: inherit; cursor: pointer; box-shadow: 0 1px 4px rgba(35,38,47,.12); transition: .12s; }
+  .qtab:hover { transform: translateY(-1px); }
+  .qtab.active { background: linear-gradient(135deg,#2a2d37,#171921); color: #ffd54d; box-shadow: 0 4px 12px rgba(23,25,33,.28); }
+.qsvg { display: flex; justify-content: center; margin: 6px 0 2px; }
+  .qsvg svg { filter: drop-shadow(0 3px 6px rgba(35,38,47,.18)); }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.2; }
+  .frac .fnum { padding: 0 5px; border-bottom: 1.6px solid currentColor; }
+  .frac .fden { padding: 0 5px; }
+.anshint { font-size: 12.5px; color: #7a8095; margin: 8px 2px 0; }
 </style>
 </head>
 <body>
@@ -241,6 +357,7 @@
   </section>
 
   <div class="grades" id="grades"></div>
+  <div class="qtabs" id="qtabs"></div>
   <div class="topics" id="topics"></div>
 
   <section id="play" hidden>
@@ -250,16 +367,18 @@
         <span>Серия: <b id="stStreak">0</b></span>
         <span>Верно: <b id="stOk">0</b>/<b id="stTotal">10</b></span>
       </div>
-      <label class="mode"><input type="checkbox" id="speedMode"> На время (20 сек)</label>
+      <label class="mode"><input type="checkbox" id="speedMode"> На время (35 сек)</label>
     </div>
     <div class="dots" id="dots"></div>
     <div class="qcard" id="qcard">
       <div class="qtag" id="qtag" hidden></div>
       <div class="qtext" id="qtext"></div>
+      <div class="qsvg" id="qsvg" hidden></div>
       <div class="answer-row">
         <input id="answer" placeholder="Твой ответ" autocomplete="off">
         <button class="btn btn-primary" id="btnCheck">Проверить</button>
       </div>
+      <div class="anshint" id="anshint" hidden></div>
       <div class="feedback" id="feedback"></div>
       <div class="hintbox" id="hintbox" hidden></div>
       <div class="solution" id="solution" hidden>
@@ -278,6 +397,7 @@
       <div class="big" id="sumScore"></div>
       <p id="sumMsg"></p>
       <button class="btn btn-primary" id="btnAgain">Пройти ещё раз</button>
+      <button class="btn btn-ghost" id="btnNextLvl" hidden>Следующий уровень →</button>
     </div>
   </section>
 </div>
@@ -1155,16 +1275,50 @@ function gPropTask6(L) {
 }
 
 function gScale6(L) {
-  if (L <= 2) { const M = P(L === 1 ? [100,200,500,1000] : [200,500,1000,2000]), a = R(2,9);
+  const M1 = P(L === 1 ? [100,200,500,1000] : [200,500,1000,2000,5000]);
+  if (L <= 2) {
+    const t = R(1,3);
+    if (t === 1) { const M = M1, a = R(2,9);
+      return { q: `На карте с масштабом 1 : ${M} отрезок имеет длину ${a} см. Найдите реальное расстояние в метрах.`, a: a*M/100,
+        hint: `Реальное расстояние: ${a} × ${M} см. Переведи в метры: 1 м = 100 см.`,
+        sol: `${a} × ${M} = ${a*M} см = ${a*M/100} м` }; }
+    if (t === 2) { const M = M1, a = R(2,9), real = a*M/100;
+      return { q: `Реальное расстояние между точками — ${real} м. На карте с масштабом 1 : ${M} какова длина этого отрезка в сантиметрах?`, a: a,
+        hint: `Переведи метры в сантиметры и раздели на ${M}.`,
+        sol: `${real} м = ${real*100} см\n${real*100} : ${M} = ${a} см` }; }
+    { const M = M1, a = R(2,9), real = a*M/100;
+      return { q: `На карте отрезок длиной ${a} см соответствует реальному расстоянию ${real} м. Определите масштаб карты. В ответе укажите второе число масштаба (1 : ?).`, a: M,
+        hint: 'Реальное расстояние в сантиметрах разделить на длину отрезка на карте — во сколько раз карта меньше реальности.',
+        sol: `${real} м = ${real*100} см\n${real*100} : ${a} = ${M}\nМасштаб 1 : ${M}` }; }
+  }
+  const t = R(1,4);
+  if (t === 1) { const M = P([100,200,500,1000,2000,5000]), a = R(2,9);
     return { q: `На карте с масштабом 1 : ${M} отрезок имеет длину ${a} см. Найдите реальное расстояние в метрах.`, a: a*M/100,
       hint: `Реальное расстояние: ${a} × ${M} см. Переведи в метры: 1 м = 100 см.`,
       sol: `${a} × ${M} = ${a*M} см = ${a*M/100} м` }; }
-  const M = P([100,200,500,1000]), a = R(2,9), real = a*M/100;
-  return { q: `Реальное расстояние между точками — ${real} м. На карте с масштабом 1 : ${M} какова длина этого отрезка в сантиметрах?`, a: a,
-    hint: `Переведи метры в сантиметры и раздели на ${M}.`,
-    sol: `${real} м = ${real*100} см\n${real*100} : ${M} = ${a} см` };
+  if (t === 2) { const M = P([100,200,500,1000,2000]), a = R(2,9), real = a*M/100;
+    return { q: `Реальное расстояние между точками — ${real} м. На карте с масштабом 1 : ${M} какова длина этого отрезка в сантиметрах?`, a: a,
+      hint: `Переведи метры в сантиметры и раздели на ${M}.`,
+      sol: `${real} м = ${real*100} см\n${real*100} : ${M} = ${a} см` }; }
+  if (t === 3) {
+    if (R(1,2) === 1) { const M = P([100,200,500,1000,2000,5000]);
+      return { q: `Масштаб карты — 1 : ${M}. Сколько метров в 1 сантиметре этой карты?`, a: M/100,
+        hint: '1 см на карте = M см в реальности. Переведи сантиметры в метры.',
+        sol: `1 см на карте = ${M} см\n${M} см = ${M/100} м` }; }
+    const k = P([1,2,5,10,20,50,100]);
+    return { q: `На карте в 1 см — ${k} км. Каков численный масштаб? В ответе укажите второе число масштаба (1 : ?).`, a: k*100000,
+      hint: '1 км = 100 000 см. Умножь k на 100 000.',
+      sol: `${k} км = ${k*100000} см\nМасштаб 1 : ${k*100000}` };
+  }
+  if (R(1,2) === 1) { const M = P([100000,200000,500000,1000000]);
+    return { q: `Масштаб карты — 1 : ${M}. Сколько километров в 1 сантиметре этой карты?`, a: M/100000,
+      hint: '1 см на карте = M см в реальности. 1 км = 100 000 см.',
+      sol: `${M} см = ${M/100000} км` }; }
+  const k = P([10,25,50,100,200,500,1000]);
+  return { q: `На карте в 1 см — ${k} м. Каков численный масштаб? В ответе укажите второе число масштаба (1 : ?).`, a: k*100,
+    hint: '1 м = 100 см. Умножь k на 100.',
+    sol: `${k} м = ${k*100} см\nМасштаб 1 : ${k*100}` };
 }
-
 function gNegPow8(L) {
   if (L <= 2) { const a = R(L===1?2:2, L===1?4:9), b = R(1,3);
     return { q: `Вычислите: ${a}^−${b} = ? (ответ — дробь)`, a: frac(1, Math.pow(a,b)),
@@ -1228,7 +1382,7 @@ const TOPICS = [
   { g:2, id:'money2',    n:'Задачи с монетами',               gen:gMoney2 },
   { g:2, id:'chain2',    n:'Цепочки примеров',                gen:gChain2 },
   { g:2, id:'brackets2', n:'Скобки в примерах',               gen:gBrackets2 },
-  { g:3, id:'div3',      n:'Деление',                         gen:L=>Math.random()<0.5?gMulTable(L):gDiv(L) },
+  { g:3, id:'div3',      n:'Деление',                         gen:gDiv },
   { g:3, id:'order3',    n:'Порядок действий',                gen:gOrder },
   { g:3, id:'word3',     n:'Простые задачи',                  gen:gWord2 },
   { g:3, id:'rem3',      n:'Деление с остатком',              gen:gRem3 },
@@ -1392,7 +1546,7 @@ const TOPICS = [
   {id:'wtax9', n:'Задачи: налог и зарплата', g:9, gen:L=>gWTax9(L)},
 {id:'wtake1', n:'Задачи: сколько взяли', g:1, gen:L=>gWTake1(L)},
   {id:'wsplit1', n:'Задачи: раздали поровну', g:1, gen:L=>gWSplit1(L)},
-  {id:'count1', n:'Соседи числа', g:1, gen:L=>gCount1(L)},
+  {id:'count1', n:'Соседние числа', g:1, gen:L=>gCount1(L)},
   {id:'wbus2', n:'Задачи: в автобусе', g:2, gen:L=>gWBus2(L)},
   {id:'wday2', n:'Недели и дни', g:2, gen:L=>gWDay2(L)},
   {id:'htime2', n:'Половина часа и четверть часа', g:2, gen:L=>gHTime2(L)},
@@ -1421,7 +1575,7 @@ const TOPICS = [
 {id:'roman4', n:'Римские цифры', g:4, gen:L=>gRoman4(L)},
 {id:'eleven4', n:'Умножение на 11 и на 9', g:4, gen:L=>gEleven4(L)},
 {id:'divis5', n:'Признаки делимости на 2, 5 и 10', g:5, gen:L=>gDivis5(L)},
-{id:'todec5', n:'Дробь в десятичную', g:5, gen:L=>gToDec5(L)},
+{id:'todec5', n:'Перевод обыкновенной дроби в десятичную', g:5, gen:L=>gToDec5(L)},
 {id:'wunit5', n:'Задачи: цена за штуку', g:5, gen:L=>gWUnit5(L)},
 {id:'prime6', n:'Простые и составные числа', g:6, gen:L=>gPrime6(L)},
 {id:'wchain6', n:'Задачи: дважды подорожало', g:6, gen:L=>gWChain6(L)},
@@ -1429,8 +1583,34 @@ const TOPICS = [
 {id:'isos7', n:'Равнобедренный треугольник', g:7, gen:L=>gIsos7(L)},
 {id:'std8', n:'Стандартный вид числа', g:8, gen:L=>gStd8(L)},
 {id:'comb8', n:'Комбинаторика: правило умножения', g:8, gen:L=>gComb8(L)},
-{id:'wseq9', n:'Задачи: копилка', g:9, gen:L=>gWSeq9(L)}
+{id:'wseq9', n:'Задачи: копилка', g:9, gen:L=>gWSeq9(L)},
+{id:'invprop6', n:'Обратная пропорциональность', g:6, gen:L=>gInvProp6(L)},
+{id:'frexpr6',  n:'Выражения с дробями',          g:6, gen:L=>gFracExpr6(L)},
+{id:'fraceq6',  n:'Уравнения с дробями',          g:6, gen:L=>gFracEq6(L)},
+{id:'terms1',    n:'Компоненты действий',             g:1, gen:L=>gTerms1(L)},
+{id:'tab2b',     n:'Таблица умножения: ×4 и ×5',      g:2, gen:L=>gTab2b(L)},
+{id:'eq3',       n:'Простые уравнения',               g:3, gen:L=>gEq3(L)},
+{id:'dsum3',     n:'Деление суммы на число',          g:3, gen:L=>gDsum3(L)},
+{id:'round4',    n:'Округление чисел',                g:4, gen:L=>gRound4(L)},
+{id:'fml5',      n:'Формулы: путь, скорость, время',  g:5, gen:L=>gFml5(L)},
+{id:'mixedmul6', n:'Умножение смешанных чисел',       g:6, gen:L=>gMixedMul6(L)},
+{id:'monom7',    n:'Одночлены и многочлены',          g:7, gen:L=>gMonom7(L)},
+{id:'parab8',    n:'Функция y = x²',                  g:8, gen:L=>gParab8(L)},
+{id:'factorq9',  n:'Разложение трёхчлена',            g:9, gen:L=>gFactorQ9(L)}
 ];
+
+const QMAP = {
+count10:1,count20:3,missing:1,cmp1:1,diff1:1,wadd1:1,wcmp1:1,make1:1,seq1:2,tens1:2,triple1:2,bigger1:2,wlen1:4,group1:4,minof1:4,units1:4,wtake1:2,wsplit1:3,count1:3,wbuy1:3,shape1:4,terms1:2,
+add100:1,mul2:2,round2:1,money2:1,chain2:1,brackets2:1,wprice2:2,wtwo2:2,place2:1,addcol2:2,tab2:2,even2:2,sub20:3,wrow2:3,half2:3,len2:3,wpack2:3,wbus2:4,wday2:4,htime2:4,wlego2:4,wclock2:4,tab2b:3,
+div3:1,order3:1,word3:1,per3:1,rem3:1,time3:2,ratio3:2,wshare3:2,wmuldiv3:2,doli3:2,mmul3:2,eq3:2,wchange3:3,wtime3:3,area3:3,mass3:3,distr3:3,min3:3,wpair3:4,wmon3:4,mul1d3:4,wrows3:4,dday3:4,times3:4,dsum3:4,
+multi4:1,digits4:1,estimate:1,units4:1,compare4:1,round4:2,mul21:2,div2d:2,fracpart:2,numfrac4:2,fraccmp4:2,wparts4:2,motion4:3,wperf4:3,wopp4:3,wchase4:3,wtravel4:3,wage4:3,area4:4,wbus4:4,wpaint4:4,wcook4:4,wsp4:4,angkinds4:4,roman4:4,eleven4:4,
+shorten5:1,fracadd:1,fracsub5:1,fracint5:1,mixed5:1,decimals:2,decmul5:2,decdiv5:2,deccmp5:2,drnd5:2,todec5:2,fml5:3,divis5:3,sq5:3,percent5:3,wdec5:3,wdisc5:3,wton5:3,avg5:4,wsale5:4,wage5:4,wtrain5:4,wavspd5:4,wsave5:4,vol5:4,wfuel5:4,wunit5:4,
+gcdlcm:1,sortfrac:1,dineq:1,round6:1,prime6:1,wratio6:1,wpage6:1,fracexpr:2,prop6:2,proptask6:2,invprop6:2,wprice6:2,wpart6:2,mixedmul6:2,neg6:3,negcmp6:3,negmul6:3,negdiv6:3,brkneg6:3,negmix6:3,coord6:3,percentw:4,river6:4,scale6:4,abs6:4,wtemp6:4,wpipe6:4,wfreq6:4,wball6:4,wchain6:4,frexpr6:4,fraceq6:4,
+brackets7:1,poly7:1,pow7:1,wphys7:1,lineq:2,linfrac7:2,fsm:2,factor7:2,wageq7:2,wcons7:2,graph7:3,wfun7:3,wmix7:3,motion7:3,monom7:3,ang7:4,wsm7:4,wext7:4,para7:4,isos7:4,
+roots8:1,simpl8:1,negpow8:1,fsm8:1,idab8:1,quad8:2,wquad8:2,ineq8:2,wpct8:2,system8:3,pifagor:3,wpif8:3,wshadow8:3,area8:3,vol8:3,wtiles8:3,parab8:3,circle8:4,trig8:4,prob8:4,wtwo8:4,avgmed8:4,wrange8:4,std8:4,comb8:4,
+powsimp9:1,func9:1,quad9:1,wabs9:1,quadineq9:2,vertex9:2,viet9:2,wopt9:2,factorq9:2,progress:3,progn9:3,geoprog:3,wgrow9:3,wseq9:3,work9:4,mix9:4,spdavg9:4,compound9:4,wdiv9:4,wprob9:4,wbuysys9:4,wtariff9:4,wtax9:4,wteam9:4,wmode9:4
+};
+TOPICS.forEach(t => { t.q = QMAP[t.id] || 4; });
 
 // ===== Новая партия: текстовые задачи по классам =====
 
@@ -1714,14 +1894,25 @@ function gAddCol2(L) {
   return { q: `${a} + ${b} = ?`, a: a+b, hint: 'Складывай столбиком: единицы, десятки, сотни.', sol: `${a} + ${b} = ${a+b}` };
 }
 
+function pieSvg(k, n, label) {
+  let wedges = '';
+  for (let i = 0; i < n; i++) {
+    const a1 = -Math.PI/2 + i*2*Math.PI/n, a2 = a1 + 2*Math.PI/n;
+    const x1 = (50 + 40*Math.cos(a1)).toFixed(1), y1 = (50 + 40*Math.sin(a1)).toFixed(1);
+    const x2 = (50 + 40*Math.cos(a2)).toFixed(1), y2 = (50 + 40*Math.sin(a2)).toFixed(1);
+    wedges += '<path d="M50 50 L' + x1 + ' ' + y1 + ' A40 40 0 0 1 ' + x2 + ' ' + y2 + ' Z" fill="' + (i < k ? '#ffd54d' : '#e8eaf2') + '" stroke="#2a2d37" stroke-width="1.5"/>';
+  }
+  return '<svg class="doli-svg" viewBox="0 0 100 100" width="130" height="130" role="img" aria-label="' + label + '">' + wedges + '</svg>';
+}
+
 function gDoli3(L) {
   const l = L || 1;
   if (l === 1) { const n = R(2,10)*2;
-    return { q: `Найди половину числа ${n}.`, a: n/2, hint: 'Половина — это деление на 2.', sol: `${n} : 2 = ${n/2}` }; }
+    return { q: `Найди половину числа ${n}.`, a: n/2, svg: pieSvg(1, 2, 'Круг разделён на 2 части, одна закрашена'), hint: 'Половина — это деление на 2. На картинке закрашена половина круга.', sol: `${n} : 2 = ${n/2}` }; }
   if (l === 2) { const v = P([0,1]), n = v === 0 ? R(2,12)*3 : R(2,10)*4;
-    return v === 0 ? { q: `Найди треть числа ${n}.`, a: n/3, hint: 'Треть — деление на 3.', sol: `${n} : 3 = ${n/3}` } : { q: `Найди четверть числа ${n}.`, a: n/4, hint: 'Четверть — деление на 4.', sol: `${n} : 4 = ${n/4}` }; }
+    return v === 0 ? { q: `Найди треть числа ${n}.`, a: n/3, svg: pieSvg(1, 3, 'Круг разделён на 3 части, одна закрашена'), hint: 'Треть — деление на 3. На картинке закрашена треть круга.', sol: `${n} : 3 = ${n/3}` } : { q: `Найди четверть числа ${n}.`, a: n/4, svg: pieSvg(1, 4, 'Круг разделён на 4 части, одна закрашена'), hint: 'Четверть — деление на 4. На картинке закрашена четверть круга.', sol: `${n} : 4 = ${n/4}` }; }
   const n = R(2,12)*3;
-  return { q: `Сколько составляют две трети числа ${n}?`, a: n/3*2, hint: `Сначала треть: ${n} : 3. Потом удвой.`, sol: `1) ${n} : 3 = ${n/3}\n2) ${n/3} × 2 = ${n/3*2}` };
+  return { q: `Сколько составляют две трети числа ${n}?`, a: n/3*2, svg: pieSvg(2, 3, 'Круг разделён на 3 части, две закрашены'), hint: `Сначала треть: ${n} : 3. Потом удвой. На картинке закрашены две трети.`, sol: `1) ${n} : 3 = ${n/3}\n2) ${n/3} × 2 = ${n/3*2}` };
 }
 
 function gWChange3(L) {
@@ -3603,24 +3794,46 @@ function gDivis5(L) {
     sol: `На 5 делятся числа, оканчивающиеся на 0 или 5. Ноль запрещён условием — значит, □ = 5.` };
 }
 
+function fracHtml(n, d) {
+  return '<span class="frac"><span class="fnum">' + n + '</span><span class="fden">' + d + '</span></span>';
+}
+
+function fracify(s) {
+  s = String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const out = [];
+  s.split(/(\u0001[^\u0001]*\u0001|\u0001[^\u0001]*$|\(ответ[^)]*\))/g).forEach(seg => {
+    if (seg === undefined || seg === '') return;
+    if (seg.charAt(0) === '\u0001') { out.push(seg.replace(/\u0001/g, '')); return; }
+    if (seg.indexOf('(ответ') === 0) { out.push(seg); return; }
+    out.push(seg.replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b)));
+  });
+  return out.join('').replace(/\n/g, '<br>');
+}
+
 function gToDec5(L) {
   if (L === 1) {
     const [n, d] = P([[1, 2], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [7, 10], [3, 10], [9, 10]]);
-    return { q: `Запишите обыкновенную дробь ${n}/${d} в виде десятичной дроби.`, a: n / d,
+    return { q: `Запишите обыкновенную дробь ${n}/${d} в виде десятичной дроби.`,
+      qh: `Запишите обыкновенную дробь ${fracHtml(n, d)} в виде десятичной дроби.`, a: n / d,
       hint: 'Приведи знаменатель к 10 или 100.',
-      sol: `${n}/${d} = ${n * (100 / d)}/100 = ${String(n / d).replace('.', ',')}.` };
+      sol: `${n}/${d} = ${n * (100 / d)}/100 = ${String(n / d).replace('.', ',')}.`,
+      solH: `${fracHtml(n, d)} = ${fracHtml(n * (100 / d), 100)} = ${String(n / d).replace('.', ',')}.` };
   }
   if (L === 2) {
     const [d, k] = P([[20, 5], [25, 4], [50, 2], [8, 125]]), n = R(1, d - 1);
-    return { q: `Запишите дробь ${n}/${d} в виде десятичной дроби.`, a: n / d,
+    return { q: `Запишите дробь ${n}/${d} в виде десятичной дроби.`,
+      qh: `Запишите дробь ${fracHtml(n, d)} в виде десятичной дроби.`, a: n / d,
       hint: 'Умножь числитель и знаменатель так, чтобы знаменатель стал 10, 100 или 1000.',
-      sol: `${n}/${d} = ${n * k}/${d * k} = ${String(n / d).replace('.', ',')}.` };
+      sol: `${n}/${d} = ${n * k}/${d * k} = ${String(n / d).replace('.', ',')}.`,
+      solH: `${fracHtml(n, d)} = ${fracHtml(n * k, d * k)} = ${String(n / d).replace('.', ',')}.` };
   }
   const dec = P([0.25, 0.75, 0.2, 0.4, 0.6, 0.8, 0.35, 0.65, 0.85, 0.12, 0.48, 0.88]);
   const fracS = toFrac(dec);
-  return { q: `Запишите десятичную дробь ${String(dec).replace('.', ',')} в виде несократимой обыкновенной дроби (например, 3/4).`, a: fracS,
+  return { q: `Запишите десятичную дробь ${String(dec).replace('.', ',')} в виде несократимой обыкновенной дроби (например, 3/4).`,
+    qh: `Запишите десятичную дробь ${String(dec).replace('.', ',')} в виде несократимой обыкновенной дроби (например, ${fracHtml(3, 4)}).`, a: fracS,
     hint: 'Сначала запиши со знаменателем 100, потом сократи.',
-    sol: `${String(dec).replace('.', ',')} = ${Math.round(dec * 100)}/100 = ${fracS}.` };
+    sol: `${String(dec).replace('.', ',')} = ${Math.round(dec * 100)}/100 = ${fracS}.`,
+    solH: `${String(dec).replace('.', ',')} = ${fracHtml(Math.round(dec * 100), 100)} = ${fracHtml(fracS.split('/')[0], fracS.split('/')[1])}.` };
 }
 function toFrac(x) {
   const num = Math.round(x * 100), den = 100;
@@ -3956,6 +4169,417 @@ function gWSeq9(L) {
 
 try { TrainerSync.init('https://sjoakovkupsoltjqzdwa.supabase.co', 'sb_publishable_vrpLqUhiwN6q_ArTE--CcQ_f8FlZrYl', localStorage.getItem('mtSyncCode') || 'XK3JMY'); } catch (e) {}
 var sessionLog = [];
+
+function gInvProp6(L) {
+  const pl = (n, one, few, many) => {
+    const d10 = n % 10, d100 = n % 100;
+    if (d10 === 1 && d100 !== 11) return one;
+    if (d10 >= 2 && d10 <= 4 && (d100 < 10 || d100 > 20)) return few;
+    return many;
+  };
+  const K = L === 1 ? [2,6] : L === 2 ? [3,9] : [6,15];
+  const T = L === 1 ? [2,6] : L === 2 ? [3,9] : [4,12];
+  const pat = L === 1 ? R(1,2) : R(1,4);
+  for (let tries = 0; tries < 40; tries++) {
+    if (pat === 1) {
+      const k1 = R(K[0],K[1]), t1 = R(T[0],T[1]), S = k1*t1;
+      const ds = []; for (let d = 2; d <= 20; d++) if (S % d === 0 && d !== k1) ds.push(d);
+      if (!ds.length) continue;
+      const k2 = P(ds), t2 = S/k2;
+      return { q: `${k1} рабочих выполняют задание за ${t1} ${pl(t1,'день','дня','дней')}. За сколько дней это же задание выполнят ${k2} рабочих с той же производительностью?`, a: t2,
+        hint: 'Работа одна и та же: во сколько раз больше рабочих, во столько раз меньше дней.',
+        sol: `Вся работа: ${k1} × ${t1} = ${S} человеко-дней\n${S} : ${k2} = ${t2} ${pl(t2,'день','дня','дней')}` };
+    }
+    if (pat === 2) {
+      const v1 = R(4,12)*5, t1 = R(T[0],T[1]), S = v1*t1;
+      const ds = []; for (let d = 10; d <= 120; d += 5) if (S % d === 0 && d !== v1) ds.push(d);
+      if (!ds.length) continue;
+      const v2 = P(ds), t2 = S/v2;
+      return { q: `Автомобиль проезжает путь между городами за ${t1} ${pl(t1,'час','часа','часов')} со скоростью ${v1} км/ч. За сколько часов он проедет этот же путь со скоростью ${v2} км/ч?`, a: t2,
+        hint: 'Путь один и тот же: чем больше скорость, тем меньше время.',
+        sol: `Путь: ${v1} × ${t1} = ${S} км\n${S} : ${v2} = ${t2} ${pl(t2,'час','часа','часов')}` };
+    }
+    if (pat === 3) {
+      const p1 = R(2,8)*10, k1 = R(3,9), S = p1*k1;
+      const ds = []; for (let d = 10; d <= 120; d += 5) if (S % d === 0 && d !== p1) ds.push(d);
+      if (!ds.length) continue;
+      const p2 = P(ds), k2 = S/p2;
+      return { q: `На ${S} руб. купили ${k1} одинаковых блокнот${k1===3?'а':'ов'}. Сколько таких блокнотов можно купить на те же деньги, если цена блокнота станет ${p2} руб.?`, a: k2,
+        hint: 'Деньги те же: чем дороже блокнот, тем меньше их купят.',
+        sol: `Всего денег: ${p1} × ${k1} = ${S} руб.\n${S} : ${p2} = ${k2} блокнотов` };
+    }
+    const r1 = R(3,9), d1 = R(4,12), S = r1*d1;
+    const ds = []; for (let d = 2; d <= 12; d++) if (S % d === 0 && d !== r1) ds.push(d);
+    if (!ds.length) continue;
+    const r2 = P(ds), d2 = S/r2;
+    return { q: `Если расходовать по ${r1} кг крупы в день, её хватит на ${d1} ${pl(d1,'день','дня','дней')}. На сколько дней хватит этой крупы, если расходовать по ${r2} кг в день?`, a: d2,
+      hint: 'Крупы одно и то же количество: расход больше — дней меньше.',
+      sol: `Всего крупы: ${r1} × ${d1} = ${S} кг\n${S} : ${r2} = ${d2} ${pl(d2,'день','дня','дней')}` };
+  }
+  return { q: '4 рабочих выполняют задание за 6 дней. За сколько дней это же задание выполнят 8 рабочих с той же производительностью?', a: 3,
+    hint: 'Работа одна и та же: во сколько раз больше рабочих, во столько раз меньше дней.',
+    sol: 'Вся работа: 4 × 6 = 24 человеко-дня\n24 : 8 = 3 дня' };
+}
+
+function gFracExpr6(L) {
+  for (let tries = 0; tries < 120; tries++) {
+    const steps = L === 1 ? 2 : L === 2 ? R(3,4) : R(5,6);
+    let num = R(1,9), den = R(2,12);
+    let expr = `${num}/${den}`;
+    let compound = false;
+    const lines = [];
+    let ok = true;
+    for (let i = 0; i < steps; i++) {
+      let op = L <= 2 ? P(['+','-','+','+']) : P(['+','-','×','÷','+']);
+      let a, b;
+      if (op === '÷') { a = R(2,9); b = R(2,12); } else { a = R(1,9); b = R(2,12); }
+      if (op === '-' && num*b <= a*den) op = '+';
+      if (op === '×' && num*a > 200) op = '+';
+      if (op === '÷' && den*a > 150) op = '+';
+      if (op === '+' && num*b + a*den > 3000) { ok = false; break; }
+      const dops = op === '-' ? '−' : op;
+      const wrap = compound && (op === '×' || op === '÷');
+      expr = wrap ? `(${expr}) ${dops} ${a}/${b}` : `${expr} ${dops} ${a}/${b}`;
+      compound = true;
+      const pf = frac(num, den);
+      if (op === '+') { num = num*b + a*den; den = den*b; }
+      else if (op === '-') { num = num*b - a*den; den = den*b; }
+      else if (op === '×') { num = num*a; den = den*b; }
+      else { num = num*b; den = den*a; }
+      const g0 = gcd(Math.abs(num), den) || 1;
+      num /= g0; den /= g0;
+      if (den > 999 || num > 999) { ok = false; break; }
+      lines.push(`${i+1}) ${pf} ${dops} ${a}/${b} = ${frac(num, den)}`);
+    }
+    if (!ok || lines.length !== steps) continue;
+    const ans = frac(num, den);
+    return { q: `${expr} = ?${ans.includes('/') ? '  (ответ — дробь)' : ''}`, a: ans,
+      hint: L === 1 ? 'Приводи дроби к общему знаменателю и считай по очереди слева направо.' :
+            L === 2 ? 'Считай по действиям: сначала умножение и деление, потом сложение и вычитание.' :
+            'Считай по действиям слева направо; скобки расставлены, порядок однозначный.',
+      sol: lines.join('\n') };
+  }
+  return { q: 'Вычислите: 2/3 + 1/6 = ?  (ответ — дробь)', a: frac(5,6),
+    hint: 'Общий знаменатель — 6.', sol: '2/3 = 4/6\n4/6 + 1/6 = 5/6' };
+}
+
+function gFracEq6(L) {
+  const suf = s => s.includes('/') ? ' (ответ — дробь)' : '';
+  for (let tries = 0; tries < 80; tries++) {
+    if (L === 1) {
+      const t = R(1,3), a = R(1,9), b = R(2,12), xn = R(1,9), xd = R(2,12);
+      if (t === 1) {
+        const x = frac(xn, xd), f = frac(xn*b + a*xd, xd*b);
+        return { q: `Решите уравнение: x + ${a}/${b} = ${f}.${suf(x)} Найдите x.`, a: x,
+          hint: `Перенеси ${a}/${b} в правую часть со сменой знака.`,
+          sol: `x = ${f} − ${a}/${b}\nx = ${x}` };
+      }
+      if (t === 2) {
+        if (xn*b <= a*xd) continue;
+        const x = frac(xn, xd), f = frac(xn*b - a*xd, xd*b);
+        return { q: `Решите уравнение: x − ${a}/${b} = ${f}.${suf(x)} Найдите x.`, a: x,
+          hint: '−x переносится в правую часть, дробь — с плюсом.',
+          sol: `x = ${f} + ${a}/${b}\nx = ${x}` };
+      }
+      const c = R(1,9);
+      const x = frac(c*b, a);
+      return { q: `Решите уравнение: ${a}/${b} · x = ${c}.${suf(x)} Найдите x.`, a: x,
+        hint: `Деление на ${a}/${b} — это умножение на ${b}/${a}.`,
+        sol: `x = ${c} : ${a}/${b} = ${c} × ${b}/${a}\nx = ${x}` };
+    }
+    if (L === 2) {
+      const t = R(1,4);
+      if (t === 1) {
+        const a = R(2,6), bn = R(1,9), c = R(2,12);
+        const x = frac(a*bn, c);
+        return { q: `Решите уравнение: x : ${a} = ${bn}/${c}.${suf(x)} Найдите x.`, a: x,
+          hint: 'Чтобы найти делимое, частное умножь на делитель.',
+          sol: `x = ${bn}/${c} × ${a}\nx = ${x}` };
+      }
+      if (t === 2) {
+        const a = R(1,9), b = R(2,12), c = R(1,9), d = R(2,12);
+        const x = frac(c*b, a*d);
+        return { q: `Решите уравнение: x · ${a}/${b} = ${c}/${d}.${suf(x)} Найдите x.`, a: x,
+          hint: 'Дели произведение на известный множитель: умножай на перевёрнутую дробь.',
+          sol: `x = ${c}/${d} : ${a}/${b} = ${c}/${d} × ${b}/${a}\nx = ${x}` };
+      }
+      if (t === 3) {
+        const a = R(2,6), bn = R(1,9), c = R(2,12);
+        if (bn >= a*c) continue;
+        const x = frac(a*c - bn, c);
+        return { q: `Решите уравнение: ${a} − x = ${bn}/${c}.${suf(x)} Найдите x.`, a: x,
+          hint: `x = ${a} − ${bn}/${c}. Представь ${a} как дробь со знаменателем ${c}.`,
+          sol: `x = ${a*c}/${c} − ${bn}/${c}\nx = ${x}` };
+      }
+      const a = R(1,9), b = R(2,12), xn = R(1,9), xd = R(2,12);
+      const x = frac(xn, xd), f = frac(xn*b + a*xd, xd*b);
+      return { q: `Решите уравнение: ${a}/${b} · x = ${f}.${suf(x)} Найдите x.`, a: x,
+        hint: `x = ${f} : ${a}/${b} — умножь на перевёрнутую дробь.`,
+        sol: `x = ${f} : ${a}/${b} = ${f} × ${b}/${a}\nx = ${x}` };
+    }
+    const t = R(1,3);
+    if (t === 1) {
+      const a = R(1,9), b = R(2,12), c = R(1,9), d = R(2,12), xn = R(1,9), xd = R(2,12);
+      const yn = xn*d + c*xd, yd = xd*d;
+      const x = frac(xn, xd), y = frac(yn, yd), f = frac(yn*a, yd*b);
+      return { q: `Решите уравнение: (x + ${c}/${d}) · ${a}/${b} = ${f}.${suf(x)} Найдите x.`, a: x,
+        hint: 'Сначала найди скобку, затем вычти дробь.',
+        sol: `1) (x + ${c}/${d}) = ${f} : ${a}/${b} = ${y}\n2) x = ${y} − ${c}/${d} = ${x}` };
+    }
+    if (t === 2) {
+      const a = R(1,9), b = R(2,12), c = R(2,6), xn = R(1,9), xd = R(2,12);
+      const x = frac(xn, xd), d = frac((xn*b + a*xd)*c, xd*b);
+      return { q: `Решите уравнение: (x + ${a}/${b}) · ${c} = ${d}.${suf(x)} Найдите x.`, a: x,
+        hint: 'Сначала найди скобку, разделив правую часть на c.',
+        sol: `1) x + ${a}/${b} = ${d} : ${c} = ${frac(xn*b + a*xd, xd*b)}\n2) x = ${frac(xn*b + a*xd, xd*b)} − ${a}/${b} = ${x}` };
+    }
+    const a = R(1,9), b = R(2,12), c = R(2,6), xn = R(1,9), xd = R(2,12);
+    if (xn*b <= a*xd) continue;
+    const rn = xn*b - a*xd, rd = xd*b*c;
+    const x = frac(xn, xd), r = frac(rn, rd);
+    return { q: `Решите уравнение: (x − ${a}/${b}) : ${c} = ${r}.${suf(x)} Найдите x.`, a: x,
+      hint: 'Найди скобку: умножь правую часть на c.',
+      sol: `1) x − ${a}/${b} = ${r} × ${c} = ${frac(rn*c, rd)}\n2) x = ${frac(rn*c, rd)} + ${a}/${b} = ${x}` };
+  }
+  return { q: 'Решите уравнение: x + 1/2 = 2. Найдите x.', a: frac(3,2),
+    hint: 'Перенеси 1/2 вправо.', sol: 'x = 2 − 1/2 = 3/2' };
+}
+
+
+function gTerms1(L) {
+  if (L === 1) {
+    if (R(1,2) === 1) {
+      const a = R(2,9), b = R(2,9);
+      return { q: `Первое слагаемое ${a}, второе слагаемое ${b}. Чему равна сумма?`, a: a+b,
+        hint: 'Слагаемое + слагаемое = сумма.', sol: `${a} + ${b} = ${a+b}` };
+    }
+    const s = R(6,16), b = R(2,s-2);
+    return { q: `Сумма равна ${s}, второе слагаемое ${b}. Найди первое слагаемое.`, a: s-b,
+      hint: 'Чтобы найти слагаемое, из суммы вычитаем другое слагаемое.', sol: `${s} − ${b} = ${s-b}` };
+  }
+  if (L === 2) {
+    if (R(1,2) === 1) {
+      const a = R(6,15), b = R(2,a);
+      return { q: `Уменьшаемое ${a}, вычитаемое ${b}. Чему равна разность?`, a: a-b,
+        hint: 'Уменьшаемое − вычитаемое = разность.', sol: `${a} − ${b} = ${a-b}` };
+    }
+    const u = R(8,18), d = R(2,u-2);
+    return { q: `Уменьшаемое ${u}, разность ${u-d}. Чему равно вычитаемое?`, a: d,
+      hint: 'Чтобы найти вычитаемое, из уменьшаемого вычитаем разность.', sol: `${u} − ${u-d} = ${d}` };
+  }
+  const t = R(1,3);
+  if (t === 1) {
+    const a = R(10,30), b = R(3,29);
+    return { q: `Слагаемое ${a}, сумма ${a+b}. Найди второе слагаемое.`, a: b,
+      hint: 'Из суммы вычитаем известное слагаемое.', sol: `${a+b} − ${a} = ${b}` };
+  }
+  if (t === 2) {
+    const u = R(20,40), b = R(5,19);
+    return { q: `Уменьшаемое неизвестно, вычитаемое ${b}, разность ${u-b}. Найди уменьшаемое.`, a: u,
+      hint: 'Уменьшаемое = разность + вычитаемое.', sol: `${u-b} + ${b} = ${u}` };
+  }
+  const a = R(4,9), b = R(2,8);
+  return { q: `На сколько сумма чисел ${a} и ${b} больше их разности?`, a: 2*b,
+    hint: 'Посчитай сумму и разность, потом сравни их.',
+    sol: `1) сумма: ${a} + ${b} = ${a+b}\n2) разность: ${a} − ${b} = ${a-b}\n3) ${a+b} − ${a-b} = ${2*b}` };
+}
+
+function gTab2b(L) {
+  if (L === 1) {
+    const f = P([4,5]), a = R(2,9);
+    return { q: `${a} × ${f} = ?`, a: a*f,
+      hint: 'Вспомни таблицу умножения.', sol: `${a} × ${f} = ${a*f}` };
+  }
+  if (L === 2) {
+    const f = P([4,5]), a = R(3,9);
+    return { q: `${f} × ? = ${a*f}. Найди пропущенный множитель.`, a: a,
+      hint: `Раздели ${a*f} на ${f}.`, sol: `${a*f} : ${f} = ${a}` };
+  }
+  if (R(1,2) === 1) {
+    const f = P([4,5]), a = R(4,9);
+    return { q: `${a*f} : ${f} = ?`, a: a,
+      hint: 'Деление — обратное умножению.', sol: `${a*f} : ${f} = ${a}` };
+  }
+  const a = R(2,9), b = R(2,9);
+  return { q: `${a} × 4 + ${b} × 5 = ?`, a: a*4 + b*5,
+    hint: 'Сначала умножения, потом сложение.', sol: `1) ${a} × 4 = ${a*4}\n2) ${b} × 5 = ${b*5}\n3) ${a*4} + ${b*5} = ${a*4+b*5}` };
+}
+
+function gDsum3(L) {
+  if (L === 1) {
+    const c = R(2,5), k1 = R(2,4), k2 = R(2,4);
+    const a = c*k1, b = c*k2;
+    return { q: `(${a} + ${b}) : ${c} = ?`, a: k1+k2,
+      hint: 'Раздели каждое слагаемое на число и сложи результаты.',
+      sol: `1) ${a} : ${c} = ${k1}\n2) ${b} : ${c} = ${k2}\n3) ${k1} + ${k2} = ${k1+k2}` };
+  }
+  if (L === 2) {
+    const c = R(3,6), k1 = R(2,5), k2 = R(2,5), d = R(2,9);
+    const a = c*k1, b = c*k2;
+    return { q: `(${a} + ${b}) : ${c} + ${d} = ?`, a: k1+k2+d,
+      hint: 'Скобки, потом деление суммы на число, затем сложение.',
+      sol: `1) ${a} + ${b} = ${a+b}\n2) ${a+b} : ${c} = ${k1+k2}\n3) ${k1+k2} + ${d} = ${k1+k2+d}` };
+  }
+  const c = R(4,9), k1 = R(3,7), k2 = R(3,7), d = R(2,5);
+  const a = c*k1, b = c*k2;
+  return { q: `(${a} + ${b}) : ${c} − ${d} = ?`, a: k1+k2-d,
+    hint: 'Скобки, деление, вычитание — по порядку действий.',
+    sol: `1) ${a} + ${b} = ${a+b}\n2) ${a+b} : ${c} = ${k1+k2}\n3) ${k1+k2} − ${d} = ${k1+k2-d}` };
+}
+
+function gRound4(L) {
+  if (L === 1) {
+    const n = R(11,99), r = Math.round(n/10)*10;
+    return { q: `Округлите число ${n} до десятков.`, a: r,
+      hint: 'Смотри на единицы: 5 и больше — округляем вверх.', sol: `${n} ≈ ${r}` };
+  }
+  if (L === 2) {
+    const n = R(101,999), r = Math.round(n/100)*100;
+    return { q: `Округлите число ${n} до сотен.`, a: r,
+      hint: 'Смотри на десятки: 5 и больше — округляем вверх.', sol: `${n} ≈ ${r}` };
+  }
+  const n = R(1001,9999);
+  if (R(1,2) === 1) { const r = Math.round(n/1000)*1000;
+    return { q: `Округлите число ${n} до тысяч.`, a: r,
+      hint: 'Смотри на сотни: 5 и больше — округляем вверх.', sol: `${n} ≈ ${r}` }; }
+  const r2 = Math.round(n/100)*100;
+  return { q: `Округлите число ${n} до сотен.`, a: r2,
+    hint: 'Смотри на десятки: 5 и больше — округляем вверх.', sol: `${n} ≈ ${r2}` };
+}
+
+function gFml5(L) {
+  if (L === 1) {
+    const v = R(4,9)*10, t = R(2,6);
+    return { q: `Автобус ехал ${t} ч со скоростью ${v} км/ч. Какой путь он прошёл?`, a: v*t,
+      hint: 'Путь = скорость × время.', sol: `S = ${v} × ${t} = ${v*t} км` };
+  }
+  if (L === 2) {
+    const v = R(4,9)*10, tt = R(2,6), S = v*tt;
+    if (R(1,2) === 1) return { q: `Мотоциклист проехал ${S} км со скоростью ${v} км/ч. Сколько часов он был в пути?`, a: tt,
+      hint: 'Время = путь : скорость.', sol: `t = ${S} : ${v} = ${tt} ч` };
+    return { q: `Катер прошёл ${S} км за ${tt} ч. С какой скоростью он двигался?`, a: v,
+      hint: 'Скорость = путь : время.', sol: `v = ${S} : ${tt} = ${v} км/ч` };
+  }
+  const v1 = R(5,8)*10, v2 = R(5,8)*10, t = R(2,4);
+  return { q: `Два поезда вышли навстречу друг другу со скоростями ${v1} км/ч и ${v2} км/ч и встретились через ${t} ч. Какое расстояние было между ними?`, a: (v1+v2)*t,
+    hint: 'Каждый час поезда сближаются на сумму скоростей.',
+    sol: `1) скорость сближения: ${v1} + ${v2} = ${v1+v2} км/ч\n2) ${v1+v2} × ${t} = ${(v1+v2)*t} км` };
+}
+
+function gMixedMul6(L) {
+  const suf = s => s.includes('/') ? '  (ответ — дробь)' : '';
+  const mk = () => { const a = R(1,5), n = R(1,5), d = R(2,6); return [a*d+n, d, `${a} ${n}/${d}`]; };
+  if (L === 1) {
+    const pr = mk(), k = R(2,4);
+    const ans = frac(pr[0]*k, pr[1]);
+    return { q: `${pr[2]} × ${k} = ?${suf(ans)}`, a: ans,
+      hint: 'Переведи в неправильную дробь и умножь числитель.',
+      sol: `${pr[2]} = ${pr[0]}/${pr[1]}\n${pr[0]}/${pr[1]} × ${k} = ${pr[0]*k}/${pr[1]} = ${ans}` };
+  }
+  if (L === 2) {
+    for (let i = 0; i < 40; i++) {
+      const pr = mk(), p = R(1,3), q = R(2,5);
+      if (pr[0]*q > 400) continue;
+      const ans = frac(pr[0]*q, pr[1]*p);
+      return { q: `${pr[2]} : ${p}/${q} = ?${suf(ans)}`, a: ans,
+        hint: 'Переведи в неправильную дробь и умножь на перевёрнутую.',
+        sol: `${pr[2]} = ${pr[0]}/${pr[1]}\n${pr[0]}/${pr[1]} : ${p}/${q} = ${pr[0]}/${pr[1]} × ${q}/${p} = ${pr[0]*q}/${pr[1]*p} = ${ans}` };
+    }
+    return { q: 'Вычислите: 2 1/2 : 1/2 = ?  (ответ — дробь)', a: 5, hint: 'Переведи в неправильную дробь.', sol: '5/2 : 1/2 = 5/2 × 2/1 = 5' };
+  }
+  for (let i = 0; i < 40; i++) {
+    const pr1 = mk(), pr2 = mk();
+    if (pr1[0]*pr2[0] > 400) continue;
+    const ans = frac(pr1[0]*pr2[0], pr1[1]*pr2[1]);
+    return { q: `${pr1[2]} × ${pr2[2]} = ?${suf(ans)}`, a: ans,
+      hint: 'Переведи оба числа в неправильные дроби и перемножь.',
+      sol: `1) ${pr1[2]} = ${pr1[0]}/${pr1[1]}, ${pr2[2]} = ${pr2[0]}/${pr2[1]}\n2) ${pr1[0]}/${pr1[1]} × ${pr2[0]}/${pr2[1]} = ${pr1[0]*pr2[0]}/${pr1[1]*pr2[1]} = ${ans}` };
+  }
+  return { q: 'Вычислите: 1 1/2 × 2 1/3 = ?  (ответ — дробь)', a: frac(7,2), hint: 'Переведи в неправильные дроби.', sol: '3/2 × 7/3 = 7/2' };
+}
+
+function gMonom7(L) {
+  if (L === 1) {
+    const k = R(2,6), x = R(2,5);
+    return { q: `Найдите значение выражения ${k}x² при x = ${x}.`, a: k*x*x,
+      hint: 'Сначала возведи x в квадрат, потом умножай.', sol: `${x}² = ${x*x}; ${k} × ${x*x} = ${k*x*x}` };
+  }
+  if (L === 2) {
+    const k = R(2,5), a = R(2,5), b = R(1,7), x = R(2,4);
+    return { q: `Найдите значение выражения ${k}x(${a}x + ${b}) при x = ${x}.`, a: k*x*(a*x+b),
+      hint: 'Сначала посчитай в скобках, потом умножай.',
+      sol: `1) ${a} × ${x} + ${b} = ${a*x+b}\n2) ${k} × ${x} × ${a*x+b} = ${k*x*(a*x+b)}` };
+  }
+  const a = R(1,4), b = R(1,5), c = R(1,4), d = R(1,5), x = R(1,4);
+  return { q: `Найдите значение выражения (${a}x + ${b})(${c}x + ${d}) при x = ${x}.`, a: (a*x+b)*(c*x+d),
+    hint: 'Посчитай каждую скобку и перемножь результаты.',
+    sol: `1) ${a}×${x} + ${b} = ${a*x+b}\n2) ${c}×${x} + ${d} = ${c*x+d}\n3) ${a*x+b} × ${c*x+d} = ${(a*x+b)*(c*x+d)}` };
+}
+
+function gParab8(L) {
+  if (L === 1) {
+    const x = R(2,9), neg = R(1,2) === 2;
+    return { q: `Функция y = x². Чему равно y при x = ${neg ? '−' + x : x}?`, a: x*x,
+      hint: 'Квадрат отрицательного числа положителен.', sol: `y = (${neg ? '−' + x : x})² = ${x*x}` };
+  }
+  if (L === 2) {
+    const x = R(2,9), neg = R(1,2) === 2, y = x*x;
+    return { q: `Функция y = x². Известно, что y = ${y}. Найдите ${neg ? 'отрицательный' : 'положительный'} x.`, a: neg ? -x : x,
+      hint: `Какое число в квадрате даёт ${y}?`, sol: `${neg ? '−' : ''}${x}² = ${y}, значит x = ${neg ? '−' : ''}${x}` };
+  }
+  const a = R(3,9), b = R(2,a-1);
+  return { q: `Функция y = x². Чему равно y(${a}) − y(${b})?`, a: a*a - b*b,
+    hint: 'Посчитай оба значения и вычти.', sol: `1) y(${a}) = ${a*a}\n2) y(${b}) = ${b*b}\n3) ${a*a} − ${b*b} = ${a*a-b*b}` };
+}
+
+function gFactorQ9(L) {
+  if (L === 1) {
+    const b = R(1,12), c = R(1,30), t = R(1,2);
+    return { q: `Уравнение x² ${sgn(-b)}x ${sgn(c)} = 0. Найдите ${t === 1 ? 'сумму' : 'произведение'} корней.`, a: t === 1 ? b : c,
+      hint: t === 1 ? 'Сумма корней равна коэффициенту при x с обратным знаком.' : 'Произведение корней равно свободному члену.',
+      sol: `Сумма корней = ${b}, произведение = ${c} (теорема Виета).` };
+  }
+  if (L === 2) {
+    const r1 = R(1,7), r2 = R(1,9);
+    if (r1 !== r2) {
+      const b = r1 + r2, c = r1*r2;
+      return { q: `Уравнение x² ${sgn(-b)}x ${sgn(c)} = 0. Известен корень ${r1}. Найдите второй корень.`, a: r2,
+        hint: 'Произведение корней равно свободному члену: раздели его на известный корень.',
+        sol: `Произведение = ${c}; ${c} : ${r1} = ${r2}` };
+    }
+    return { q: 'x² − 5x + 6 = 0, один корень 2. Найдите второй корень.', a: 3, hint: 'Произведение корней = свободному члену.', sol: '2 × 3 = 6, значит второй корень 3' };
+  }
+  const r = R(2,6), r2 = R(2,7);
+  const rr = (r === r2) ? r + 1 : r2;
+  const c = r*rr, k = -(r + rr);
+  return { q: `При каком значении k трёхчлен x² ${sgn(k)}x ${sgn(c)} имеет корень ${r}?`, a: k,
+    hint: 'Второй корень = c : r, а k = −(сумма корней).',
+    sol: `1) второй корень: ${c} : ${r} = ${rr}\n2) сумма корней: ${r} + ${rr} = ${r+rr}\n3) k = −${r+rr} = ${k}` };
+}
+
+function gEq3(L) {
+  if (L === 1) {
+    const t = R(1,2), a = R(2,9), x = R(2,9);
+    if (t === 1) return { q: `Решите уравнение: x + ${a} = ${x+a}. Найдите x.`, a: x,
+      hint: 'Чтобы найти неизвестное слагаемое, из суммы вычитаем известное.', sol: `x = ${x+a} − ${a} = ${x}` };
+    return { q: `Решите уравнение: x − ${a} = ${x-a}. Найдите x.`, a: x,
+      hint: 'Чтобы найти уменьшаемое, к разности прибавляем вычитаемое.', sol: `x = ${x-a} + ${a} = ${x}` };
+  }
+  if (L === 2) {
+    const t = R(1,3);
+    if (t === 1) { const a = R(2,6), x = R(2,9); return { q: `Решите уравнение: ${a} × x = ${a*x}. Найдите x.`, a: x,
+      hint: 'Чтобы найти множитель, произведение делим на известный множитель.', sol: `x = ${a*x} : ${a} = ${x}` }; }
+    if (t === 2) { const a = R(2,6), x = R(2,9); return { q: `Решите уравнение: x : ${a} = ${x}. Найдите x.`, a: x*a,
+      hint: 'Чтобы найти делимое, частное умножаем на делитель.', sol: `x = ${x} × ${a} = ${x*a}` }; }
+    const u = R(10,20), x = R(3,9); return { q: `Решите уравнение: ${u} − x = ${u-x}. Найдите x.`, a: x,
+      hint: 'Чтобы найти вычитаемое, из уменьшаемого вычитаем разность.', sol: `x = ${u} − ${u-x} = ${x}` };
+  }
+  const a = R(2,4), b = R(2,9), x = R(2,9);
+  return { q: `Решите уравнение: ${a} × x + ${b} = ${a*x+b}. Найдите x.`, a: x,
+    hint: 'Сначала найди произведение: вычти b из правой части, затем раздели.',
+    sol: `1) ${a} × x = ${a*x+b} − ${b} = ${a*x}\n2) x = ${a*x} : ${a} = ${x}` };
+}
+
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -3988,7 +4612,7 @@ function showAuth(sec) {
   }
 }
 function enterAs(u) {
-  user = u; grade = u.grade || 1;
+  user = u; grade = u.grade || 1; qTab = 0;
   if (window.TrainerSync && u.id !== 'guest') { try { TrainerSync.setGroup(u.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.joinAs(u.name); } catch (e) {} }
   $('auth').hidden = true;
   $('whoami').textContent = 'Ученик: ' + u.name;
@@ -4067,16 +4691,33 @@ function renderGrades() {
     const b = document.createElement('button');
     b.textContent = g + ' класс';
     if (g === grade) b.className = 'active';
-    b.onclick = () => { grade = g; renderGrades(); renderTopics(); };
+    b.onclick = () => { grade = g; qTab = 0; renderGrades(); renderTopics(); };
     el.appendChild(b);
   }
 }
 
 function starsAt(t, i) { return (loadBest()[t.id + '__L' + i] || 0); }
+function topicCmp(a, b) { return a.n.localeCompare(b.n, 'ru'); }
+
+let qTab = 0;
+function renderQTabs(list) {
+  const el = $('qtabs'); el.innerHTML = '';
+  ['Все', '1 четверть', '2 четверть', '3 четверть', '4 четверть'].forEach((lbl, i) => {
+    const cnt = i === 0 ? list.length : list.filter(t => t.q === i).length;
+    const b = document.createElement('button');
+    b.className = 'qtab' + (qTab === i ? ' active' : '');
+    b.textContent = lbl + ' · ' + cnt;
+    b.onclick = () => { qTab = i; renderTopics(); };
+    el.appendChild(b);
+  });
+}
+
 function renderTopics() {
   const el = $('topics'); el.innerHTML = '';
   const stats = loadStats();
-  TOPICS.filter(t => t.g === grade).forEach(t => {
+  const list = TOPICS.filter(t => t.g === grade).sort(topicCmp);
+  renderQTabs(list);
+  list.filter(t => qTab === 0 || t.q === qTab).forEach(t => {
     const d = document.createElement('div');
     d.className = 'topic';
     const s = stats[t.id];
@@ -4086,7 +4727,7 @@ function renderTopics() {
       const st = starsAt(t,i);
       return `<button class="lvbtn${locked ? ' lock' : ''}" data-l="${i}"${locked ? ' disabled' : ''}>${locked ? '🔒' : ['База','Средн.','Сложн.'][i-1]}${st ? ' ' + '★'.repeat(st) : ''}</button>`;
     }).join('');
-    d.innerHTML = `<div class="tname">${t.n}</div><div class="lvls">${lvBtns}</div>${statLine ? `<div class="tstat">${statLine}</div>` : ''}`;
+    d.innerHTML = `<div class="tname">${t.n}</div><div class="lvls">${lvBtns}</div><div class="tstat">${[statLine, t.q + ' четв.'].filter(Boolean).join(' · ')}</div>`;
     d.onclick = () => startSession(t, 1);
     d.querySelectorAll('.lvbtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); startSession(t, Number(b.dataset.l)); }));
     el.appendChild(d);
@@ -4133,12 +4774,12 @@ function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } 
 function startTimer() {
   stopTimer();
   if (!$('speedMode').checked) return;
-  timeLeft = 20;
+  timeLeft = 35;
   $('timerWrap').hidden = false;
   $('timerBar').style.width = '100%';
   timerId = setInterval(() => {
     timeLeft -= 0.1;
-    $('timerBar').style.width = Math.max(0, timeLeft/20*100) + '%';
+    $('timerBar').style.width = Math.max(0, timeLeft/35*100) + '%';
     if (timeLeft <= 0) {
       stopTimer();
       locked = true;
@@ -4170,11 +4811,17 @@ function nextQuestion() {
   }
   locked = false;
   qNum++;
-  $('qtext').textContent = cur.q;
+  $('qtext').innerHTML = cur.qh || fracify(cur.q);
+  const qsvg = $('qsvg');
+  if (cur.svg) { qsvg.innerHTML = cur.svg; qsvg.hidden = false; } else { qsvg.innerHTML = ''; qsvg.hidden = true; }
   lastQ = cur.q;
   if (usedQ.indexOf(cur.q) < 0) usedQ.push(cur.q);
   $('answer').value = '';
   $('answer').disabled = false;
+  const fracHint = (typeof cur.a === 'string' && cur.a.indexOf('/') >= 0) || cur.q.indexOf('(ответ') >= 0;
+  $('anshint').hidden = !fracHint;
+  if (fracHint) $('anshint').textContent = 'Ответ с дробью вводи так: 3/4 — через дробную черту (можно и десятичную: 0,75)';
+  $('answer').placeholder = fracHint ? 'Твой ответ (например, 3/4)' : 'Твой ответ';
   $('feedback').textContent = ''; $('feedback').className = 'feedback';
   $('hintbox').hidden = true; $('solution').hidden = true;
   $('btnCheck').hidden = false; $('btnNext').hidden = true; $('btnSkip').hidden = false; $('btnHint').hidden = false;
@@ -4191,7 +4838,7 @@ function markDot(i, ok) {
 }
 
 function showSolution() {
-  $('solutionText').textContent = cur.sol || 'Правильный ответ: ' + cur.a;
+  $('solutionText').innerHTML = cur.solH || fracify(cur.sol || 'Правильный ответ: \u0001' + cur.a + '\u0001');
   $('solution').hidden = false;
 }
 
@@ -4210,6 +4857,8 @@ function finish() {
     const key = topic.id + '__L' + level;
     if ((best[key] || 0) < stars) { best[key] = stars; saveBest(best); renderTopics(); }
   }
+  const nextLvlOk = !isBoss && level < 3 && starsAt(topic, level) >= 1;
+  $('btnNextLvl').hidden = !nextLvlOk;
   $('sumStars').textContent = stars ? '★'.repeat(stars) + '☆'.repeat(3-stars) : '☆☆☆';
   $('sumScore').textContent = okCount + ' из 10 верно';
   $('sumMsg').textContent = isBoss
@@ -4251,7 +4900,7 @@ function renderTeacher() {
   const rows = $('teacherRows'); rows.innerHTML = '';
   $('teacherName').textContent = user ? ' — ученик: ' + user.name : '';
   let totN = 0, totOk = 0;
-  TOPICS.forEach(t => {
+  TOPICS.slice().sort(topicCmp).forEach(t => {
     const s = stats[t.id];
     if (!s || !s.n) return;
     totN += s.n; totOk += s.ok;
@@ -4327,7 +4976,7 @@ $('btnExport').onclick = () => {
   lines.push('');
   lines.push('Тема | Класс | Звёзды | Заданий | Верных | Точность | Последнее занятие');
   let totN = 0, totOk = 0;
-  TOPICS.forEach(t => {
+  TOPICS.slice().sort(topicCmp).forEach(t => {
     const s = stats[t.id];
     if (!s || !s.n) return;
     totN += s.n; totOk += s.ok;
@@ -4403,6 +5052,8 @@ const FORMULAS = [
   { g:6, t:'Знаки при умножении', f:'(−) × (−) = (+),  (−) × (+) = (−)', d:'Два минуса дают плюс, один минус — минус. Считай модули, потом ставь знак.' },
   { g:6, t:'Модуль числа', f:'|−5| = 5,  |5| = 5', d:'Модуль убирает знак: это расстояние до нуля, оно не бывает отрицательным.' },
   { g:6, t:'Масштаб', f:'1 : 1000 → 1 см = 1000 см = 10 м', d:'Во сколько раз меньше реального. Умножай длину отрезка на второе число.' },
+  { g:6, t:'Масштаб: именованный', f:'1 : 100 000 → в 1 см 1 км;  1 : 500 → в 1 см 5 м', d:'Раздели второе число на 100 — узнаешь, сколько метров в 1 см карты; на 100 000 — сколько километров.' },
+  { g:6, t:'Масштаб: найти', f:'5 см карты = 500 м реала → 1 : 10 000', d:'Реальное расстояние переведи в см и раздели на длину отрезка на карте — получишь второе число масштаба.' },
   { g:6, t:'Округление', f:'5 и больше — вверх,  до 4 — вниз', d:'Смотри на цифру сразу после нужного разряда: 0,49 ≈ 0,5; 0,44 ≈ 0,4.' },
   { g:6, t:'Движение по реке', f:'по течению: v + u;  против: v − u', d:'Течение помогает (прибавь) или мешает (вычти). u — скорость течения.' },
   { g:6, t:'Деление в отношении', f:'a : b → всего a + b частей', d:'Найди одну часть (раздели целое на a+b), потом умножь на нужное число частей.' },
@@ -4496,7 +5147,7 @@ const FORMULAS = [
   {g:9, t:'Налог и зарплата', f:'на руки = зарплата × (100 − p) : 100', d:'Налог берётся от начисленной суммы; «на руки» — что осталось.'},
 {g:1, t:'Сколько взяли', f:'взяли = было − осталось', d:'Разность между «было» и «осталось» — это то, что взяли.'},
   {g:1, t:'Раздали поровну', f:'всего : детей = по сколько', d:'Деление делит целое на равные части.'},
-  {g:1, t:'Соседи числа', f:'n − 1 и n + 1', d:'Соседи числа — предыдущее и следующее при счёте.'},
+  {g:1, t:'Соседние числа', f:'n − 1 и n + 1', d:'Соседние числа — предыдущее и следующее при счёте.'},
   {g:2, t:'Задачи: в автобусе', f:'было − вышло + вошло', d:'Вышло — минус, вошло — плюс, по порядку остановок.'},
   {g:2, t:'Недели и дни', f:'1 неделя = 7 дней', d:'2 недели = 14 дней: недели × 7 плюс дни.'},
   {g:2, t:'Половина часа и четверть часа', f:'половина часа = 30 мин, четверть = 15 мин', d:'Час = 2 половины часа = 4 четверти.'},
@@ -4525,7 +5176,7 @@ const FORMULAS = [
 {g:4, t:'Римские цифры', f:'X = 10, L = 50, C = 100', d:'Меньшая цифра перед большей — вычитание: IV = 4, IX = 9.'},
 {g:4, t:'Умножение на 11 и на 9', f:'× 11 = × 10 + само число', d:'23 × 11 = 230 + 23; а × 9 = × 10 − само число.'},
 {g:5, t:'Признаки делимости', f:'на 2 — чётная последняя цифра', d:'На 5 — цифра 0 или 5; на 10 — цифра 0.'},
-{g:5, t:'Дробь в десятичную', f:'1/4 = 25/100 = 0,25', d:'Приведи знаменатель к 10, 100, 1000 — или раздели в столбик.'},
+{g:5, t:'Перевод обыкновенной дроби в десятичную', f:'1/4 = 25/100 = 0,25', d:'Приведи знаменатель к 10, 100, 1000 — или раздели в столбик.'},
 {g:5, t:'Цена за штуку', f:'цена = стоимость : количество', d:'Раздели — и сравнивай по цене одной штуки.'},
 {g:6, t:'Простые и составные', f:'у простого числа 2 делителя', d:'Простое число делится только на 1 и на само себя.'},
 {g:6, t:'Дважды подорожало', f:'новая цена = цена × (1 + p/100)', d:'При двух изменениях проценты считаются от новой цены.'},
@@ -4533,7 +5184,20 @@ const FORMULAS = [
 {g:7, t:'Равнобедренный треугольник', f:'углы при основании равны', d:'Зная один угол при основании, найди второй и угол при вершине: 180 − 2×.'},
 {g:8, t:'Стандартный вид числа', f:'a × 10^n, где 1 ≤ a < 10', d:'n — порядок числа; для чисел меньше 1 порядок отрицательный.'},
 {g:8, t:'Правило умножения', f:'способы = варианты × варианты', d:'Если выбор независимый — перемножай количество вариантов.'},
-{g:9, t:'Копилка: прогрессия', f:'n-я неделя = a₁ + (n − 1)·d', d:'Каждый следующий взнос больше на шаг d; сумма — по формуле прогрессии.'}
+{g:9, t:'Копилка: прогрессия', f:'n-я неделя = a₁ + (n − 1)·d', d:'Каждый следующий взнос больше на шаг d; сумма — по формуле прогрессии.'},
+{g:6, t:'Обратная пропорциональность', f:'6 раб. × 4 дн. = 8 раб. × 3 дн.', d:'Работа одна и та же: во сколько раз больше рабочих, во столько раз меньше дней.'},
+{g:6, t:'Цепочка с дробями', f:'(2/3 + 1/6) × 3/5 = 5/6 × 3/5 = 1/2', d:'Сначала действия в скобках слева направо, потом умножение и деление вне скобок.'},
+{g:6, t:'Уравнение с дробями', f:'x − 2/5 = 3/5 → x = 1', d:'Дробь переносится со сменой знака; если x умножен на дробь — умножай на перевёрнутую.'},
+{g:1, t:'Компоненты действий', f:'a + b = c → слагаемое = c − b', d:'Чтобы найти слагаемое, из суммы вычитаем другое слагаемое; уменьшаемое = разность + вычитаемое.'},
+{g:2, t:'Таблица ×4 и ×5', f:'7 × 4 = 28, 7 × 5 = 35', d:'×5 — это половина от ×10; ×4 — удвоить число дважды.'},
+{g:3, t:'Деление суммы на число', f:'(12 + 18) : 6 = 12:6 + 18:6 = 5', d:'Если каждое слагаемое делится — делим по отдельности и складываем.'},
+{g:3, t:'Простые уравнения', f:'x + 7 = 15 → x = 8', d:'Находим неизвестное обратным действием.'},
+{g:4, t:'Округление чисел', f:'472 ≈ 470 (до десятков)', d:'Смотрим на следующий разряд: 5 и больше — округляем вверх.'},
+{g:5, t:'Путь, скорость, время', f:'S = v · t,  t = S : v', d:'Путь = скорость × время; время и скорость находим обратным действием.'},
+{g:6, t:'Умножение смешанных', f:'2 1/2 × 1 1/3 = 5/2 × 4/3 = 10/3', d:'Переводим в неправильные дроби и перемножаем.'},
+{g:7, t:'Одночлены и многочлены', f:'3x(2x + 5) = 6x² + 15x', d:'Умножаем одночлен на каждый член многочлена.'},
+{g:8, t:'Функция y = x²', f:'y(−5) = 25', d:'Квадрат всегда неотрицателен; по y = c находим x = ±√c.'},
+{g:9, t:'Теорема Виета', f:'x² + px + q = 0: x₁ + x₂ = −p, x₁·x₂ = q', d:'Сумма корней — минус коэффициент при x; произведение — свободный член.'}
 ];
 
 let refGrade = 0; // 0 — все классы
@@ -4692,7 +5356,7 @@ const REF_MAP = {
 'Налог и зарплата': ['wtax9',1],
 'Сколько взяли': ['wtake1',1],
 'Раздали поровну': ['wsplit1',1],
-'Соседи числа': ['count1',1],
+'Соседние числа': ['count1',1],
 'Задачи: в автобусе': ['wbus2',1],
 'Недели и дни': ['wday2',1],
 'Половина часа и четверть часа': ['htime2',1],
@@ -4721,7 +5385,7 @@ const REF_MAP = {
 'Римские цифры': ['roman4',1],
 'Умножение на 11 и на 9': ['eleven4',1],
 'Признаки делимости': ['divis5',1],
-'Дробь в десятичную': ['todec5',1],
+'Перевод обыкновенной дроби в десятичную': ['todec5',1],
 'Цена за штуку': ['wunit5',1],
 'Простые и составные': ['prime6',1],
 'Дважды подорожало': ['wchain6',1],
@@ -4729,7 +5393,20 @@ const REF_MAP = {
 'Равнобедренный треугольник': ['isos7',1],
 'Стандартный вид числа': ['std8',1],
 'Правило умножения': ['comb8',1],
-'Копилка: прогрессия': ['wseq9',2]
+'Копилка: прогрессия': ['wseq9',2],
+'Обратная пропорциональность': ['invprop6',1],
+'Цепочка с дробями': ['frexpr6',2],
+'Уравнение с дробями': ['fraceq6',1],
+'Компоненты действий': ['terms1',1],
+'Таблица ×4 и ×5': ['tab2b',1],
+'Деление суммы на число': ['dsum3',1],
+'Простые уравнения': ['eq3',1],
+'Округление чисел': ['round4',1],
+'Путь, скорость, время': ['fml5',1],
+'Умножение смешанных': ['mixedmul6',1],
+'Одночлены и многочлены': ['monom7',2],
+'Функция y = x²': ['parab8',1],
+'Теорема Виета': ['factorq9',1]
 };
 
 function refKey() { return 'mt_ref__' + user.id; }
@@ -4822,6 +5499,7 @@ $('btnAgain').onclick = () => {
   sessionLog = [];
   nextQuestion();
 };
+$('btnNextLvl').onclick = () => { $('qcard').hidden = false; startSession(topic, level + 1); };
 
 renderGrades();
 renderTopics();
