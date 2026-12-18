@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет учителя — Математика от Алексеевича</title>
+<style>
+  :root { --bg:#f4f6fb; --card:#ffffff; --line:#e3e7f0; --ink:#1f2a44; --muted:#6b7590; --accent:#3a5bd9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 18px; }
+  h1 { font-size: 22px; margin: 8px 0 14px; }
+  h2 { font-size: 16px; margin: 18px 0 8px; }
+  section.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  input, select, button { font: inherit; }
+  input, select { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  input { width: 100%; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 6px 0; }
+  .row > input { flex: 1 1 200px; }
+  .row > input.narrow { flex: 0 1 160px; }
+  button { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: #fff; cursor: pointer; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.grey { color: var(--muted); }
+  button.chip { border-radius: 999px; padding: 6px 14px; }
+  button.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .hint { color: var(--muted); font-size: 13px; margin: 6px 0; }
+  .err { color: #c0392b; font-size: 14px; min-height: 18px; margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; background: #fff; }
+  th, td { border: 1px solid var(--line); padding: 6px 9px; text-align: center; }
+  th { background: #eef1f9; position: sticky; top: 0; }
+  td.name { text-align: left; font-weight: 600; white-space: nowrap; }
+  td.weak { background: #fdeaea; }
+  .okcell { color: #1e7d32; }
+  .scroll { overflow: auto; max-height: 65vh; border: 1px solid var(--line); border-radius: 8px; }
+  .sess { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; background: #fbfcff; }
+  .sess .meta { color: var(--muted); font-size: 13px; }
+  .sess ol { margin: 6px 0 0 20px; padding: 0; font-size: 13.5px; }
+  .sess li { margin: 3px 0; }
+  .mark-ok { color: #1e7d32; font-weight: 600; }
+  .mark-bad { color: #c0392b; font-weight: 600; }
+  a.lnk { color: var(--accent); cursor: pointer; text-decoration: underline; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📋 Кабинет учителя — «Математика от Алексеевича»</h1>
+  <div class="hint"><a class="lnk" href="./">← К тренажёру</a></div>
+
+  <section class="card" id="cfgCard">
+    <h2>Подключение к проекту Supabase</h2>
+    <div class="hint">Settings → API в консоли Supabase: Project URL и ключ anon public. Данные хранятся только в этом браузере.</div>
+    <div class="row"><input id="cfgUrl" placeholder="https://xxxx.supabase.co"></div>
+    <div class="row"><input id="cfgKey" placeholder="anon public key"></div>
+    <div class="row"><button class="primary" id="btnSave">Сохранить и продолжить</button></div>
+    <div class="err" id="cfgErr"></div>
+  </section>
+
+  <section class="card" id="authCard" hidden>
+    <h2>Вход учителя</h2>
+    <div class="row"><input id="authEmail" type="email" placeholder="email"></div>
+    <div class="row"><input id="authPass" type="password" placeholder="пароль"></div>
+    <div class="row">
+      <button class="primary" id="btnLogin">Войти</button>
+      <button class="grey" id="btnSignup">Зарегистрироваться</button>
+      <button class="grey" id="btnLogout" hidden>Выйти</button>
+    </div>
+    <div class="err" id="authErr"></div>
+  </section>
+
+  <main id="app" hidden>
+    <section class="card">
+      <h2>Группы</h2>
+      <div class="row" id="groupChips"></div>
+      <div class="row">
+        <input id="gTitle" class="narrow" placeholder="Название группы, напр. 6А">
+        <button id="btnNewGroup">＋ Создать группу</button>
+      </div>
+      <div class="hint">Код группы виден здесь и выдаётся ученикам вместе с файлом тренажёра. Ученики вводят его один раз.</div>
+      <div class="err" id="groupErr"></div>
+    </section>
+
+    <section class="card">
+      <h2>Сводка по группе <span id="gTitleLabel"></span></h2>
+      <div class="row">
+        <label>Период:
+          <select id="period">
+            <option value="0">всё время</option>
+            <option value="7" selected>последние 7 дней</option>
+            <option value="1">сегодня</option>
+          </select>
+        </label>
+        <button id="btnCsv">⬇ Выгрузить CSV</button>
+        <button class="grey" id="btnRefresh">Обновить</button>
+      </div>
+      <div class="scroll"><table id="matrix"></table></div>
+      <div class="hint">В ячейке: верно/всего и точность. Красным — точность ниже 60%. Один вопрос-круг = 10 заданий. Нажмите на имя ученика или на ячейку — покажу каждое задание круга: вопрос, ответ ученика, правильный ответ, уровень и время.</div>
+    </section>
+
+    <section class="card" id="detailCard" hidden>
+      <h2>Детали: <span id="dName"></span></h2>
+      <div class="row"><button class="grey" id="btnDetailClose">Свернуть детали</button></div>
+      <div id="detailList"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const LS_CFG = 'mtCabinetCfg', LS_AUTH = 'mtCabinetAuth';
+  let CFG = null, AUTH = null, GROUPS = [], GID = null;
+  let LAST = { students: [], sessions: [] }; // для CSV
+
+  /* ---------- утилиты ---------- */
+  function setErr(id, msg) { $(id).textContent = msg || ''; }
+  async function refreshAuth() {
+    if (!AUTH || !AUTH.refresh) return false;
+    try {
+      const res = await fetch(CFG.url.replace(/\/+$/, '') + '/auth/v1/token?grant_type=refresh_token', {
+        method: 'POST',
+        headers: { 'apikey': CFG.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: AUTH.refresh })
+      });
+      if (!res.ok) return false;
+      const d = await res.json();
+      AUTH = { token: d.access_token, refresh: d.refresh_token, user: d.user };
+      try { localStorage.setItem(LS_AUTH, JSON.stringify(AUTH)); } catch (e) {}
+      return true;
+    } catch (e) { return false; }
+  }
+
+  async function sb(path, options) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const o = Object.assign({}, options || {});
+      o.headers = Object.assign({ 'apikey': CFG.key, 'Content-Type': 'application/json' }, o.headers || {});
+      if (AUTH && AUTH.token) o.headers['Authorization'] = 'Bearer ' + AUTH.token;
+      const res = await fetch(CFG.url.replace(/\/+$/, '') + path, o);
+      if (res.status === 401 && attempt === 0 && await refreshAuth()) continue;
+      if (!res.ok) {
+        let msg = 'HTTP ' + res.status;
+        try { msg += ' ' + JSON.stringify(await res.json()).slice(0, 300); } catch (e) {}
+        if (msg.indexOf('JWT expired') >= 0 || msg.indexOf('PGRST303') >= 0)
+          throw new Error('Сессия истекла — нажмите «Выйти» и войдите заново (если это повторяется, что-то с refresh-токеном — сообщите).');
+        throw new Error(msg);
+      }
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+  }
+
+  /* ---------- подключение ---------- */
+  function showCfg() { $('cfgCard').hidden = false; $('authCard').hidden = true; $('app').hidden = true; }
+  function showAuth() { $('cfgCard').hidden = true; $('authCard').hidden = false; $('app').hidden = true; }
+  function showApp() { $('cfgCard').hidden = true; $('authCard').hidden = false; $('app').hidden = false; $('btnLogout').hidden = false; }
+
+  $('btnSave').onclick = async () => {
+    const clean = s => String(s || '').replace(/[\u2000-\u200F\u202A-\u202E\u2060\uFEFF«»“”]/g, '').trim();
+    const url = clean($('cfgUrl').value).replace(/\/+$/, '');
+    const key = clean($('cfgKey').value);
+    const ascii = s => /^[!-~]+$/.test(s);
+    if (!/^https:\/\/[!-~]+$/.test(url) || !ascii(key)) {
+      setErr('cfgErr', 'В URL или ключе есть недопустимые символы (кириллица, «ёлочки», кавычки, пробелы или невидимые знаки). Скопируйте значения заново из Supabase: Settings → API. URL — только латиница вида https://xxxx.supabase.co, ключ — длинная строка из латинских букв, цифр, точек и подчёркиваний (обычно начинается с eyJ…).');
+      return;
+    }
+    if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
+      setErr('cfgErr', 'Похоже, это не адрес API проекта Supabase. Правильный Project URL выглядит как https://abcdefghij.supabase.co — короткий адрес, который заканчивается на .supabase.co. Не вставляйте адрес вашего сайта (например, xxx.github.io), ссылку из браузера (supabase.com/dashboard/…) или ссылку с путями типа /rest/v1/… — только сам адрес из Project Settings → API (Data API).');
+      return;
+    }
+    CFG = { url, key };
+    try { localStorage.setItem(LS_CFG, JSON.stringify(CFG)); } catch (e) {}
+    setErr('cfgErr');
+    try { AUTH = JSON.parse(localStorage.getItem(LS_AUTH) || 'null'); } catch (e) { AUTH = null; }
+    if (AUTH && AUTH.token) {
+      const renewed = await refreshAuth();
+      showApp(); loadGroups();
+      if (!renewed) setErr('authErr', 'Сессия истекла, обновить её не удалось — войдите заново.');
+    } else showAuth();
+  };
+
+  /* ---------- вход ---------- */
+  async function authReq(path, body) {
+    const res = await fetch(CFG.url.replace(/\/+$/, '') + path, {
+      method: 'POST',
+      headers: { 'apikey': CFG.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.msg || data.error_description || data.error || ('HTTP ' + res.status));
+    return data;
+  }
+  $('btnLogin').onclick = async () => {
+    setErr('authErr');
+    try {
+      const d = await authReq('/auth/v1/token?grant_type=password', { email: $('authEmail').value.trim(), password: $('authPass').value });
+      AUTH = { token: d.access_token, refresh: d.refresh_token, user: d.user };
+      try { localStorage.setItem(LS_AUTH, JSON.stringify(AUTH)); } catch (e) {}
+      showApp(); loadGroups();
+    } catch (e) {
+      const m = e.message || String(e);
+      setErr('authErr', m.indexOf('404') >= 0
+        ? 'Не удалось войти: сервер не нашёл точку входа авторизации (HTTP 404). Скорее всего, в «Project URL» вставлен не тот адрес — он должен заканчиваться на .supabase.co. Проверьте Project Settings → API (Data API) и повторите сохранение полей.'
+        : 'Не удалось войти: ' + m);
+    }
+  };
+  $('btnSignup').onclick = async () => {
+    setErr('authErr');
+    try {
+      await authReq('/auth/v1/signup', { email: $('authEmail').value.trim(), password: $('authPass').value });
+      setErr('authErr', 'Готово. Если в проекте включено подтверждение email — подтвердите письмо, затем войдите.');
+    } catch (e) {
+      const m = e.message || String(e);
+      setErr('authErr', m.indexOf('404') >= 0
+        ? 'Не удалось зарегистрироваться: сервер не нашёл точку входа (HTTP 404) — проверьте «Project URL», он должен заканчиваться на .supabase.co.'
+        : 'Не удалось зарегистрироваться: ' + m);
+    }
+  };
+  $('btnLogout').onclick = () => { AUTH = null; try { localStorage.removeItem(LS_AUTH); } catch (e) {} showAuth(); };
+
+  /* ---------- группы ---------- */
+  async function loadGroups() {
+    try {
+      GROUPS = await sb('/rest/v1/groups?select=*&owner=eq.' + AUTH.user.id);
+      const chips = $('groupChips'); chips.innerHTML = '';
+      GROUPS.forEach(g => {
+        const b = document.createElement('button');
+        b.className = 'chip' + (g.id === GID ? ' on' : '');
+        b.textContent = g.title + ' · код: ' + g.code;
+        b.onclick = () => { GID = g.id; $('gTitleLabel').textContent = '«' + g.title + '»'; loadGroup(); renderGroups(); };
+        chips.appendChild(b);
+      });
+      if (!GROUPS.length) $('groupChips').innerHTML = '<span class="hint">Пока нет ни одной группы — создайте первую.</span>';
+      if (GID && GROUPS.some(g => g.id === GID)) loadGroup();
+    } catch (e) { setErr('groupErr', 'Не удалось загрузить группы: ' + e.message); }
+  }
+  function renderGroups() { loadGroups(); }
+
+  $('btnNewGroup').onclick = async () => {
+    setErr('groupErr');
+    const title = $('gTitle').value.trim();
+    if (!title) { setErr('groupErr', 'Введите название группы.'); return; }
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = '';
+    for (let i = 0; i < 6; i++) code += abc[Math.floor(Math.random() * abc.length)];
+    try {
+      await sb('/rest/v1/groups', {
+        method: 'POST',
+        headers: { 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ title: title.slice(0, 60), code, owner: AUTH.user.id })
+      });
+      $('gTitle').value = '';
+      loadGroups();
+    } catch (e) { setErr('groupErr', 'Не удалось создать группу: ' + e.message); }
+  };
+
+  /* ---------- сводная таблица ---------- */
+  async function loadGroup() {
+    if (!GID) return;
+    try {
+      const students = await sb('/rest/v1/students?group_id=eq.' + GID + '&select=*&order=created_at.asc');
+      const sessions = await sb('/rest/v1/sessions?group_id=eq.' + GID + '&select=*&order=created_at.desc&limit=20000');
+      LAST = { students, sessions };
+      renderMatrix();
+    } catch (e) { setErr('groupErr', 'Не удалось загрузить данные: ' + e.message); }
+  }
+  $('btnRefresh').onclick = loadGroup;
+  $('period').onchange = renderMatrix;
+
+  function renderMatrix() {
+    const days = parseInt($('period').value, 10) || 0;
+    const since = days ? new Date(Date.now() - days * 864e5) : null;
+    const byDev = {};
+    LAST.students.forEach(s => { byDev[s.device_id] = s; });
+    const used = {}; // device_id -> true (есть данные за период)
+    const topics = {}; // topic_id -> {name, grade, per: {device: {ok,total}}}
+    LAST.sessions.forEach(x => {
+      if (since && new Date(x.created_at) < since) return;
+      used[x.device_id] = true;
+      if (!topics[x.topic_id]) topics[x.topic_id] = { name: x.topic_name, grade: x.grade || 0, per: {} };
+      const t = topics[x.topic_id].per[x.device_id] || (topics[x.topic_id].per[x.device_id] = { ok: 0, total: 0, n: 0 });
+      t.ok += x.ok; t.total += x.total; t.n++;
+    });
+    const roster = LAST.students.filter(s => used[s.device_id]);
+    const keys = Object.keys(topics).sort((a, b) => (topics[a].grade - topics[b].grade) || topics[a].name.localeCompare(topics[b].name, 'ru'));
+
+    const tbl = $('matrix');
+    let html = '<tr><th class="name">Ученик</th><th>Кругов</th>';
+    keys.forEach(k => { html += '<th>' + topics[k].name + '</th>'; });
+    html += '</tr>';
+    if (!roster.length) html += '<tr><td colspan="2">За выбранный период данных нет.</td></tr>';
+    roster.forEach(s => {
+      let n = 0;
+      keys.forEach(k => { const c = topics[k].per[s.device_id]; if (c) n += c.n; });
+      html += '<tr><td class="name"><a class="lnk" data-dev="' + escapeHtml(s.device_id) + '">' + escapeHtml(s.name) + '</a></td><td>' + n + '</td>';
+      keys.forEach(k => {
+        const c = topics[k].per[s.device_id];
+        if (!c) { html += '<td>—</td>'; return; }
+        const p = c.total ? Math.round(c.ok / c.total * 100) : 0;
+        html += '<td' + (c.total && p < 60 ? ' class="weak"' : '') + ' data-dev="' + escapeHtml(s.device_id) + '" data-topic="' + escapeHtml(k) + '" style="cursor:pointer">' + c.ok + '/' + c.total + '<br><span class="okcell">' + p + '%</span></td>';
+      });
+      html += '</tr>';
+    });
+    if (!LAST.students.length && keys.length === 0) html = '<tr><td>Учеников пока нет. Дайте им файл тренажёра с кодом группы.</td></tr>';
+    tbl.innerHTML = html;
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  /* ---------- детали: задания конкретного ученика (и темы) ---------- */
+  $('matrix').addEventListener('click', e => {
+    const t = e.target && e.target.closest ? e.target.closest('[data-dev]') : null;
+    if (t) showDetails(t.getAttribute('data-dev') || '', t.getAttribute('data-topic') || '');
+  });
+  $('btnDetailClose').onclick = () => { $('detailCard').hidden = true; };
+
+  function showDetails(dev, topicFilter) {
+    const days = parseInt($('period').value, 10) || 0;
+    const since = days ? new Date(Date.now() - days * 864e5) : null;
+    const s = LAST.students.find(v => v.device_id === dev);
+    const list = LAST.sessions
+      .filter(x => x.device_id === dev && (!topicFilter || x.topic_id === topicFilter))
+      .filter(x => !since || new Date(x.created_at) >= since);
+    $('dName').textContent = (s ? s.name : 'ученик') + (topicFilter ? ' — ' + (list.length ? list[0].topic_name : '') : '') + ' · период: ' + $('period').options[$('period').selectedIndex].text;
+    let html = '';
+    if (!list.length) html = '<div class="hint">За выбранный период кругов нет.</div>';
+    list.forEach(x => {
+      const d = Array.isArray(x.details) ? x.details : null;
+      const t = new Date(x.created_at);
+      const time = isNaN(t.getTime()) ? escapeHtml(x.created_at) : t.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+      const cls = x.total && x.ok / x.total >= 0.6 ? 'mark-ok' : 'mark-bad';
+      html += '<div class="sess"><b>' + escapeHtml(x.topic_name) + '</b> · уровень ' + x.level + ' · <span class="' + cls + '">' + x.ok + '/' + x.total + '</span> · <span class="meta">' + time + '</span>';
+      if (!d) {
+        html += '<div class="meta">Перечень заданий недоступен: круг пройден в старой версии тренажёра (до добавления журнала).</div>';
+      } else {
+        html += '<ol>' + d.map(it => {
+          const m = it.ok ? '<span class="mark-ok">✓</span>' : '<span class="mark-bad">✗</span>';
+          const right = it.ok ? '' : ' — правильно: <b>' + escapeHtml(it.a) + '</b>';
+          return '<li>' + m + ' ' + escapeHtml(it.q) + ' — ответ ученика: <b>' + escapeHtml(it.ans || '—') + '</b>' + right + '</li>';
+        }).join('') + '</ol>';
+      }
+      html += '</div>';
+    });
+    $('detailList').innerHTML = html;
+    $('detailCard').hidden = false;
+    try { $('detailCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+  }
+
+  /* ---------- CSV ---------- */
+  $('btnCsv').onclick = () => {
+    const rows = [['Ученик', 'Тема', 'Класс', 'Уровень', 'Верно', 'Всего', 'Дата']];
+    LAST.sessions.slice().reverse().forEach(x => {
+      const s = LAST.students.find(v => v.device_id === x.device_id);
+      rows.push([s ? s.name : '—', x.topic_name, x.grade, x.level, x.ok, x.total, x.created_at]);
+    });
+    const csv = '\ufeff' + rows.map(r => r.map(v => '"' + String(v).replace(/"/g, '""') + '"').join(';')).join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    a.download = 'otchet-gruppy.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  /* ---------- старт ---------- */
+  try { CFG = JSON.parse(localStorage.getItem(LS_CFG) || 'null'); } catch (e) { CFG = null; }
+  if (CFG && CFG.url && CFG.key) { $('cfgUrl').value = CFG.url; $('cfgKey').value = CFG.key; }
+  if (CFG && CFG.url && CFG.key) $('btnSave').click(); else showCfg();
+})();
+</script>
+</body>
+</html>
