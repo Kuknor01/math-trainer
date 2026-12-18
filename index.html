@@ -183,6 +183,7 @@
         <option value="8">8 класс</option>
         <option value="9">9 класс</option>
       </select>
+      <input class="ainput" id="regCode" placeholder="Код группы (спросите у учителя)" maxlength="24" autocomplete="off" value="XK3JMY" style="text-transform:uppercase">
       <input class="ainput" id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код (4 цифры)">
       <input class="ainput" id="regPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Повторите PIN-код">
       <div class="autherr" id="regErr"></div>
@@ -3865,11 +3866,20 @@ function gWSeq9(L) {
   function init(url, anonKey, groupCode) {
     BASE = String(url || '').replace(/\/+$/, '');
     KEY = anonKey || '';
-    GROUP_CODE = groupCode || '';
+    GROUP_CODE = String(groupCode || '').trim().toUpperCase();
     GROUP_ID = '';
     idPromise = (BASE && KEY && GROUP_CODE && typeof fetch !== 'undefined')
       ? resolveGroup() : Promise.resolve(null);
     return { ready: !!(BASE && KEY && GROUP_CODE) };
+  }
+
+  /* Переключение группы (например, перед входом ученика в другой класс). */
+  function setGroup(code) {
+    const c = String(code || '').trim().toUpperCase();
+    if (!c || c === GROUP_CODE) return;
+    GROUP_CODE = c;
+    GROUP_ID = '';
+    idPromise = null;
   }
 
   /* Регистрация/переименование ученика: сначала вставка,
@@ -3930,11 +3940,11 @@ function gWSeq9(L) {
     }
   }
 
-  window.TrainerSync = { init, joinAs, pushResult, deviceId };
+  window.TrainerSync = { init, setGroup, joinAs, pushResult, deviceId };
   if (typeof globalThis !== 'undefined') globalThis.TrainerSync = window.TrainerSync;
 })();
 
-TrainerSync.init('https://sjoakovkupsoltjqzdwa.supabase.co', 'sb_publishable_vrpLqUhiwN6q_ArTE--CcQ_f8FlZrYl', 'XK3JMY');
+try { TrainerSync.init('https://sjoakovkupsoltjqzdwa.supabase.co', 'sb_publishable_vrpLqUhiwN6q_ArTE--CcQ_f8FlZrYl', localStorage.getItem('mtSyncCode') || 'XK3JMY'); } catch (e) {}
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -3968,7 +3978,7 @@ function showAuth(sec) {
 }
 function enterAs(u) {
   user = u; grade = u.grade || 1;
-  if (window.TrainerSync && u.id !== 'guest') { try { TrainerSync.joinAs(u.name); } catch (e) {} }
+  if (window.TrainerSync && u.id !== 'guest') { try { TrainerSync.setGroup(u.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.joinAs(u.name); } catch (e) {} }
   $('auth').hidden = true;
   $('whoami').textContent = 'Ученик: ' + u.name;
   $('btnLogout').hidden = false;
@@ -3997,6 +4007,8 @@ $('btnRegister').onclick = () => {
   const name = $('regName').value.trim();
   const pin = $('regPin').value.trim(), pin2 = $('regPin2').value.trim();
   const gr = Number($('regGrade').value);
+  const gcode = ($('regCode').value || '').trim().toUpperCase() || 'XK3JMY';
+  try { localStorage.setItem('mtSyncCode', gcode); } catch (e) {}
   $('regErr').textContent = '';
   if (!name) { $('regErr').textContent = 'Введите имя ученика.'; return; }
   if (!/^\d{4}$/.test(pin)) { $('regErr').textContent = 'PIN-код — это 4 цифры.'; return; }
@@ -4004,7 +4016,7 @@ $('btnRegister').onclick = () => {
   try {
     const users = Array.isArray(loadUsers()) ? loadUsers() : [];
     if (users.some(u => String(u.name || '').toLowerCase() === name.toLowerCase())) { $('regErr').textContent = 'Ученик с таким именем уже есть. Войдите или выберите другое имя.'; return; }
-    const u = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,4), name, grade: gr, pin: hpin(pin), created: new Date().toLocaleString('ru-RU') };
+    const u = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,4), name, grade: gr, pin: hpin(pin), created: new Date().toLocaleString('ru-RU'), syncCode: gcode };
     users.push(u); saveUsers(users);
     enterAs(u);
   } catch (e) {
@@ -4179,7 +4191,7 @@ function showNext() {
 function finish() {
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
-  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g }); } catch (e) {} }
+  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g }); } catch (e) {} }
   if (!isBoss) {
     const best = loadBest();
     const key = topic.id + '__L' + level;
