@@ -3957,7 +3957,7 @@ function showAuth(sec) {
 }
 function enterAs(u) {
   user = u; grade = u.grade || 1;
-  if (window.TrainerSync) { try { TrainerSync.joinAs(u.name); } catch (e) {} }
+  if (window.TrainerSync && u.id !== 'guest') { try { TrainerSync.joinAs(u.name); } catch (e) {} }
   $('auth').hidden = true;
   $('whoami').textContent = 'Ученик: ' + u.name;
   $('btnLogout').hidden = false;
@@ -4168,7 +4168,7 @@ function showNext() {
 function finish() {
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
-  if (window.TrainerSync && !isBoss) { try { TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g }); } catch (e) {} }
+  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g }); } catch (e) {} }
   if (!isBoss) {
     const best = loadBest();
     const key = topic.id + '__L' + level;
