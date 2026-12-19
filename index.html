@@ -396,7 +396,7 @@
         <button class="btn btn-primary" id="btnShowRegister">Зарегистрироваться</button>
         <button class="btn btn-ghost" id="btnShowLogin">Войти по PIN-коду</button>
         <button class="btn btn-ghost" id="btnGuest">Продолжить без регистрации</button>
-        <a class="btn btn-ghost" href="cabinet.html" style="display:block;text-align:center;text-decoration:none">Кабинет учителя</a>
+        <a class="btn btn-ghost" href="teacher.html" style="display:block;text-align:center;text-decoration:none">Кабинет учителя</a>
       </div>
     </div>
     <div class="authcard" id="authRegister" hidden>
@@ -432,7 +432,7 @@
         <button class="btn btn-primary" id="btnLogin">Войти</button>
         <button class="btn btn-ghost" id="btnToRegister">Зарегистрировать нового ученика</button>
         <button class="btn btn-ghost" id="btnGuest2">Гость</button>
-        <a class="btn btn-ghost" href="cabinet.html" style="display:block;text-align:center;text-decoration:none">Кабинет учителя</a>
+        <a class="btn btn-ghost" href="teacher.html" style="display:block;text-align:center;text-decoration:none">Кабинет учителя</a>
       </div>
     </div>
   </div>
@@ -652,8 +652,8 @@ function gFracPart(L) {
   const n = R(2,9), k = R(1,n-1), N = n * R(10,60);
   if (L === 1) return { q: `Найдите ${k}/${n} от числа ${N}.`, a: k*(N/n), hint: `Сначала одна ${n}-я: ${N} : ${n} = ${N/n}. Потом умножь на ${k}.`, sol: `1) ${N} : ${n} = ${N/n}\n2) ${N/n} × ${k} = ${k*(N/n)}` };
   if (L === 2) { const X = k*(N/n); return { q: `${k}/${n} числа равны ${X}. Найдите само число.`, a: N, hint: `Найди одну ${n}-ю: ${X} : ${k} = ${N/n}. Потом умножь на ${n}.`, sol: `1) ${X} : ${k} = ${N/n}\n2) ${N/n} × ${n} = ${N}` }; }
-  const n2 = R(2,5), k2 = R(1,n2-1);
-  return { q: `Известно, что ${k}/${n} числа равны ${k*(N/n)}. Найдите ${k2}/${n2} этого числа.`, a: k2*(N/n2), hint: 'Сначала найди само число, потом нужную часть.', sol: `1) число: ${k*(N/n)} : ${k} × ${n} = ${N}\n2) ${N} : ${n2} × ${k2} = ${k2*(N/n2)}` };
+  const n2 = R(2,5), k2 = R(1,n2-1), N3 = n * n2 * R(3,12), X3 = k * (N3 / n);
+  return { q: `Известно, что ${k}/${n} числа равны ${X3}. Найдите ${k2}/${n2} этого числа.`, a: k2 * (N3 / n2), hint: 'Сначала найди само число, потом нужную часть.', sol: `1) число: ${X3} : ${k} × ${n} = ${N3}\n2) ${N3} : ${n2} × ${k2} = ${k2 * (N3 / n2)}` };
 }
 
 function gMotionBasic(L) {
@@ -791,7 +791,8 @@ function gQuad(L) {
 
 function gQuad2(L) {
   const mx = L === 1 ? 7 : L === 2 ? 9 : 12, a = R(1, L === 1 ? 3 : L === 2 ? 4 : 5);
-  const p = R(-mx, mx), q = R(-mx, mx);
+  let p = R(-mx, mx), q = R(-mx, mx);
+  for (let tries = 0; tries < 200 && (p * q) % a !== 0; tries++) { p = R(-mx, mx); q = R(-mx, mx); }
   const b = -(p+q), c = p*q, k1 = p*q, k2 = -b*a;
   return { q: `Решите уравнение ${a}x² ${sgn(k2)} = ${k1}. В ответе укажите меньший корень.`, a: Math.min(p,q), hint: 'Подбери корни по теореме Виета, затем раздели на a.', sol: `x² ${sgn(-b)} = ${c/a}\nКорни: ${p} и ${q}. Меньший: ${Math.min(p,q)}.` };
 }
@@ -831,18 +832,30 @@ function gSystem(L) {
 
 function gProgress(L) {
   const a1 = R(1,20), d = R(2,9), n = R(5,12), an = a1 + d*(n-1);
-  if (L === 1) return { q: `Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Найдите a${n}.`, a: an, hint: 'Формула: aₙ = a₁ + d·(n−1).', sol: `a${n} = ${a1} + ${d}·${n-1} = ${an}` };
-  if (L === 2) return { q: `Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Найдите сумму первых ${n} членов.`, a: n*(2*a1+(n-1)*d)/2, hint: 'Sₙ = (a₁ + aₙ)·n : 2, где aₙ = a₁ + d·(n−1).', sol: `1) a${n} = ${an}\n2) S = (${a1} + ${an})·${n} : 2 = ${n*(2*a1+(n-1)*d)/2}` };
-  return { q: `В арифметической прогрессии d = ${d} и a${n} = ${an}. Найдите a₁.`, a: a1, hint: 'Из формулы aₙ = a₁ + d·(n−1) вырази a₁.', sol: `${an} = a₁ + ${d}·${n-1}\na₁ = ${an} − ${d*(n-1)} = ${a1}` };
+  if (L === 1) return { q: `Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Найдите a${subNum(n)}.`, a: an, hint: 'Формула: aₙ = a₁ + d·(n−1).', sol: `a${subNum(n)} = ${a1} + ${d}·${n-1} = ${an}` };
+  if (L === 2) return { q: `Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Найдите сумму первых ${n} членов.`, a: n*(2*a1+(n-1)*d)/2, hint: 'Sₙ = (a₁ + aₙ)·n : 2, где aₙ = a₁ + d·(n−1).', sol: `1) a${subNum(n)} = ${an}\n2) S = (${a1} + ${an})·${n} : 2 = ${n*(2*a1+(n-1)*d)/2}` };
+  return { q: `В арифметической прогрессии d = ${d} и a${subNum(n)} = ${an}. Найдите a₁.`, a: a1, hint: 'Из формулы aₙ = a₁ + d·(n−1) вырази a₁.', sol: `${an} = a₁ + ${d}·${n-1}\na₁ = ${an} − ${d*(n-1)} = ${a1}` };
 }
 
 function gWork(L) {
+  const fs = arr => {
+    const g = (x, y) => y ? g(y, x % y) : x;
+    let d = 1;
+    for (const x of arr) d = d / g(d, x) * x;
+    let n = 0;
+    for (const x of arr) n += d / x;
+    const gg = g(n, d);
+    return n === d ? '1' : (n / gg) + '/' + (d / gg);
+  };
   if (L === 1) { const [p,q] = P([[2,2],[3,6],[4,4],[6,3]]);
-    return { q: `Первая труба наполняет бассейн за ${p} ч, вторая — за ${q} ч. За сколько часов наполнят бассейн обе трубы вместе?`, a: 1/(1/p+1/q), hint: 'За 1 час первая наполняет 1/p бассейна, вторая — 1/q. Сложи.', sol: `1) 1/${p} + 1/${q} = ${1/p+1/q} бассейна за час\n2) вместе: ${1/(1/p+1/q)} ч` }; }
+    const t = Math.round(1/(1/p+1/q));
+    return { q: `Первая труба наполняет бассейн за ${p} ч, вторая — за ${q} ч. За сколько часов наполнят бассейн обе трубы вместе?`, a: t, hint: 'За 1 час первая наполняет 1/p бассейна, вторая — 1/q. Сложи.', sol: `1) 1/${p} + 1/${q} = ${fs([p,q])} бассейна за час\n2) вместе: ${t} ч` }; }
   if (L === 2) { const [p,q] = P([[6,12],[10,15],[5,20],[8,24],[10,40],[12,4],[9,18]]);
-    return { q: `Первая бригада выполнит работу за ${p} ч, вторая — за ${q} ч. За сколько часов они выполнят работу вместе?`, a: 1/(1/p+1/q), hint: 'Производительности складываются: 1/p + 1/q.', sol: `1) 1/${p} + 1/${q} = ${1/p+1/q} работы за час\n2) вместе: ${1/(1/p+1/q)} ч` }; }
+    const t = Math.round(1/(1/p+1/q));
+    return { q: `Первая бригада выполнит работу за ${p} ч, вторая — за ${q} ч. За сколько часов они выполнят работу вместе?`, a: t, hint: 'Производительности складываются: 1/p + 1/q.', sol: `1) 1/${p} + 1/${q} = ${fs([p,q])} работы за час\n2) вместе: ${t} ч` }; }
   const [p,q,r] = P([[2,3,6],[4,12,6],[2,4,4],[3,6,2],[6,12,4],[10,15,30],[4,4,2]]);
-  return { q: `Три трубы наполняют бассейн за ${p} ч, ${q} ч и ${r} ч. За сколько часов наполнят его все три вместе?`, a: 1/(1/p+1/q+1/r), hint: 'Сложи производительности: 1/p + 1/q + 1/r.', sol: `1) 1/${p} + 1/${q} + 1/${r} = ${1/p+1/q+1/r} бассейна за час\n2) вместе: ${1/(1/p+1/q+1/r)} ч` };
+  const t = Math.round(1/(1/p+1/q+1/r));
+  return { q: `Три трубы наполняют бассейн за ${p} ч, ${q} ч и ${r} ч. За сколько часов наполнят его все три вместе?`, a: t, hint: 'Сложи производительности: 1/p + 1/q + 1/r.', sol: `1) 1/${p} + 1/${q} + 1/${r} = ${fs([p,q,r])} бассейна за час\n2) вместе: ${t} ч` };
 }
 
 function gEstimate(L) {
@@ -1054,10 +1067,10 @@ function gArea(L) {
 
 function gGeoProg(L) {
   const b1 = R(1,5), q = 2, n = R(2,7), bn = b1 * 2**(n-1);
-  if (L === 1) return { q: `Геометрическая прогрессия: b₁ = ${b1}, знаменатель q = 2. Найдите b${n}.`, a: bn, hint: 'Каждый следующий член умножается на 2.', sol: `b${n} = ${b1} × 2^${n-1} = ${bn}` };
-  if (L === 2) return { q: `Геометрическая прогрессия: b₁ = ${b1}, q = 2. Найдите сумму первых ${n} членов.`, a: (2**n - 1)*b1, hint: 'Sₙ = b₁(qⁿ − 1)/(q − 1). При q = 2: Sₙ = b₁(2ⁿ − 1).', sol: `S = ${b1} × (2^${n} − 1) = ${b1} × ${2**n - 1} = ${(2**n-1)*b1}` };
+  if (L === 1) return { q: `Геометрическая прогрессия: b₁ = ${b1}, знаменатель q = 2. Найдите b${subNum(n)}.`, a: bn, hint: 'Каждый следующий член умножается на 2.', sol: `b${subNum(n)} = ${b1} × 2${supNum(n-1)} = ${bn}` };
+  if (L === 2) return { q: `Геометрическая прогрессия: b₁ = ${b1}, q = 2. Найдите сумму первых ${n} членов.`, a: (2**n - 1)*b1, hint: 'Sₙ = b₁(qⁿ − 1)/(q − 1). При q = 2: Sₙ = b₁(2ⁿ − 1).', sol: `S = ${b1} × (2${supNum(n)} − 1) = ${b1} × ${2**n - 1} = ${(2**n-1)*b1}` };
   const b2 = R(1,4), n2 = R(2,6);
-  return { q: `Геометрическая прогрессия: b₁ = ${b2}, q = 3. Найдите сумму первых ${n2} членов.`, a: (3**n2 - 1)*b2/2, hint: 'Sₙ = b₁(qⁿ − 1)/(q − 1) = b₁(3ⁿ − 1)/2.', sol: `S = ${b2} × (3^${n2} − 1) : 2 = ${b2} × ${3**n2 - 1} : 2 = ${(3**n2-1)*b2/2}` };
+  return { q: `Геометрическая прогрессия: b₁ = ${b2}, q = 3. Найдите сумму первых ${n2} членов.`, a: (3**n2 - 1)*b2/2, hint: 'Sₙ = b₁(qⁿ − 1)/(q − 1) = b₁(3ⁿ − 1)/2.', sol: `S = ${b2} × (3${supNum(n2)} − 1) : 2 = ${b2} × ${3**n2 - 1} : 2 = ${(3**n2-1)*b2/2}` };
 }
 
 function gFunc(L) {
@@ -1256,15 +1269,25 @@ function gBrackets7(L) {
 }
 
 function gLinFrac7(L) {
-  if (L === 1) { const a = R(2,6), b = R(1,9), x = R(1,9), c = x/a+b;
-    return { q: `Решите уравнение: x/${a} ${sgn(b)} = ${c}. Чему равен x?`, a: x, hint: `Сначала перенеси ${b}, потом умножь на ${a}.`, sol: `1) x/${a} = ${c-b}\n2) x = ${c-b} × ${a} = ${x}` }; }
-  if (L === 2) { const a = R(2,6), b = R(1,9), x = R(2,12), c = x/a;
-    return { q: `Решите уравнение: (x − ${b})/${a} = ${c}. Чему равен x?`, a: x, hint: `Сначала умножь на ${a}, потом прибавь ${b}.`, sol: `1) x − ${b} = ${c} × ${a} = ${c*a}\n2) x = ${c*a} + ${b} = ${x}` }; }
-  const a = R(2,9), b = R(1,3);
-  return { q: `Решите уравнение: ${a}/x = ${b}. Чему равен x?`, a: frac(a,b), hint: 'x — это частное от деления.', sol: `${a}/x = ${b} → x = ${a} : ${b} = ${frac(a,b)}` };
+  if (L === 1) { const a = R(2, 6), b = R(1, 9), k = R(1, 9), x = a * k, c = k + b;
+    return { q: `Решите уравнение: x/${a} ${sgn(b)} = ${c}. Чему равен x?`, a: x,
+      qh: `${fracHtml('x', a)} ${sgn(b)} = ${c}. Чему равен x?`,
+      hint: `Сначала перенеси ${b}, потом умножь на ${a}.`,
+      sol: `1) x/${a} = ${c - b}\n2) x = ${c - b} × ${a} = ${x}`,
+      solH: `1) ${fracHtml('x', a)} = ${c} − (${b}) = ${c - b}<br>2) x = ${c - b} × ${a} = ${x}` }; }
+  if (L === 2) { const a = R(2, 6), b = R(1, 9), k = R(1, 6), x = a * k + b, c = k;
+    return { q: `Решите уравнение: (x − ${b})/${a} = ${c}. Чему равен x?`, a: x,
+      qh: `${fracHtml('x \u2212 ' + b, a)} = ${c}. Чему равен x?`,
+      hint: `Сначала умножь на ${a}, потом прибавь ${b}.`,
+      sol: `1) x \u2212 ${b} = ${c} × ${a} = ${c * a}\n2) x = ${c * a} + ${b} = ${x}`,
+      solH: `1) ${fracHtml('x \u2212 ' + b, a)} = ${c}<br>2) x = ${c * a} + ${b} = ${x}` }; }
+  const a = R(2, 9), b = R(1, 3);
+  return { q: `Решите уравнение: ${a}/x = ${b}. Чему равен x?`, a: frac(a, b),
+    qh: `${fracHtml(a, 'x')} = ${b}. Чему равен x?`,
+    hint: 'x — это частное от деления.',
+    sol: `${a}/x = ${b} \u2192 x = ${a} : ${b} = ${frac(a, b)}`,
+    solH: `${fracHtml(a, 'x')} = ${b} \u2192 x = ${a} : ${b} = ${fracHtml(a, b)}` };
 }
-
-
 
 function gCircle8(L) {
   const r = R(1,20);
@@ -1300,11 +1323,11 @@ function gProb8(L) {
 function gPowSimp9(L) {
   const a = P(['a','x','m']);
   if (L === 1) { const p = R(2,6), r = R(2,6);
-    return { q: `Упростите: ${a}^${p} · ${a}^${r}. В ответе — показатель степени.`, a: p+r, hint: 'При умножении степеней показатели складываются.', sol: `${a}^${p} · ${a}^${r} = ${a}^${p+r}` }; }
+    return { q: `Упростите: ${a}${supNum(p)} · ${a}${supNum(r)}. В ответе — показатель степени.`, a: p+r, hint: 'При умножении степеней показатели складываются.', sol: `${a}${supNum(p)} · ${a}${supNum(r)} = ${a}${supNum(p+r)}` }; }
   if (L === 2) { const p = R(2,4), r = R(2,4);
-    return { q: `Упростите: (${a}^${p})^${r}. В ответе — показатель степени.`, a: p*r, hint: 'При возведении степени в степень показатели умножаются.', sol: `(${a}^${p})^${r} = ${a}^${p*r}` }; }
+    return { q: `Упростите: (${a}${supNum(p)})${supNum(r)}. В ответе — показатель степени.`, a: p*r, hint: 'При возведении степени в степень показатели умножаются.', sol: `(${a}${supNum(p)})${supNum(r)} = ${a}${supNum(p*r)}` }; }
   const p = R(3,8), r = R(2,p-1);
-  return { q: `Упростите: ${a}^${p} : ${a}^${r}. В ответе — показатель степени.`, a: p-r, hint: 'При делении степеней показатели вычитаются.', sol: `${a}^${p} : ${a}^${r} = ${a}^${p-r}` };
+  return { q: `Упростите: ${a}${supNum(p)} : ${a}${supNum(r)}. В ответе — показатель степени.`, a: p-r, hint: 'При делении степеней показатели вычитаются.', sol: `${a}${supNum(p)} : ${a}${supNum(r)} = ${a}${supNum(p-r)}` };
 }
 
 function gQuadIneq9(L) {
@@ -1371,8 +1394,8 @@ function gNumFrac4(L) {
   const n = R(2,9), k = R(1,n-1), N = n * R(10,60), X = k*(N/n);
   if (L === 1) return { q: `Найдите число, если ${k}/${n} его равны ${X}.`, a: N, hint: `Найди одну ${n}-ю: раздели ${X} на ${k}, затем умножь на ${n}.`, sol: `1) ${X} : ${k} = ${N/n}\n2) ${N/n} × ${n} = ${N}` };
   if (L === 2) return { q: `${k}/${n} числа равны ${X}. Найдите само число.`, a: N, hint: `Одна доля: ${X} : ${k} = ${N/n}. Всё число: ${N/n} × ${n}.`, sol: `${X} : ${k} × ${n} = ${N}` };
-  const n2 = R(2,5), k2 = R(1,n2-1);
-  return { q: `Известно, что ${k}/${n} числа равны ${X}. Найдите ${k2}/${n2} этого числа.`, a: k2*(N/n2), hint: 'Сначала найди само число, потом нужную часть.', sol: `1) число: ${X} : ${k} × ${n} = ${N}\n2) ${N} : ${n2} × ${k2} = ${k2*(N/n2)}` };
+  const n2 = R(2,5), k2 = R(1,n2-1), N3 = n * n2 * R(3,12), X3 = k * (N3 / n);
+  return { q: `Известно, что ${k}/${n} числа равны ${X3}. Найдите ${k2}/${n2} этого числа.`, a: k2 * (N3 / n2), hint: 'Сначала найди само число, потом нужную часть.', sol: `1) число: ${X3} : ${k} × ${n} = ${N3}\n2) ${N3} : ${n2} × ${k2} = ${k2 * (N3 / n2)}` };
 }
 
 function gDecCmp5(L) {
@@ -1445,14 +1468,14 @@ function gScale6(L) {
     sol: `${k} м = ${k*100} см\nМасштаб 1 : ${k*100}` };
 }
 function gNegPow8(L) {
-  if (L <= 2) { const a = R(L===1?2:2, L===1?4:9), b = R(1,3);
-    return { q: `Вычислите: ${a}^−${b} = ? (ответ — дробь)`, a: frac(1, Math.pow(a,b)),
-      hint: 'a^−n = 1/a^n. Сначала возведи в степень, затем запиши обратную дробь.',
-      sol: `${a}^−${b} = 1/${Math.pow(a,b)} = ${frac(1, Math.pow(a,b))}` }; }
+  if (L <= 2) { const a = R(2, L === 1 ? 4 : 9), b = R(1, 3), p = Math.pow(a, b);
+    return { q: `Вычислите: ${a}\u207B${supNum(b)} = ? (ответ — дробь)`, a: frac(1, p),
+      hint: 'a\u207B\u207F = 1/a\u207F. Сначала возведи в степень, затем запиши обратную дробь.',
+      sol: `${a}\u207B${supNum(b)} = 1/${p} = ${frac(1, p)}` }; }
   const a2 = P([2,3]), b2 = R(2,4);
-  return { q: `Вычислите: ${a2}^−${b2} × ${a2}^${b2+1} = ?`, a: a2,
-    hint: `При умножении степеней показатели складываются: −${b2} + ${b2+1} = 1.`,
-    sol: `${a2}^−${b2} × ${a2}^${b2+1} = ${a2}^1 = ${a2}` };
+  return { q: `Вычислите: ${a2}\u207B${supNum(b2)} × ${a2}${supNum(b2 + 1)} = ?`, a: a2,
+    hint: `При умножении степеней показатели складываются: \u2212${b2} + ${b2 + 1} = 1.`,
+    sol: `${a2}\u207B${supNum(b2)} × ${a2}${supNum(b2 + 1)} = ${a2}\u00b9 = ${a2}` };
 }
 
 function gIdab8(L) {
@@ -1469,7 +1492,7 @@ function gIdab8(L) {
 function gCompound9(L) {
   const p = P([10,20]), N = R(2,9)*100, n = L === 1 ? 1 : L === 2 ? 2 : R(2,3);
   let v = N; const steps = [];
-  for (let i = 0; i < n; i++) { const add = v*p/100; steps.push(`${v} + ${add} = ${v+add}`); v += add; }
+  for (let i = 0; i < n; i++) { const add = Math.round(v*p/100); steps.push(`${v} + ${add} = ${v+add}`); v += add; }
   if (L === 3) return { q: `Вклад ${N} руб. под ${p}% годовых на ${n} года (проценты на всю сумму). На сколько рублей вырастет вклад за это время?`, a: v-N,
     hint: `Каждый год сумма умножается на ${1+p/100}. Найди итог и вычти исходную сумму.`,
     sol: steps.join('\n') + `\nИтог: ${v} руб.\nПрирост: ${v} − ${N} = ${v-N} руб.` };
@@ -1483,10 +1506,10 @@ function gProgN9(L) {
   if (L === 1) return { q: `Арифметическая прогрессия: a₁ = ${a1}, d = ${d}. Известно, что aₙ = ${an}. Найдите n.`, a: n,
     hint: 'Из формулы aₙ = a₁ + d(n−1) вырази n.',
     sol: `${an} = ${a1} + ${d}(n−1)\n${d}(n−1) = ${an-a1}\nn − 1 = ${(an-a1)/d}\nn = ${n}` };
-  if (L === 2) return { q: `Арифметическая прогрессия: a₁ = ${a1}, a${n} = ${an}. Найдите разность d.`, a: d,
+  if (L === 2) return { q: `Арифметическая прогрессия: a₁ = ${a1}, a${subNum(n)} = ${an}. Найдите разность d.`, a: d,
     hint: 'd = (aₙ − a₁) : (n − 1).',
     sol: `d = (${an} − ${a1}) : ${n-1} = ${an-a1} : ${n-1} = ${d}` };
-  return { q: `В арифметической прогрессии d = ${d} и a${n} = ${an}. Найдите a₁.`, a: a1,
+  return { q: `В арифметической прогрессии d = ${d} и a${subNum(n)} = ${an}. Найдите a₁.`, a: a1,
     hint: 'Из формулы aₙ = a₁ + d(n−1) вырази a₁.',
     sol: `${an} = a₁ + ${d}·${n-1}\na₁ = ${an} − ${d*(n-1)} = ${a1}` };
 }
@@ -1738,7 +1761,9 @@ const TOPICS = [
 {id:'coldiv3',   n:'Деление в столбик',               g:3, gen:L=>gColDiv3(L)},
 {id:'coldivrem3',n:'Деление с остатком в столбик',    g:3, gen:L=>gColDivRem3(L)},
 {id:'coldiv4',   n:'Деление в столбик: большие числа', g:4, gen:L=>gColDiv4(L)},
-{id:'coldivrem4',n:'Деление с остатком: большие числа', g:4, gen:L=>gColDivRem4(L)}
+{id:'coldivrem4',n:'Деление с остатком: большие числа', g:4, gen:L=>gColDivRem4(L)},
+{id:'req7',      n:'Решите уравнение',                g:7, gen:L=>gReq7(L)},
+{id:'rfrac7',    n:'Уравнение с дробями: округление',  g:7, gen:L=>gRFrac7(L)}
 ];
 
 const QMAP = {
@@ -1751,7 +1776,7 @@ gcdlcm:1,sortfrac:1,dineq:1,round6:1,prime6:1,wratio6:1,wpage6:1,fracexpr:2,prop
 brackets7:1,poly7:1,pow7:1,wphys7:1,lineq:2,linfrac7:2,fsm:2,factor7:2,wageq7:2,wcons7:2,graph7:3,wfun7:3,wmix7:3,motion7:3,monom7:3,ang7:4,wsm7:4,wext7:4,para7:4,isos7:4,
 roots8:1,simpl8:1,negpow8:1,fsm8:1,idab8:1,quad8:2,wquad8:2,ineq8:2,wpct8:2,system8:3,pifagor:3,wpif8:3,wshadow8:3,area8:3,vol8:3,wtiles8:3,parab8:3,circle8:4,trig8:4,prob8:4,wtwo8:4,avgmed8:4,wrange8:4,std8:4,comb8:4,
 powsimp9:1,func9:1,quad9:1,wabs9:1,quadineq9:2,vertex9:2,viet9:2,wopt9:2,factorq9:2,progress:3,progn9:3,geoprog:3,wgrow9:3,wseq9:3,work9:4,mix9:4,spdavg9:4,compound9:4,wdiv9:4,wprob9:4,wbuysys9:4,wtariff9:4,wtax9:4,wteam9:4,wmode9:4,
-wrem3:3,mul1000:4,cube5:3,volcube5:4,ratio6:3,polymul7:3,polyang8:4,similar8:4,progsum9:3,comb9:4,coladd2:2,colsub2:3,colmul3:3,coldiv3:3,coldivrem3:3,coldiv4:4,coldivrem4:4
+wrem3:3,mul1000:4,cube5:3,volcube5:4,ratio6:3,polymul7:3,polyang8:4,similar8:4,progsum9:3,comb9:4,coladd2:2,colsub2:3,colmul3:3,coldiv3:3,coldivrem3:3,coldiv4:4,coldivrem4:4,req7:3,rfrac7:4
 };
 TOPICS.forEach(t => { t.q = QMAP[t.id] || 4; });
 
@@ -1924,8 +1949,10 @@ function gWPct8(L) {
   if (l === 2) { const price = R(2,9)*100, a = P([10,20,25,50]);
     return { q: `Цена товара выросла на ${a}%, и теперь он стоит ${price*(100+a)/100} руб. Какой была первоначальная цена (в рублях)?`, a: price, hint: `Новая цена — ${(100+a)}% от старой.`, sol: `1) 1% = ${price*(100+a)/100} : ${100+a} = ${price/100} руб.\n2) старая цена: ${price/100} × 100 = ${price} руб.` }; }
   const pair = P([[20,20],[50,30],[20,10],[10,20],[30,20]]);
-  const net = Math.abs((1+pair[0]/100)*(1-pair[1]/100)*100 - 100);
-  return { q: `Цена товара выросла на ${pair[0]}%, а потом снизилась на ${pair[1]}%. На сколько процентов изменилась цена по сравнению с первоначальной? (Ответ — модуль изменения.)`, a: net, hint: `Представь цену за 1: коэффициенты ${(1+pair[0]/100)} и ${(1-pair[1]/100)}.`, sol: `1) коэффициент роста: ${(1+pair[0]/100)}, падения: ${(1-pair[1]/100)}\n2) итог: ${(1+pair[0]/100)} × ${(1-pair[1]/100)} = ${(1+pair[0]/100)*(1-pair[1]/100)}\n3) изменение: ${Math.abs(net)}%` };
+  const kr = (100 + pair[0]) / 100, kf = (100 - pair[1]) / 100;
+  const kv = (100 + pair[0]) * (100 - pair[1]);
+  const net = Math.abs(kv - 10000) / 100;
+  return { q: `Цена товара выросла на ${pair[0]}%, а потом снизилась на ${pair[1]}%. На сколько процентов изменилась цена по сравнению с первоначальной? (Ответ — модуль изменения.)`, a: net, hint: `Представь цену за 1: коэффициенты ${kr} и ${kf}.`, sol: `1) коэффициент роста: ${kr}, падения: ${kf}\n2) итог: ${kr} × ${kf} = ${kv / 10000}\n3) изменение: ${net}%` };
 }
 
 function gWDiv9(L) {
@@ -2602,9 +2629,9 @@ function gWGrow9(L) {
   const l = L || 1;
   const a = R(2,8), b = R(2,5);
   if (l === 1) { const d = R(3,10);
-    return { q: `В первый день спортсмен отжался ${a} раз, а каждый следующий день — на ${b} раза больше. Сколько раз он отожмётся на ${d}-й день?`, a: a + (d-1)*b, hint: 'Это арифметическая прогрессия: aₙ = a₁ + (n − 1)·d.', sol: `1) a${d} = ${a} + (${d} − 1) × ${b}\n2) = ${a} + ${(d-1)*b} = ${a + (d-1)*b}` }; }
+    return { q: `В первый день спортсмен отжался ${a} раз, а каждый следующий день — на ${b} раза больше. Сколько раз он отожмётся на ${d}-й день?`, a: a + (d-1)*b, hint: 'Это арифметическая прогрессия: aₙ = a₁ + (n − 1)·d.', sol: `1) a${subNum(d)} = ${a} + (${d} − 1) × ${b}\n2) = ${a} + ${(d-1)*b} = ${a + (d-1)*b}` }; }
   if (l === 2) { const d = R(4,10), s = d*(2*a + (d-1)*b)/2;
-    return { q: `В первый день спортсмен отжался ${a} раз, каждый следующий — на ${b} раза больше. Сколько всего отжиманий он сделает за ${d} дней?`, a: s, hint: `Сумма прогрессии: S = n × (a₁ + aₙ) : 2.`, sol: `1) a${d} = ${a} + (${d}-1) × ${b} = ${a + (d-1)*b}\n2) S = ${d} × (${a} + ${a + (d-1)*b}) : 2 = ${s}` }; }
+    return { q: `В первый день спортсмен отжался ${a} раз, каждый следующий — на ${b} раза больше. Сколько всего отжиманий он сделает за ${d} дней?`, a: s, hint: `Сумма прогрессии: S = n × (a₁ + aₙ) : 2.`, sol: `1) a${subNum(d)} = ${a} + (${d}-1) × ${b} = ${a + (d-1)*b}\n2) S = ${d} × (${a} + ${a + (d-1)*b}) : 2 = ${s}` }; }
   const d0 = R(4,9), s0 = d0*(2*a + (d0-1)*b)/2, sPrev = (d0-1)*(2*a + (d0-2)*b)/2;
   const X = sPrev + R(1, a + (d0-1)*b - 1);
   return { q: `В первый день копилка пополнялась на ${a} руб., а каждый следующий день — на ${b} руб. больше. На какой день сумма в копилке впервые превысит ${X} руб.?`, a: d0, hint: `Считай сумму прогрессии день за днём или по формуле.`, sol: `1) сумма за ${d0-1} дней: ${sPrev} руб.\n2) за ${d0} дней: ${s0} руб.\n3) впервые больше ${X}: на ${d0}-й день` };
@@ -2777,6 +2804,7 @@ function gWMix7(L) {
     return { q: `Смешали ${m1} кг воды и ${m2} кг сиропа. Какая часть смеси — сироп? (ответ дробью)`, a: `${m2}/${m1+m2}`, hint: 'Общая масса: вода + сироп.', sol: `всего: ${m1} + ${m2} = ${m1+m2} кг; сироп: ${m2}/${m1+m2}` }; }
   if (l === 2) { let a1 = R(1,4), c1 = P([0,10,20]), c2 = P([40,50,60,90]), C = 0, tries = 0;
     while (((a1*1*c1 + 1*c2) % (a1+1) !== 0 || C === 0) && tries++ < 50) { a1 = R(1,4); c1 = P([0,10,20]); c2 = P([40,50,60,90]); }
+    if ((a1*c1 + c2) % (a1+1) !== 0) a1 = 4;
     C = (a1*c1 + c2)/(a1+1);
     return { q: `Смешали ${a1} кг раствора с концентрацией ${c1}% и 1 кг раствора с концентрацией ${c2}%. Какова концентрация смеси (в %)?`, a: C, hint: 'Считай чистое вещество: масса × доля.', sol: `1) чистого: ${a1} × ${c1}% + 1 × ${c2}% = ${a1*c1+c2} «кг·%»\n2) масса: ${a1+1} кг\n3) ${a1*c1+c2} : ${a1+1} = ${C}%` }; }
   const x = R(1,3), mult = R(1,3), a = x*mult, c1 = P([0,5]), C = R(12,20), c2 = C + (C-c1)*mult;
@@ -2983,20 +3011,20 @@ function gDigits4(L) {
 function gDRnd5(L) {
   if (L === 1) {
     const a = R(1, 9), b = R(0, 9), c = R(0, 9);
-    const base = a + b / 10, ans = c >= 5 ? base + 0.1 : base;
+    const tenths = a * 10 + b + (c >= 5 ? 1 : 0), ans = tenths / 10;
     return { q: `Округлите число ${a},${b}${c} до десятых.`, a: ans,
       hint: `Смотри на цифру сотых: это ${c}. Если 5 или больше — округляем вверх.`,
       sol: `Сотые — ${c}. ${c >= 5 ? 'Округляем вверх' : 'Оставляем как есть'}: ${fmtDec(ans)}.` };
   }
   if (L === 2) {
     const a = R(1, 9), b = R(0, 9), c = R(0, 9), d = R(0, 9);
-    const v = a + b / 10 + c / 100, ans = d >= 5 ? Math.round(v * 100) / 100 + 0.01 : v;
+    const hundredths = a * 100 + b * 10 + c + (d >= 5 ? 1 : 0), ans = hundredths / 100;
     return { q: `Округлите число ${a},${b}${c}${d} до сотых.`, a: ans,
       hint: `Смотри на цифру тысячных: это ${d}. Если 5 или больше — округляем вверх.`,
       sol: `Тысячные — ${d}. ${d >= 5 ? 'Округляем вверх' : 'Отбрасываем лишнее'}: ${fmtDec(ans)}.` };
   }
   const a = R(1, 9), b = R(0, 9), c = R(0, 9), d = R(0, 9);
-  const v = a + b / 10 + c / 100 + d / 1000, ans = Math.round(v);
+  const ans = a + (b >= 5 ? 1 : 0);
   return { q: `Округлите число ${a},${b}${c}${d} до целых.`, a: ans,
     hint: 'Смотри на цифру десятых: 5 и больше — округляем вверх.',
     sol: `Десятые — ${b}. Округляем: ${fmtDec(ans)}.` };
@@ -3473,10 +3501,10 @@ function gSq5(L) {
 
 function gWDec5(L) {
   if (L === 1) {
-    const a = R(20, 90), b = R(1, 9), price = a + b / 10;
-    return { q: `Покупка стоила ${fmtDec(price)} руб. Сколько сдачи со 100 руб (в рублях)?`, a: 100 - price,
+    const a = R(20, 90), b = R(1, 9), price = a + b / 10, ch = (1000 - a * 10 - b) / 10;
+    return { q: `Покупка стоила ${fmtDec(price)} руб. Сколько сдачи со 100 руб (в рублях)?`, a: ch,
       hint: 'Сдача = 100 − стоимость.',
-      sol: `100 − ${fmtDec(price)} = ${fmtDec(100 - price)} руб.` };
+      sol: `100 − ${fmtDec(price)} = ${fmtDec(ch)} руб.` };
   }
   if (L === 2) {
     const p = R(20, 90) * 2, m = P([0.5, 1.5, 2.5]), cost = p * m;
@@ -3978,18 +4006,18 @@ function gPow7(L) {
   const v = R(1, 3);
   if (v === 1) {
     const x = R(3, 6);
-    return { q: `Найдите x, если 2^x = ${Math.pow(2, x)}.`, a: x,
+    return { q: `Найдите x, если 2ˣ = ${Math.pow(2, x)}.`, a: x,
       hint: 'Какая степень двойки даёт это число?',
       sol: `2 в степени ${x} — это ${Math.pow(2, x)}.` };
   }
   if (v === 2) {
     const x = R(2, 4);
-    return { q: `Найдите x, если 3^x = ${Math.pow(3, x)}.`, a: x,
+    return { q: `Найдите x, если 3ˣ = ${Math.pow(3, x)}.`, a: x,
       hint: 'Перемножай тройки, пока не получишь это число.',
       sol: `3 в степени ${x} — это ${Math.pow(3, x)}.` };
   }
   const x = R(2, 3);
-  return { q: `Найдите x, если 5^x = ${Math.pow(5, x)}.`, a: x,
+  return { q: `Найдите x, если 5ˣ = ${Math.pow(5, x)}.`, a: x,
     hint: 'Перемножай пятёрки.',
     sol: `5 в степени ${x} — это ${Math.pow(5, x)}.` };
 }
@@ -4339,6 +4367,16 @@ function fracHtml(n, d) {
   return '<span class="frac"><span class="fnum">' + n + '</span><span class="fden">' + d + '</span></span>';
 }
 
+// ===== Единый формат: запятая в десятичных, типографский минус =====
+function ruDec(s) {
+  s = String(s);
+  s = s.replace(/(\d)\.(\d)/g, '$1,$2');
+  s = s.replace(/(\d)-(\d)/g, '$1\u2212$2');
+  s = s.replace(/(^|[\s(\[=<>+\u00d7:;,])(-)(?=\d)/g, '$1\u2212');
+  return s;
+}
+function numRu(v) { return ruDec(v); }
+
 function fracify(s) {
   s = String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const out = [];
@@ -4494,22 +4532,22 @@ function gStd8(L) {
     const m = R(1, 9), k = R(2, 3), n = m * Math.pow(10, k);
     const disp = String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
     return { q: `Каков порядок числа ${disp} — показатель степени 10 в его стандартной записи?`, a: k,
-      hint: 'Стандартная запись: a × 10^n, где 1 ≤ a < 10.',
-      sol: `${disp} = ${m} × 10^${k}. Порядок — ${k}.` };
+      hint: 'Стандартная запись: a × 10ⁿ, где 1 ≤ a < 10.',
+      sol: `${disp} = ${m} × 10${supNum(k)}. Порядок — ${k}.` };
   }
   if (L === 2) {
     const m = R(1, 9), k = R(1, 4);
     const small = '0,' + '0'.repeat(k - 1) + m;
-    return { q: `Число ${small} записано в стандартном виде: a × 10^n. Чему равно n?`, a: -k,
+    return { q: `Число ${small} записано в стандартном виде: a × 10ⁿ. Чему равно n?`, a: -k,
       hint: 'Для чисел меньше 1 порядок отрицательный.',
-      sol: `${small} = ${m} × 10^−${k}. n = ${-k}.` };
+      sol: `${small} = ${m} × 10⁻${supNum(k)}. n = ${-k}.` };
   }
   const a = R(2, 5), ka = R(2, 5), b = R(2, 5), kb = R(2, 5);
   const mant = a * b, exp = ka + kb;
   const order = mant >= 10 ? exp + 1 : exp;
-  return { q: `Перемножьте: (${a} × 10^${ka}) × (${b} × 10^${kb}). Чему равен порядок n результата (стандартная запись a × 10^n)?`, a: order,
+  return { q: `Перемножьте: (${a} × 10${supNum(ka)}) × (${b} × 10${supNum(kb)}). Чему равен порядок n результата (стандартная запись a × 10ⁿ)?`, a: order,
     hint: 'Перемножь множители и степени по отдельности.',
-    sol: `${a} × ${b} = ${mant}; 10^${ka} × 10^${kb} = 10^${exp}. Получается ${mant} × 10^${exp}; если ${mant} ≥ 10, порядок увеличивается на 1: n = ${order}.` };
+    sol: `${a} × ${b} = ${mant}; 10${supNum(ka)} × 10${supNum(kb)} = 10${supNum(exp)}. Получается ${mant} × 10${supNum(exp)}; если ${mant} ≥ 10, порядок увеличивается на 1: n = ${order}.` };
 }
 
 function gComb8(L) {
@@ -5497,6 +5535,84 @@ function gColDivRem4(L) {
 }
 
 
+
+// ===== Новая партия: +2 темы «уравнение с округлением» =====
+
+function gReq7(L) {
+  const round2 = v => Math.round(v * 100) / 100;
+  if (L === 1) {
+    let a = R(2, 9), k = R(1, 30);
+    while (k % a === 0) k++;
+    let b = R(-15, 15);
+    if (b === 0) b = R(1, 9);
+    const c = b + k;
+    return { q: `Решите уравнение: ${a}x ${sgn(b)} = ${c}. Если ответ не целый, округлите до сотых.`, a: round2(k / a),
+      hint: `Перенеси ${b} вправо и раздели на ${a}. Если не делится нацело — округли до сотых.`,
+      sol: `1) ${a}x = ${c} − (${b}) = ${k}\n2) x = ${k} : ${a} = ${frac(k, a)} ≈ ${round2(k / a)}` };
+  }
+  if (L === 2) {
+    const da = R(2, 9), a = R(da + 1, 20), c = a - da;
+    let num = R(da, 40);
+    while (num % da === 0) num++;
+    let b = R(-10, 10);
+    if (b === 0) b = R(1, 5);
+    const d = b + num;
+    return { q: `Решите уравнение: ${a}x ${sgn(b)} = ${c}x ${sgn(d)}. Если ответ не целый, округлите до сотых.`, a: round2(num / da),
+      hint: 'Слагаемые с x — влево, числа — вправо. Если частное нецелое, округли до сотых.',
+      sol: `1) ${da}x = ${d} − (${b}) = ${num}\n2) x = ${num} : ${da} = ${frac(num, da)} ≈ ${round2(num / da)}` };
+  }
+  const a = R(3, 9), b = R(1, 9), q1 = R(1, 9), r = R(1, a - 1), c = a * (q1 + b) + r;
+  return { q: `Решите уравнение: ${a}(x + ${b}) = ${c}. Если ответ не целый, округлите до сотых.`, a: round2(c / a - b),
+    hint: `Раздели обе части на ${a}, затем вычти ${b}. Ответ округли до сотых, если он не целый.`,
+    sol: `1) x + ${b} = ${c} : ${a} = ${frac(c, a)} ≈ ${round2(c / a)}\n2) x = ${round2(c / a)} − ${b} = ${round2(c / a - b)}` };
+}
+
+function gRFrac7(L) {
+  const round2 = v => Math.round(v * 100) / 100;
+  if (L === 1) {
+    let p = R(3, 19), c = R(2, 9);
+    while (p % c === 0) p++;
+    const x = round2(p / c);
+    return { q: `Решите уравнение: ${p}/x = ${c}. Если ответ не целый, округлите до сотых.`, a: x,
+      qh: `${fracHtml(p, 'x')} = ${c}. Если ответ не целый, округлите до сотых.`,
+      hint: `x — это ${p} : ${c}. Если делится с остатком, округли до сотых.`,
+      sol: `x = ${p} : ${c} = ${frac(p, c)} \u2248 ${x}`,
+      solH: `${fracHtml(p, 'x')} = ${c} \u2192 x = ${fracHtml(p, c)} \u2248 ${x}` };
+  }
+  if (L === 2) {
+    const a = R(2, 6), p = R(1, 9);
+    let qq = R(2, 9);
+    while ((a * p) % qq === 0 && qq < 97) qq++;
+    const x = round2(a * p / qq);
+    return { q: `Решите уравнение: x/${a} = ${p}/${qq}. Если ответ не целый, округлите до сотых.`, a: x,
+      qh: `${fracHtml('x', a)} = ${fracHtml(p, qq)}. Если ответ не целый, округлите до сотых.`,
+      hint: `Умножай накрест: x × ${qq} = ${a} × ${p}.`,
+      sol: `x = ${a} × ${p} : ${qq} = ${a * p}/${qq} = ${frac(a * p, qq)} \u2248 ${x}`,
+      solH: `${fracHtml('x', a)} = ${fracHtml(p, qq)} \u2192 x = ${a} × ${p} : ${qq} = ${fracHtml(a * p, qq)} \u2248 ${x}` };
+  }
+  let a = R(2, 6), b = R(1, 9), c = R(2, 6), d = R(2, 9);
+  for (let tries = 0; tries < 60; tries++) {
+    a = R(2, 6); b = R(1, 9); c = R(2, 6); d = R(2, 9);
+    if (c * d > b && (c * d - b) % a !== 0) break;
+  }
+  const num = c * d - b;
+  return { q: `Решите уравнение: (${a}x + ${b})/${c} = ${d}. Если ответ не целый, округлите до сотых.`, a: round2(num / a),
+    qh: `${fracHtml(a + 'x + ' + b, c)} = ${d}. Если ответ не целый, округлите до сотых.`,
+    hint: `Умножь обе части на ${c}, перенеси ${b} и раздели на ${a}. Округли при необходимости.`,
+    sol: `1) ${a}x + ${b} = ${c} × ${d} = ${c * d}\n2) ${a}x = ${c * d} \u2212 (${b}) = ${num}\n3) x = ${num} : ${a} \u2248 ${round2(num / a)}`,
+    solH: `1) ${fracHtml(a + 'x + ' + b, c)} = ${d}<br>2) ${a}x + ${b} = ${c} × ${d} = ${c * d}<br>3) ${a}x = ${c * d} \u2212 (${b}) = ${num}<br>4) x = ${num} : ${a} \u2248 ${round2(num / a)}` };
+}
+// ===== Помощники «как в учебнике»: степени и индексы =====
+const SUPD = '\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079';
+const SUBD = '\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089';
+function supNum(n) { return String(n).split('').map(c => SUPD[+c]).join(''); }
+function subNum(n) { return String(n).split('').map(c => SUBD[+c]).join(''); }
+function ansFrag(a) {
+  const s = String(a);
+  const m = s.match(/^(-?\d+)\/(\d+)$/);
+  return m ? fracHtml(m[1], m[2]) : s;
+}
+
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -5704,7 +5820,7 @@ function startTimer() {
       markDot(qNum-1, false);
       record(curTid, false);
       $('feedback').className = 'feedback bad';
-      $('feedback').textContent = 'Время вышло! Правильный ответ: ' + cur.a;
+      $('feedback').textContent = 'Время вышло! Правильный ответ: ' + numRu(cur.a);
       showSolution();
       showNext();
     }
@@ -5730,7 +5846,7 @@ function nextQuestion() {
   locked = false;
   qNum++;
   if (SVGFUN[curTid] && !cur.svg) { try { cur.svg = SVGFUN[curTid](cur); } catch (e) {} }
-  $('qtext').innerHTML = cur.qh || fracify(ruFixNumWords(cur.q));
+  $('qtext').innerHTML = ruDec(cur.qh || fracify(ruFixNumWords(cur.q)));
   const qsvg = $('qsvg');
   if (cur.svg) { qsvg.innerHTML = cur.svg; qsvg.hidden = false; } else { qsvg.innerHTML = ''; qsvg.hidden = true; }
   lastQ = cur.q;
@@ -5750,7 +5866,7 @@ function nextQuestion() {
       const bb = document.createElement('button');
       bb.type = 'button';
       bb.className = 'mchoice';
-      bb.textContent = o.label;
+      bb.textContent = ruDec(o.label);
       bb.onclick = () => {
         $('answer').value = o.value;
         const all = mcb.querySelectorAll('.mchoice');
@@ -5777,7 +5893,7 @@ function markDot(i, ok) {
 }
 
 function showSolution() {
-  $('solutionText').innerHTML = cur.solH || fracify(ruFixNumWords(cur.sol || 'Правильный ответ: \u0001' + cur.a + '\u0001'));
+  $('solutionText').innerHTML = ruDec(cur.solH || fracify(ruFixNumWords(cur.sol || 'Правильный ответ: \u0001' + ansFrag(cur.a) + '\u0001')));
   $('solution').hidden = false;
 }
 
@@ -5813,7 +5929,7 @@ function submit(userAnswer) {
   locked = true;
   stopTimer();
   const ok = cur.check ? cur.check(userAnswer) : ansEqual(cur.a, userAnswer);
-  try { sessionLog.push({ q: String(cur.q || '').slice(0,200), a: String(cur.a || '').slice(0,120), ans: String(userAnswer).slice(0,60), ok: !!ok }); } catch (e) {}
+  try { sessionLog.push({ q: ruDec(String(cur.q || '')).slice(0,200), a: ruDec(String(cur.a || '')).slice(0,120), ans: String(userAnswer).slice(0,60), ok: !!ok }); } catch (e) {}
   markDot(qNum-1, ok);
   record(curTid, ok);
   if (ok) {
@@ -5824,8 +5940,8 @@ function submit(userAnswer) {
     streak = 0;
     $('feedback').className = 'feedback bad';
     $('feedback').textContent = cur.check
-      ? 'Не совсем. Пример верного ответа: ' + cur.a
-      : 'Не совсем. Правильный ответ: ' + cur.a;
+      ? 'Не совсем. Пример верного ответа: ' + numRu(cur.a)
+      : 'Не совсем. Правильный ответ: ' + numRu(cur.a);
     showSolution();
   }
   $('stStreak').textContent = streak; $('stOk').textContent = okCount;
@@ -6153,7 +6269,9 @@ const FORMULAS = [
 {g:3, t:'Деление в столбик', f:'подбирай по разрядам: сколько раз делитель помещается', d:'Проверка: делитель × частное = делимое.'},
 {g:3, t:'Деление в столбик с остатком', f:'a = b × частное + остаток (остаток < b)', d:'Остаток всегда меньше делителя.'},
 {g:4, t:'Деление на многозначное', f:'делим первую неполную часть делимого на делитель', d:'Подбирай наибольшее частное, которое не превышает часть.'},
-{g:4, t:'Остаток при делении', f:'последний остаток меньше делителя', d:'Проверка: делитель × частное + остаток = делимое.'}
+{g:4, t:'Остаток при делении', f:'последний остаток меньше делителя', d:'Проверка: делитель × частное + остаток = делимое.'},
+{g:7, t:'Округление в уравнениях', f:'x = k : a; если не делится нацело — округлить до сотых', d:'2,333… → 2,33; 2,666… → 2,67.'},
+{g:7, t:'Пропорция в уравнении', f:'x/a = p/q → x = a·p/q', d:'Умножай накрест: x·q = a·p.'}
 ];
 
 let refGrade = 0; // 0 — все классы
@@ -6379,7 +6497,9 @@ const REF_MAP = {
 'Деление в столбик': ['coldiv3',1],
 'Деление с остатком в столбик': ['coldivrem3',1],
 'Деление в столбик: большие числа': ['coldiv4',1],
-'Деление с остатком: большие числа': ['coldivrem4',1]
+'Деление с остатком: большие числа': ['coldivrem4',1],
+'Решите уравнение': ['req7',1],
+'Уравнение с дробями: округление': ['rfrac7',1]
 };
 
 function refKey() { return 'mt_ref__' + user.id; }
@@ -6453,16 +6573,16 @@ $('btnSkip').onclick = () => {
   if (locked) return;
   locked = true; stopTimer();
   streak = 0; markDot(qNum-1, false); record(curTid, false);
-  try { sessionLog.push({ q: String(cur.q || '').slice(0,200), a: String(cur.a || '').slice(0,120), ans: '—', ok: false }); } catch (e) {}
+  try { sessionLog.push({ q: ruDec(String(cur.q || '')).slice(0,200), a: ruDec(String(cur.a || '')).slice(0,120), ans: '—', ok: false }); } catch (e) {}
   $('feedback').className = 'feedback bad';
-  $('feedback').textContent = cur.check ? 'Пропущено. Пример верного ответа: ' + cur.a : 'Пропущено. Правильный ответ: ' + cur.a;
+  $('feedback').textContent = cur.check ? 'Пропущено. Пример верного ответа: ' + numRu(cur.a) : 'Пропущено. Правильный ответ: ' + numRu(cur.a);
   showSolution();
   $('stStreak').textContent = streak;
   if (qNum >= 10) $('btnNext').textContent = 'Итоги';
   showNext();
 };
 $('btnHint').onclick = () => {
-  $('hintbox').textContent = '💡 ' + ruFixNumWords(cur.hint || '');
+  $('hintbox').textContent = '💡 ' + ruDec(ruFixNumWords(cur.hint || ''));
   $('hintbox').hidden = false;
 };
 $('btnAgain').onclick = () => {
