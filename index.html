@@ -350,6 +350,16 @@
   }
   @media (max-width: 1200px) { .sideart { display: none; } }
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
+
+  /* ===== Подвал ===== */
+  .footer {
+    margin-top: 44px; padding: 24px 16px 10px; text-align: center;
+    font-size: 13px; color: #7a766c; line-height: 1.8;
+    border-top: 1px solid rgba(43,42,38,.08);
+  }
+  .footer .fdev { font-weight: 700; color: #55524a; }
+  .footer a { color: #3b6ef5; text-decoration: none; font-weight: 700; }
+  .footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -6476,5 +6486,14 @@ window.addEventListener('error', e => {
   }
 });
 </script>
+<footer class="footer">
+  <div class="fcopy">© 2026 «Математика от Алексеевича». Все права защищены.</div>
+  <div class="fdev">Разработчик — Мельников Кирилл Алексеевич</div>
+  <div class="fcontacts">Вопросы и предложения:
+    <a href="https://vk.ru/kuknor" target="_blank" rel="noopener">VK</a> ·
+    <a href="https://t.me/Kuknor" target="_blank" rel="noopener">Telegram @Kuknor</a> ·
+    <a href="mailto:kirillmelnikov842@gmail.com">kirillmelnikov842@gmail.com</a>
+  </div>
+</footer>
 </body>
 </html>
