@@ -132,7 +132,7 @@
   </section>
 
   <section class="card" id="userCard" hidden>
-    <div class="row"><span class="who" id="whoLine"></span><button class="grey" id="btnLogout2">Выйти</button></div>
+    <div class="row"><span class="who" id="whoLine"></span><button class="grey" id="btnCfg">Supabase</button><button class="grey" id="btnLogout2">Выйти</button></div>
   </section>
 
   <main id="app" hidden>
@@ -5810,6 +5810,8 @@ const REF_MAP = {
 
   /* ============ РЕЗУЛЬТАТЫ (кабинет, Supabase) ============ */
   const LS_CFG = 'mtCabinetCfg', LS_AUTH = 'mtCabinetAuth';
+  const SUPA_URL = 'https://sjoakovkupsoltjqzdwa.supabase.co';
+  const SUPA_KEY = 'sb_publishable_vrpLqUhiwN6q_ArTE--CcQ_f8FlZrYl';
   let CFG = null, AUTH = null, GID = null, GROUPS = [];
   let LAST = { students: [], sessions: [] };
 
@@ -5913,6 +5915,7 @@ const REF_MAP = {
   };
   function doLogout() { AUTH = null; try { localStorage.removeItem(LS_AUTH); } catch (e) {} GID = null; LAST = { students: [], sessions: [] }; $('gTitleLabel').textContent = ''; showAuth(); }
   $('btnLogout').onclick = doLogout;
+  $('btnCfg').onclick = () => { $('cfgCard').hidden = false; window.scrollTo(0, 0); };
   $('btnLogout2').onclick = doLogout;
 
   async function loadGroups() {
@@ -6066,8 +6069,16 @@ const REF_MAP = {
   };
 
   try { CFG = JSON.parse(localStorage.getItem(LS_CFG) || 'null'); } catch (e) { CFG = null; }
+  if (!CFG || !CFG.url || !CFG.key) CFG = { url: SUPA_URL, key: SUPA_KEY };
   if (CFG && CFG.url && CFG.key) { $('cfgUrl').value = CFG.url; $('cfgKey').value = CFG.key; }
-  if (CFG && CFG.url && CFG.key) $('btnSave').click(); else showCfg();
+  try { AUTH = JSON.parse(localStorage.getItem(LS_AUTH) || 'null'); } catch (e) { AUTH = null; }
+  (async () => {
+    if (AUTH && AUTH.token) {
+      const renewed = await refreshAuth();
+      showApp(); loadGroups();
+      if (!renewed) setErr('authErr', 'Сессия истекла, обновить её не удалось — войдите заново.');
+    } else showAuth();
+  })();
 
   /* ============ ЗАДАНИЯ ============ */
   let curGrade = 0, curTopicIdx = -1;
