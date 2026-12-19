@@ -9,7 +9,13 @@
   [hidden] { display: none !important; }
   body {
     font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: #f4f2ec; color: #2b2a26; min-height: 100vh;
+    color: #2b2a26; min-height: 100vh;
+    background:
+      radial-gradient(640px 320px at 6% -4%, rgba(255,204,0,.22), transparent 62%),
+      radial-gradient(720px 360px at 102% -2%, rgba(59,110,245,.16), transparent 62%),
+      radial-gradient(820px 420px at 50% 118%, rgba(46,180,136,.12), transparent 62%),
+      linear-gradient(180deg, #fbfaf4, #f1efe7);
+    background-attachment: fixed;
   }
   .app { max-width: 780px; margin: 0 auto; padding: 20px 16px 60px; }
   header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
@@ -18,30 +24,46 @@
     box-shadow: 0 2px 6px rgba(0,0,0,.12);
   }
   .logo img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  h1 { font-size: 22px; }
+  h1 { font-size: 23px; letter-spacing: -.2px; }
   .sub { font-size: 13px; color: #7a766c; }
 
   .grades { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
   .grades button {
-    padding: 8px 14px; border-radius: 10px; border: 1.5px solid #d9d4c8;
+    padding: 8px 16px; border-radius: 999px; border: 1.5px solid #e2ddd0;
     background: #fff; font-size: 14px; cursor: pointer; font-weight: 600; color: #55524a;
+    transition: all .15s ease;
   }
-  .grades button.active { background: #2b2a26; color: #ffcc00; border-color: #2b2a26; }
+  .grades button:hover { border-color: #3b6ef5; color: #3b6ef5; }
+  .grades button.active {
+    background: linear-gradient(135deg, #3b6ef5, #2f56c9); color: #fff; border-color: transparent;
+    box-shadow: 0 4px 12px rgba(59,110,245,.35);
+  }
 
   .toolbar { display: flex; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
   .toolbar .tool {
-    padding: 10px 16px; border-radius: 12px; border: 1.5px dashed #b98f00;
-    background: #fff8e0; font-size: 14px; font-weight: 700; cursor: pointer; color: #6b5200;
+    padding: 10px 18px; border-radius: 999px; border: 1.5px solid #f0df9a;
+    background: #fffbe8; font-size: 14px; font-weight: 700; cursor: pointer; color: #6b5200;
+    transition: all .15s ease; box-shadow: 0 2px 6px rgba(185,143,0,.10);
   }
-  .toolbar .tool:hover { background: #fdf0bf; }
-  .toolbar .tool.grey { border-color: #b6b0a2; background: #efece4; color: #55524a; }
+  .toolbar .tool:hover { background: #fdf0bf; transform: translateY(-1px); box-shadow: 0 4px 10px rgba(185,143,0,.18); }
+  .toolbar .tool.grey { border-color: #d8d3c6; background: #f3f1e9; color: #55524a; box-shadow: none; }
 
   .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin-bottom: 22px; }
   .topic {
-    background: #fff; border: 1.5px solid #e4dfd3; border-radius: 14px; padding: 12px 14px;
-    cursor: pointer; transition: transform .1s, box-shadow .1s; text-align: left; font: inherit;
+    position: relative; background: #fff; border: 1.5px solid #eceadf; border-radius: 16px; padding: 12px 14px;
+    cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    text-align: left; font: inherit; box-shadow: 0 2px 8px rgba(43,42,38,.05);
   }
-  .topic:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,.08); border-color: #ffcc00; }
+  .topic:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(43,42,38,.12); border-color: #3b6ef5; }
+  .topic::before {
+    content: ''; position: absolute; top: 12px; right: 12px;
+    width: 9px; height: 9px; border-radius: 50%;
+  }
+  .topic:nth-child(5n+1)::before { background: #3b6ef5; }
+  .topic:nth-child(5n+2)::before { background: #ffb020; }
+  .topic:nth-child(5n+3)::before { background: #2eb488; }
+  .topic:nth-child(5n+4)::before { background: #e05a3a; }
+  .topic:nth-child(5n+5)::before { background: #9b5de5; }
   .topic .tname { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
   .topic .tstars { font-size: 13px; color: #c9a600; }
   .topic .tstat { font-size: 12px; color: #8a8578; margin-top: 3px; }
@@ -54,23 +76,35 @@
   .mode input { accent-color: #2b2a26; }
 
   .dots { display: flex; gap: 5px; margin-bottom: 14px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: #ddd8cb; }
-  .dot.ok { background: #37a93c; }
-  .dot.bad { background: #d94a3a; }
-  .dot.cur { background: #ffcc00; outline: 2px solid #b98f00; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #e3dfd2; transition: background .2s ease; }
+  .dot.ok { background: #2eb488; }
+  .dot.bad { background: #e05a3a; }
+  .dot.cur { background: #3b6ef5; animation: dotpulse 1.3s ease-in-out infinite; }
 
-  .qcard { background: #fff; border: 1.5px solid #e4dfd3; border-radius: 18px; padding: 22px; box-shadow: 0 3px 14px rgba(0,0,0,.05); }
-  .qtag { display: inline-block; font-size: 12px; font-weight: 700; color: #6b5200; background: #fff3c4; border-radius: 8px; padding: 3px 9px; margin-bottom: 10px; }
+  .qcard { background: #fff; border: 1.5px solid #eceadf; border-radius: 22px; padding: 24px; box-shadow: 0 10px 34px rgba(43,42,38,.09); }
+  .qtag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .3px; color: #6b5200; background: linear-gradient(135deg, #fff3c4, #ffe98f); border-radius: 999px; padding: 4px 12px; margin-bottom: 12px; box-shadow: 0 2px 6px rgba(185,143,0,.18); }
   .qtext { font-size: 21px; font-weight: 700; line-height: 1.45; margin-bottom: 16px; white-space: pre-line; }
   .answer-row { display: flex; gap: 10px; }
+    .mchoices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 2px; }
+    .mchoice { padding: 9px 20px; border-radius: 999px; border: 1.5px solid #c9d0e0; background: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: all .13s ease; }
+    .mchoice:hover { border-color: #3b6ef5; color: #3b6ef5; transform: translateY(-1px); box-shadow: 0 3px 10px rgba(59,110,245,.16); }
+    .mchoice.sel { transform: none; box-shadow: 0 3px 10px rgba(59,110,245,.3); }
+    .mchoice.sel { background: #3b6ef5; border-color: #3b6ef5; color: #fff; }
+    .sysq { display: inline-flex; align-items: center; vertical-align: middle; }
+    .sysbrace { display: inline-flex; align-items: center; margin-right: 5px; }
+    .sysbrace svg { display: block; height: 3.1em; width: auto; }
+    .syseqs { display: inline-block; text-align: left; line-height: 1.55; }
   #answer {
-    flex: 1; font-size: 19px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #d9d4c8;
-    outline: none; background: #faf9f5;
+    flex: 1; font-size: 19px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #d9d4c8;
+    outline: none; background: #fdfcf9; transition: border-color .15s ease, box-shadow .15s ease;
   }
-  #answer:focus { border-color: #b98f00; }
-  .btn { padding: 12px 20px; border-radius: 12px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; }
-  .btn-primary { background: #2b2a26; color: #ffcc00; }
+  #answer:focus { border-color: #3b6ef5; box-shadow: 0 0 0 4px rgba(59,110,245,.14); background: #fff; }
+  .btn { padding: 12px 22px; border-radius: 14px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; transition: transform .12s ease, box-shadow .12s ease, background .15s ease; }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: linear-gradient(135deg, #3b6ef5, #2f56c9); color: #fff; box-shadow: 0 4px 14px rgba(59,110,245,.35); }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgba(59,110,245,.45); }
   .btn-ghost { background: transparent; border: 1.5px solid #d9d4c8; color: #55524a; }
+  .btn-ghost:hover { border-color: #3b6ef5; color: #3b6ef5; }
   .btn:disabled { opacity: .45; cursor: default; }
   .actions { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
 
@@ -78,19 +112,24 @@
   .feedback.ok { color: #2c8a30; }
   .feedback.bad { color: #c23b2c; }
   .hintbox {
-    margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #fff8e0;
+    margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #fffbe8, #fff4cf);
     border: 1px solid #f0df9a; font-size: 14px; line-height: 1.55; white-space: pre-line;
+    box-shadow: 0 2px 8px rgba(185,143,0,.08);
   }
   .solution {
-    margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #eef6ee;
+    margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #f2faf2, #e6f4e6);
     border: 1px solid #cde3cd; font-size: 14px; line-height: 1.6; white-space: pre-line;
+    box-shadow: 0 2px 8px rgba(46,130,70,.08);
   }
   .solution .solhead { font-weight: 800; margin-bottom: 4px; color: #2c6e30; }
-  .timer { height: 6px; border-radius: 3px; background: #eee9dd; margin-top: 16px; overflow: hidden; }
-  .timer > div { height: 100%; background: #ffcc00; width: 100%; }
+  .timer { height: 8px; border-radius: 4px; background: #eee9dd; margin-top: 16px; overflow: hidden; }
+  .timer > div { height: 100%; background: linear-gradient(90deg, #ffd83d, #ff9d2e); width: 100%; border-radius: 4px; transition: width .2s linear; }
 
   .summary { text-align: center; padding: 30px 10px; }
-  .summary .big { font-size: 30px; font-weight: 800; margin: 8px 0; }
+  .summary .big {
+    font-size: 34px; font-weight: 800; margin: 8px 0;
+    background: linear-gradient(90deg, #3b6ef5, #9b5de5); -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
   .stars-big { font-size: 42px; letter-spacing: 4px; }
   .summary p { color: #6b675d; margin-bottom: 18px; }
 
@@ -98,7 +137,7 @@
   .whoami { margin-left: auto; font-size: 13px; color: #6b675d; font-weight: 700; }
   #btnLogout { margin-left: 8px; padding: 8px 14px; font-size: 13px; }
   .overlay { position: fixed; inset: 0; background: rgba(43,42,38,.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; overflow-y: auto; }
-  .authcard { background: #fff; border-radius: 18px; padding: 26px; width: min(430px, 94vw); max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 10px 40px rgba(0,0,0,.25); }
+  .authcard { background: #fff; border-radius: 22px; padding: 28px; width: min(430px, 94vw); max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 18px 60px rgba(30,30,50,.28); animation: cardin .25s ease; }
   .authcard h2 { margin-bottom: 8px; }
   .authnote { font-size: 13px; color: #7a766c; line-height: 1.5; margin: 6px 0 14px; }
   .ainput { width: 100%; font-size: 16px; padding: 11px 13px; border-radius: 10px; border: 1.5px solid #d9d4c8; background: #faf9f5; outline: none; margin-bottom: 10px; font-family: inherit; }
@@ -262,9 +301,72 @@
   .frac .fden { padding: 0 5px; }
 .anshint { font-size: 12.5px; color: #7a8095; margin: 8px 2px 0; }
   @media (max-width: 480px) { .logo { width: 64px; height: 64px; border-radius: 14px; } }
+
+  /* ===== Дизайн v3: анимации и штрихи ===== */
+  @keyframes dotpulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(59,110,245,.45); }
+    50% { box-shadow: 0 0 0 6px rgba(59,110,245,0); }
+  }
+  @keyframes cardin {
+    from { opacity: 0; transform: translateY(10px) scale(.98); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fbin {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: none; }
+  }
+  .feedback { animation: fbin .2s ease; }
+  .qcard, .teacher, .refcard { animation: cardin .22s ease; }
+  .lvbtn { transition: all .13s ease; }
+  .lvbtn:hover:not(.lock) { border-color: #3b6ef5; color: #3b6ef5; transform: translateY(-1px); }
+  .stats b { font-variant-numeric: tabular-nums; }
+  .answer-row { align-items: center; }
+  .overlay { backdrop-filter: blur(3px); }
+  ::selection { background: rgba(59,110,245,.22); }
+
+  /* ===== Дизайн v3: боковые декорации ===== */
+  .app { position: relative; z-index: 1; }
+  .sideart {
+    position: fixed; top: 0; bottom: 0; width: 150px;
+    pointer-events: none; z-index: 0; overflow: hidden;
+  }
+  .sideart.left { left: 0; }
+  .sideart.right { right: 0; }
+  .art {
+    position: absolute; width: 56px; height: 56px; border-radius: 17px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 25px; font-weight: 800; color: #fff;
+    box-shadow: 0 8px 22px rgba(43,42,38,.16);
+    opacity: .92; animation: artbob 7s ease-in-out infinite alternate;
+  }
+  .art.c1 { background: linear-gradient(135deg, #4c7dff, #2f56c9); }
+  .art.c2 { background: linear-gradient(135deg, #ffbf47, #f09a10); }
+  .art.c3 { background: linear-gradient(135deg, #35c69b, #1e9a76); }
+  .art.c4 { background: linear-gradient(135deg, #f0715a, #d9432c); }
+  .art.c5 { background: linear-gradient(135deg, #ab74ef, #8447d4); }
+  @keyframes artbob {
+    from { transform: translateY(-9px) rotate(-5deg); }
+    to { transform: translateY(9px) rotate(5deg); }
+  }
+  @media (max-width: 1200px) { .sideart { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
 </style>
 </head>
 <body>
+<div class="sideart left" aria-hidden="true">
+  <div class="art c1" style="top:9%;left:26px;animation-delay:0s">÷</div>
+  <div class="art c2" style="top:22%;left:70px;animation-delay:-1.2s">×</div>
+  <div class="art c3" style="top:36%;left:34px;animation-delay:-2.4s">π</div>
+  <div class="art c4" style="top:52%;left:74px;animation-delay:-3.1s">√</div>
+  <div class="art c5" style="top:68%;left:30px;animation-delay:-4.3s">%</div>
+</div>
+<div class="sideart right" aria-hidden="true">
+  <div class="art c3" style="top:11%;right:28px;animation-delay:-0.7s">+</div>
+  <div class="art c5" style="top:25%;right:72px;animation-delay:-1.9s">Σ</div>
+  <div class="art c1" style="top:40%;right:32px;animation-delay:-2.8s">½</div>
+  <div class="art c2" style="top:56%;right:70px;animation-delay:-3.6s">2²</div>
+  <div class="art c4" style="top:71%;right:26px;animation-delay:-4.7s">?</div>
+</div>
 <div class="app">
   <header>
     <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgCAMAAAC8EZcfAAACQFBMVEX+9s3/8Ln+7bn76br86K/55bb35bX05bn45bP65ar55LX35LX45LL55Kz447T54rb54av54aL44KL53pz347L34LDx4bT236f236D42qj32KP525D52JD31KH41JL4zpn514L31H7303320nz3zoH2znH104v0z4P1zYj0zH7yzobf06z10Xr00Hrzz3r0zHz0zHX4x4P3xlL3yFH3xVH4x1D2yFD4xlD3xlD2xlD3xVD2x0/3xk/2xU/2w2z2w1H2w1D2xE/2wk71wk71vWv1u1P1vVH2wU71wU71vE/zxn7zxXjzv3/zvnb0xFbzwFLzvVTzvU/ytWXztVbztlXzt1Tzs1T0uVHztFPzs1LwwXzwv2rwtnLxs1TpvHnotG3TwJS/up/xrGLxq1rxrlnxqVnxr1jxq1jysFXwsFTxrlbvrVXzqlXxqlXwqlTxpVnxpFbxpFXypVTxpVTwpVTwoVbwoVTwoFPwnVPwl1HtqlzuoFXtnlTtnVLtm1Ptm1LsmlHsllXtllPtmFLtlVLsmFDslFDlq2Ljo1TinlDml1DOpHXXllWro4mTm4bukVPukFLtkVLukVDtkVDuj1Ltj1LtjVLsjlLtjlDujFLsjFHtilLsiVHtiFHsh1HthVHrjlDrilHriFHrhlHrhk/qhVHaj0zXh0yljHB+inbOfEfFeknIckOXdV10cGRYdl9LbllKbVhVZ1tAZ1RoV0paVU5PV1hLTks5UF03S142Slw8REoxQU4qPEwkMkAWJTVk9MmFAAA66ElEQVR42qW7h19TaffuHRJCF0VpOhbagBgFdVABQUAeGzGPClZ60FHsoohSFJUSFBIFVGyjqBgIShgjxREI/9q5rnXvgDPze895z+csw85OSMjXa9V7Z2/d1t9++23bb7Tt27bt5N1O7OVs246HGVszM7bl5ObmZGbiLjNna15GRs727IyMgrz8vP/m5ecf2revsDBv//68vLxDtL17D+Hfnj17YXsOH95zeM8e3NH27DnGf8eOHj12rOLksaMlJ2ElFWLnKyrO1p49W1t79gzs7Nkz506f+12zJt1vPgOdBor9bfzZkZmds21bZuZO7G3Lyc7Mycjemp25FZaFn7z8gnxw5hfm5fn4DhFv797DCu3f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" alt="Математика от Алексеевича"></div>
@@ -379,6 +481,7 @@
         <input id="answer" placeholder="Твой ответ" autocomplete="off">
         <button class="btn btn-primary" id="btnCheck">Проверить</button>
       </div>
+      <div class="mchoices" id="mchoices" hidden></div>
       <div class="anshint" id="anshint" hidden></div>
       <div class="feedback" id="feedback"></div>
       <div class="hintbox" id="hintbox" hidden></div>
@@ -694,6 +797,12 @@ function gPythagoras(L) {
 
 
 
+function sysEqHtml(l1, l2) {
+  const bp = 'M 12 1.5 C 5.5 2.5, 6.5 9, 6.5 17 C 6.5 25, 6.5 29.5, 2 33 C 6.5 36.5, 6.5 41, 6.5 49 C 6.5 57, 5.5 63.5, 12 64.5';
+  const svg = '<svg viewBox="0 0 14 66" width="15" height="66" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="' + bp + '"/></svg>';
+  return '<span class="sysq"><span class="sysbrace">' + svg + '</span><span class="syseqs">' + l1 + '<br>' + l2 + '</span></span>';
+}
+
 function gSystem(L) {
   const x = R(-6,6), y = R(-6,6);
   const pick = () => L >= 2 ? P([-4,-3,-2,-1,1,2,3,4]) : R(1,4);
@@ -701,8 +810,13 @@ function gSystem(L) {
   let a2 = pick(), b2 = pick();
   if (a1*b2 === a2*b1) b2 = b2 === 4 ? 1 : b2 + 1;
   const c2 = a2*x + b2*y;
-  if (L === 3) return { q: `Система:\n  ${a1}x ${sgn(b1)} = ${c1}\n  ${a2}x ${sgn(b2)} = ${c2}\nНайдите x + y.`, a: x+y, hint: 'Найди x и y (сложением или подстановкой), затем сложи их.', sol: `Решение: x = ${x}, y = ${y}\nx + y = ${x+y}` };
-  return { q: `Система:\n  ${a1}x ${sgn(b1)} = ${c1}\n  ${a2}x ${sgn(b2)} = ${c2}\nНайдите x.`, a: x, hint: 'Умножь уравнения и вычти одно из другого, чтобы убрать y.', sol: `Решение: x = ${x}, y = ${y}` };
+  const ax = v => v === 1 ? '' : (v === -1 ? '\u2212' : (v < 0 ? '\u2212' + Math.abs(v) : String(v)));
+  const by = v => v === 1 ? '+ ' : v === -1 ? '\u2212 ' : sgn(v);
+  const cs = v => v < 0 ? '\u2212' + Math.abs(v) : String(v);
+  const eq1 = `${ax(a1)}x ${by(b1)}y = ${cs(c1)}`;
+  const eq2 = `${ax(a2)}x ${by(b2)}y = ${cs(c2)}`;
+  if (L === 3) return { q: `Система:\n  ${eq1}\n  ${eq2}\nНайдите x + y.`, qh: `Система: ${sysEqHtml(eq1, eq2)} Найдите x + y.`, a: x+y, hint: 'Найди x и y (сложением или подстановкой), затем сложи их.', sol: `Решение: x = ${x}, y = ${y}\nx + y = ${x+y}` };
+  return { q: `Система:\n  ${eq1}\n  ${eq2}\nНайдите x.`, qh: `Система: ${sysEqHtml(eq1, eq2)} Найдите x.`, a: x, hint: 'Умножь уравнения и вычти одно из другого, чтобы убрать y.', sol: `Решение: x = ${x}, y = ${y}` };
 }
 
 function gProgress(L) {
@@ -1597,7 +1711,24 @@ const TOPICS = [
 {id:'mixedmul6', n:'Умножение смешанных чисел',       g:6, gen:L=>gMixedMul6(L)},
 {id:'monom7',    n:'Одночлены и многочлены',          g:7, gen:L=>gMonom7(L)},
 {id:'parab8',    n:'Функция y = x²',                  g:8, gen:L=>gParab8(L)},
-{id:'factorq9',  n:'Разложение трёхчлена',            g:9, gen:L=>gFactorQ9(L)}
+{id:'factorq9',  n:'Разложение трёхчлена',            g:9, gen:L=>gFactorQ9(L)},
+{id:'wrem3',     n:'Задачи: деление с остатком',      g:3, gen:L=>gWRem3(L)},
+{id:'mul1000',   n:'Умножение и деление на 1000',     g:4, gen:L=>gMul1000(L)},
+{id:'cube5',     n:'Куб числа',                       g:5, gen:L=>gCube5(L)},
+{id:'volcube5',  n:'Объём куба',                      g:5, gen:L=>gVolCube5(L)},
+{id:'ratio6',    n:'Отношения',                       g:6, gen:L=>gRatio6(L)},
+{id:'polymul7',  n:'Умножение многочленов',           g:7, gen:L=>gPolyMul7(L)},
+{id:'polyang8',  n:'Сумма углов многоугольника',      g:8, gen:L=>gPolyAng8(L)},
+{id:'similar8',  n:'Подобные треугольники',           g:8, gen:L=>gSimilar8(L)},
+{id:'progsum9',  n:'Прогрессия: сумма',               g:9, gen:L=>gProgSum9(L)},
+{id:'comb9',     n:'Комбинаторика: выбор двух',       g:9, gen:L=>gComb9(L)},
+{id:'coladd2',   n:'Сложение в столбик',              g:2, gen:L=>gColAdd2(L)},
+{id:'colsub2',   n:'Вычитание в столбик',             g:2, gen:L=>gColSub2(L)},
+{id:'colmul3',   n:'Умножение в столбик',             g:3, gen:L=>gColMul3(L)},
+{id:'coldiv3',   n:'Деление в столбик',               g:3, gen:L=>gColDiv3(L)},
+{id:'coldivrem3',n:'Деление с остатком в столбик',    g:3, gen:L=>gColDivRem3(L)},
+{id:'coldiv4',   n:'Деление в столбик: большие числа', g:4, gen:L=>gColDiv4(L)},
+{id:'coldivrem4',n:'Деление с остатком: большие числа', g:4, gen:L=>gColDivRem4(L)}
 ];
 
 const QMAP = {
@@ -1609,7 +1740,8 @@ shorten5:1,fracadd:1,fracsub5:1,fracint5:1,mixed5:1,decimals:2,decmul5:2,decdiv5
 gcdlcm:1,sortfrac:1,dineq:1,round6:1,prime6:1,wratio6:1,wpage6:1,fracexpr:2,prop6:2,proptask6:2,invprop6:2,wprice6:2,wpart6:2,mixedmul6:2,neg6:3,negcmp6:3,negmul6:3,negdiv6:3,brkneg6:3,negmix6:3,coord6:3,percentw:4,river6:4,scale6:4,abs6:4,wtemp6:4,wpipe6:4,wfreq6:4,wball6:4,wchain6:4,frexpr6:4,fraceq6:4,
 brackets7:1,poly7:1,pow7:1,wphys7:1,lineq:2,linfrac7:2,fsm:2,factor7:2,wageq7:2,wcons7:2,graph7:3,wfun7:3,wmix7:3,motion7:3,monom7:3,ang7:4,wsm7:4,wext7:4,para7:4,isos7:4,
 roots8:1,simpl8:1,negpow8:1,fsm8:1,idab8:1,quad8:2,wquad8:2,ineq8:2,wpct8:2,system8:3,pifagor:3,wpif8:3,wshadow8:3,area8:3,vol8:3,wtiles8:3,parab8:3,circle8:4,trig8:4,prob8:4,wtwo8:4,avgmed8:4,wrange8:4,std8:4,comb8:4,
-powsimp9:1,func9:1,quad9:1,wabs9:1,quadineq9:2,vertex9:2,viet9:2,wopt9:2,factorq9:2,progress:3,progn9:3,geoprog:3,wgrow9:3,wseq9:3,work9:4,mix9:4,spdavg9:4,compound9:4,wdiv9:4,wprob9:4,wbuysys9:4,wtariff9:4,wtax9:4,wteam9:4,wmode9:4
+powsimp9:1,func9:1,quad9:1,wabs9:1,quadineq9:2,vertex9:2,viet9:2,wopt9:2,factorq9:2,progress:3,progn9:3,geoprog:3,wgrow9:3,wseq9:3,work9:4,mix9:4,spdavg9:4,compound9:4,wdiv9:4,wprob9:4,wbuysys9:4,wtariff9:4,wtax9:4,wteam9:4,wmode9:4,
+wrem3:3,mul1000:4,cube5:3,volcube5:4,ratio6:3,polymul7:3,polyang8:4,similar8:4,progsum9:3,comb9:4,coladd2:2,colsub2:3,colmul3:3,coldiv3:3,coldivrem3:3,coldiv4:4,coldivrem4:4
 };
 TOPICS.forEach(t => { t.q = QMAP[t.id] || 4; });
 
@@ -1895,6 +2027,404 @@ function gAddCol2(L) {
   return { q: `${a} + ${b} = ?`, a: a+b, hint: 'Складывай столбиком: единицы, десятки, сотни.', sol: `${a} + ${b} = ${a+b}` };
 }
 
+
+function clockSvg(h, m) {
+  const F1 = v => (Math.round(v * 10) / 10).toString();
+  let ticks = '';
+  for (let i = 0; i < 12; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 6;
+    const big = i % 3 === 0;
+    ticks += '<line x1="' + F1(50 + 40 * Math.cos(a)) + '" y1="' + F1(50 + 40 * Math.sin(a)) +
+      '" x2="' + F1(50 + (big ? 47 : 45) * Math.cos(a)) + '" y2="' + F1(50 + (big ? 47 : 45) * Math.sin(a)) +
+      '" stroke="#2a2d37" stroke-width="' + (big ? 2.5 : 1.2) + '"/>';
+  }
+  const ha = -Math.PI / 2 + ((h % 12) + m / 60) * Math.PI / 6;
+  const ma = -Math.PI / 2 + m * Math.PI / 30;
+  return '<svg viewBox="0 0 100 100" width="132" height="132" class="doli-svg">' +
+    '<circle cx="50" cy="50" r="48" fill="#ffffff" stroke="#2a2d37" stroke-width="2"/>' + ticks +
+    '<line x1="50" y1="50" x2="' + F1(50 + 25 * Math.cos(ha)) + '" y2="' + F1(50 + 25 * Math.sin(ha)) + '" stroke="#3b6ef5" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<line x1="50" y1="50" x2="' + F1(50 + 38 * Math.cos(ma)) + '" y2="' + F1(50 + 38 * Math.sin(ma)) + '" stroke="#e05a3a" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<circle cx="50" cy="50" r="2.6" fill="#2a2d37"/></svg>';
+}
+
+function lineSvg(lo, hi, marks) {
+  const W = 320, pad = 16, y = 56;
+  const X = v => pad + (v - lo) / (hi - lo) * (W - 2 * pad);
+  let s = '<line x1="' + (pad - 6) + '" y1="' + y + '" x2="' + (W - pad + 4) + '" y2="' + y + '" stroke="#2a2d37" stroke-width="2"/>';
+  s += '<path d="M' + (W - pad + 1) + ' ' + (y - 4) + ' L' + (W - pad + 9) + ' ' + y + ' L' + (W - pad + 1) + ' ' + (y + 4) + '" fill="#2a2d37"/>';
+  for (let v = lo; v <= hi; v++) {
+    const x = X(v);
+    s += '<line x1="' + x.toFixed(1) + '" y1="' + (y - 5) + '" x2="' + x.toFixed(1) + '" y2="' + (y + 5) + '" stroke="#8a91a5" stroke-width="1.2"/>';
+    if (hi - lo <= 24) s += '<text x="' + x.toFixed(1) + '" y="' + (y + 19) + '" text-anchor="middle" font-size="10" fill="#5a6072">' + v + '</text>';
+  }
+  (marks || []).forEach(mk => {
+    const x = X(mk.v);
+    s += '<circle cx="' + x.toFixed(1) + '" cy="' + y + '" r="4.5" fill="#3b6ef5"/>';
+    s += '<text x="' + x.toFixed(1) + '" y="' + (y - 11) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#3b6ef5">' + mk.label + '</text>';
+  });
+  return '<svg viewBox="0 0 ' + W + ' 92" width="320" height="92" class="doli-svg">' + s + '</svg>';
+}
+
+function polySvg(name, cx, cy, r) {
+  const N = { 'треугольник': 3, 'квадрат': 4, 'пятиугольник': 5, 'шестиугольник': 6 }[name] || 4;
+  let pts = '', dots = '';
+  for (let i = 0; i < N; i++) {
+    const a = -Math.PI / 2 + i * 2 * Math.PI / N;
+    const px = (cx + r * Math.cos(a)).toFixed(1), py = (cy + r * Math.sin(a)).toFixed(1);
+    pts += (i ? ' ' : '') + px + ',' + py;
+    dots += '<circle cx="' + px + '" cy="' + py + '" r="2.4" fill="#e05a3a"/>';
+  }
+  return '<polygon points="' + pts + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="2"/>' + dots;
+}
+
+function polysSvg(names) {
+  const list = names.slice(0, 2);
+  const cxs = list.length === 2 ? [44, 148] : [95];
+  let inner = '';
+  list.forEach((nm, i) => {
+    inner += polySvg(nm, cxs[i], 40, 29) +
+      '<text x="' + cxs[i] + '" y="88" text-anchor="middle" font-size="11" fill="#5a6072">' + nm + '</text>';
+  });
+  return '<svg viewBox="0 0 192 94" width="192" height="94" class="doli-svg">' + inner + '</svg>';
+}
+
+function arcPath(vx, vy, a1, a2, r) {
+  let d = a2 - a1;
+  while (d > Math.PI) d -= 2 * Math.PI;
+  while (d < -Math.PI) d += 2 * Math.PI;
+  let s = '';
+  for (let i = 0; i <= 14; i++) {
+    const a = a1 + d * i / 14;
+    s += (i ? ' L' : 'M') + (vx + r * Math.cos(a)).toFixed(1) + ' ' + (vy + r * Math.sin(a)).toFixed(1);
+  }
+  return '<path d="' + s + '" fill="none" stroke="#3b6ef5" stroke-width="2"/>';
+}
+
+function angleSvg(deg) {
+  const d = Math.max(4, Math.min(180, deg)) * Math.PI / 180;
+  const vx = 30, vy = 90;
+  const x2 = vx + 62 * Math.cos(-d), y2 = vy + 62 * Math.sin(-d);
+  const x3 = vx + (deg === 180 ? -62 : 62), y3 = vy;
+  let s = '<line x1="' + vx + '" y1="' + vy + '" x2="' + x3.toFixed(1) + '" y2="' + y3.toFixed(1) + '" stroke="#2a2d37" stroke-width="2.5" stroke-linecap="round"/>';
+  s += '<line x1="' + vx + '" y1="' + vy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#2a2d37" stroke-width="2.5" stroke-linecap="round"/>';
+  if (deg === 90) {
+    s += '<rect x="' + (vx + 9) + '" y="' + (vy - 9) + '" width="9" height="9" fill="none" stroke="#3b6ef5" stroke-width="1.8"/>';
+  } else {
+    s += arcPath(vx, vy, 0, -d, 20);
+  }
+  const lx = vx + 33 * Math.cos(-d / 2), ly = vy + 33 * Math.sin(-d / 2);
+  s += '<text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#3b6ef5">' + deg + '\u00b0</text>';
+  return '<svg viewBox="0 0 120 100" width="120" height="100" class="doli-svg">' + s + '</svg>';
+}
+
+function triAngleSvg(a1, a2, mode) {
+  const AX = 18, AY = 86, BX = 102, BY = 86;
+  const rad = x => x * Math.PI / 180;
+  let al, be;
+  if (mode === 0) { al = a1; be = a2; }
+  else if (mode === 1) { al = (180 - a1) / 2; be = al; }
+  else { al = a1; be = 90; }
+  const t = (BX - AX) * Math.sin(rad(be)) / Math.sin(rad(al + be));
+  const cx = AX + t * Math.cos(rad(al)), cy = AY - t * Math.sin(rad(al));
+  let s = '<polygon points="' + AX + ',' + AY + ' ' + BX + ',' + BY + ' ' + cx.toFixed(1) + ',' + cy.toFixed(1) + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="2"/>';
+  s += arcPath(AX, AY, 0, -rad(al), 15);
+  s += arcPath(BX, BY, rad(180), rad(180 + be), 15);
+  const da = Math.atan2(AY - cy, AX - cx), db = Math.atan2(BY - cy, BX - cx);
+  s += arcPath(cx, cy, da, db, 15);
+  const dA = -al / 2, dB = rad(180 + be / 2);
+  let dC = (da + db) / 2;
+  if (dC - da > Math.PI) dC -= 2 * Math.PI;
+  if (da - dC > Math.PI) dC += 2 * Math.PI;
+  const labA = mode === 1 ? '?' : a1 + '\u00b0';
+  const labB = mode === 1 ? '?' : (mode === 2 ? '90\u00b0' : a2 + '\u00b0');
+  const labC = mode === 0 ? '?' : (mode === 2 ? '?' : a1 + '\u00b0');
+  s += '<text x="' + (AX + 25 * Math.cos(dA)).toFixed(1) + '" y="' + (AY + 25 * Math.sin(dA) + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#3b6ef5">' + labA + '</text>';
+  s += '<text x="' + (BX + 25 * Math.cos(dB)).toFixed(1) + '" y="' + (BY + 25 * Math.sin(dB) + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#3b6ef5">' + labB + '</text>';
+  s += '<text x="' + (cx + 24 * Math.cos(dC)).toFixed(1) + '" y="' + (cy + 24 * Math.sin(dC) + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#e05a3a">' + labC + '</text>';
+  return '<svg viewBox="0 0 120 100" width="120" height="100" class="doli-svg">' + s + '</svg>';
+}
+
+function funGraphSvg(k, b, x0, yv) {
+  const SY = 2.2, ox = 78, oy = 228, W = 250, H = 248;
+  const PX = x => ox + x * 16, PY = y => oy - y * SY;
+  let s = '<clipPath id="clipfg"><rect x="0" y="4" width="' + W + '" height="' + (H - 14) + '"/></clipPath>';
+  for (let v = -3; v <= 11; v++) s += '<line x1="' + PX(v) + '" y1="' + PY(96) + '" x2="' + PX(v) + '" y2="' + PY(-8) + '" stroke="#eceef4" stroke-width="1"/>';
+  for (let v = 0; v <= 90; v += 10) s += '<line x1="' + PX(-3) + '" y1="' + PY(v) + '" x2="' + PX(11) + '" y2="' + PY(v) + '" stroke="#eceef4" stroke-width="1"/>';
+  s += '<line x1="' + PX(-3) + '" y1="' + PY(0) + '" x2="' + PX(11.3) + '" y2="' + PY(0) + '" stroke="#2a2d37" stroke-width="1.8"/>';
+  s += '<line x1="' + PX(0) + '" y1="' + PY(96) + '" x2="' + PX(0) + '" y2="' + PY(-8) + '" stroke="#2a2d37" stroke-width="1.8"/>';
+  for (let v = -2; v <= 10; v += 2) s += '<text x="' + PX(v) + '" y="' + (PY(0) + 14) + '" text-anchor="middle" font-size="9" fill="#5a6072">' + v + '</text>';
+  for (let v = 20; v <= 80; v += 20) s += '<text x="' + (PX(0) - 6) + '" y="' + (PY(v) + 4) + '" text-anchor="end" font-size="9" fill="#5a6072">' + v + '</text>';
+  s += '<text x="' + PX(11.3) + '" y="' + (PY(0) + 14) + '" font-size="10" fill="#2a2d37">x</text>';
+  s += '<text x="' + (PX(0) - 6) + '" y="' + (PY(96) - 4) + '" font-size="10" fill="#2a2d37">y</text>';
+  const xa = Math.max(-2, (0 - b) / k), xb = Math.min(11, (96 - b) / k);
+  s += '<g clip-path="url(#clipfg)"><line x1="' + PX(xa).toFixed(1) + '" y1="' + PY(k * xa + b).toFixed(1) + '" x2="' + PX(xb).toFixed(1) + '" y2="' + PY(k * xb + b).toFixed(1) + '" stroke="#3b6ef5" stroke-width="2.4"/></g>';
+  if (x0 !== null && x0 !== undefined) {
+    const y0 = k * x0 + b;
+    s += '<circle cx="' + PX(x0) + '" cy="' + PY(y0).toFixed(1) + '" r="4" fill="#e05a3a"/>';
+    s += '<text x="' + PX(x0) + '" y="' + (PY(0) + 12) + '" text-anchor="middle" font-size="10" font-weight="600" fill="#e05a3a">' + x0 + '</text>';
+  }
+  if (yv !== null && yv !== undefined) {
+    s += '<line x1="' + PX(-2) + '" y1="' + PY(yv).toFixed(1) + '" x2="' + PX(10) + '" y2="' + PY(yv).toFixed(1) + '" stroke="#e05a3a" stroke-width="1.6" stroke-dasharray="5 4"/>';
+    s += '<text x="' + PX(9) + '" y="' + (PY(yv) - 5).toFixed(1) + '" text-anchor="end" font-size="10" font-weight="600" fill="#e05a3a">y = ' + yv + '</text>';
+  }
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="250" height="248" class="doli-svg">' + s + '</svg>';
+}
+
+function percBarSvg(p) {
+  const x = 20, w = 220, y = 14, h = 22;
+  const fw = w * Math.max(0, Math.min(100, p)) / 100;
+  let s = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="6" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>';
+  s += '<rect x="' + x + '" y="' + y + '" width="' + fw.toFixed(1) + '" height="' + h + '" rx="6" fill="#ffd54d" stroke="#2a2d37" stroke-width="1.5"/>';
+  s += '<line x1="' + x + '" y1="' + (y + h + 2) + '" x2="' + (x + w) + '" y2="' + (y + h + 2) + '" stroke="#c9d0e0" stroke-width="1"/>';
+  s += '<line x1="' + (x + fw).toFixed(1) + '" y1="' + (y + h) + '" x2="' + (x + fw).toFixed(1) + '" y2="' + (y + h + 5) + '" stroke="#b8860b" stroke-width="1.5"/>';
+  s += '<text x="' + x + '" y="' + (y + h + 17) + '" font-size="12" fill="#2a2d37">0</text>';
+  s += '<text x="' + (x + w) + '" y="' + (y + h + 17) + '" text-anchor="end" font-size="12" font-weight="600" fill="#2a2d37">100%</text>';
+  s += '<text x="' + (x + fw).toFixed(1) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="13" font-weight="600" fill="#b8860b">' + p + '%</text>';
+  return '<svg viewBox="0 0 260 58" width="260" height="58" class="doli-svg">' + s + '</svg>';
+}
+
+function rectSvg(a, b, labA, labB) {
+  const sc = Math.min(106 / Math.max(a, 1), 76 / Math.max(b, 1));
+  const w = a * sc, h = b * sc;
+  const x = (170 - w) / 2, y = (110 - h) / 2 + 8;
+  let s = '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="2"/>';
+  if (labA) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#5a6072">' + labA + '</text>';
+  if (labB) s += '<text x="' + (x - 6).toFixed(1) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="600" fill="#e05a3a">' + labB + '</text>';
+  return '<svg viewBox="0 0 170 110" width="170" height="110" class="doli-svg">' + s + '</svg>';
+}
+
+function rectPairSvg(a, b, c, d) {
+  const s1 = Math.min(100 / Math.max(a, 1), 76 / Math.max(b, 1));
+  const s2 = Math.min(100 / Math.max(c, 1), 76 / Math.max(d, 1));
+  const w1 = a * s1, h1 = b * s1, w2 = c * s2, h2 = d * s2;
+  const x1 = (140 - w1) / 2, y1 = (110 - h1) / 2 + 8;
+  const x2 = 155 + (135 - w2) / 2, y2 = (110 - h2) / 2 + 8;
+  let s = '<rect x="' + x1.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + w1.toFixed(1) + '" height="' + h1.toFixed(1) + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="2"/>';
+  s += '<text x="' + (x1 + w1 / 2).toFixed(1) + '" y="' + (y1 - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#5a6072">' + a + '\u00d7' + b + '</text>';
+  s += '<rect x="' + x2.toFixed(1) + '" y="' + y2.toFixed(1) + '" width="' + w2.toFixed(1) + '" height="' + h2.toFixed(1) + '" fill="#fde8e0" stroke="#2a2d37" stroke-width="2"/>';
+  s += '<text x="' + (x2 + w2 / 2).toFixed(1) + '" y="' + (y2 - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#5a6072">' + c + '\u00d7' + d + '</text>';
+  return '<svg viewBox="0 0 300 110" width="300" height="110" class="doli-svg">' + s + '</svg>';
+}
+
+function moneySvg(entries) {
+  let s = '', x = 20;
+  entries.forEach(e => {
+    for (let i = 0; i < Math.min(e.k, 5); i++) {
+      if (e.coin) {
+        s += '<circle cx="' + x + '" cy="30" r="12" fill="#ffd54d" stroke="#2a2d37" stroke-width="1.5"/>';
+        s += '<text x="' + x + '" y="34" text-anchor="middle" font-size="9" font-weight="600">' + e.v + '</text>';
+      } else {
+        s += '<rect x="' + (x - 15) + '" y="14" width="30" height="19" rx="3" fill="#a5d6a7" stroke="#2a2d37" stroke-width="1.5"/>';
+        s += '<text x="' + x + '" y="27" text-anchor="middle" font-size="8.5" font-weight="600">' + e.v + '</text>';
+      }
+      x += 32;
+    }
+    if (e.k > 5) { s += '<text x="' + (x - 6) + '" y="55" text-anchor="middle" font-size="10" fill="#5a6072">\u00d7' + e.k + '</text>'; x += 20; }
+  });
+  const vw = Math.min(Math.max(x + 6, 160), 320);
+  return '<svg viewBox="0 0 ' + vw + ' 60" width="' + vw + '" height="60" class="doli-svg">' + s + '</svg>';
+}
+
+function moneyL3Svg(price) {
+  return '<svg viewBox="0 0 300 70" width="300" height="70" class="doli-svg">' +
+    '<rect x="16" y="26" width="64" height="22" rx="3" fill="#a5d6a7" stroke="#2a2d37" stroke-width="1.5"/>' +
+    '<text x="48" y="41" text-anchor="middle" font-size="10" font-weight="600">100 \u0440\u0443\u0431.</text>' +
+    '<rect x="160" y="16" width="116" height="40" rx="8" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>' +
+    '<text x="218" y="41" text-anchor="middle" font-size="13" font-weight="600">\u0446\u0435\u043d\u0430 ' + price + ' \u0440\u0443\u0431.</text></svg>';
+}
+
+function scaleSvg(a, M) {
+  return '<svg viewBox="0 0 320 84" width="320" height="84" class="doli-svg">' +
+    '<rect x="12" y="8" width="136" height="68" rx="8" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>' +
+    '<text x="80" y="26" text-anchor="middle" font-size="10" fill="#5a6072">\u043a\u0430\u0440\u0442\u0430</text>' +
+    '<line x1="42" y1="52" x2="' + (42 + Math.min(a * 8, 96)) + '" y2="52" stroke="#3b6ef5" stroke-width="3"/>' +
+    '<text x="' + (42 + Math.min(a * 8, 96) / 2) + '" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="#3b6ef5">' + a + ' \u0441\u043c</text>' +
+    '<text x="240" y="50" text-anchor="middle" font-size="15" font-weight="600">1 : ' + M + '</text>' +
+    '<path d="M162 46 L216 46" stroke="#8a91a5" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '</svg>';
+}
+
+function coordSvg(pts) {
+  const S = 16, ox = 110, oy = 110;
+  const PX = x => ox + x * S, PY = y => oy - y * S;
+  let s = '';
+  for (let v = -6; v <= 6; v++) {
+    s += '<line x1="' + PX(v) + '" y1="' + PY(-6) + '" x2="' + PX(v) + '" y2="' + PY(6) + '" stroke="#eceef4" stroke-width="1"/>';
+    s += '<line x1="' + PX(-6) + '" y1="' + PY(v) + '" x2="' + PX(6) + '" y2="' + PY(v) + '" stroke="#eceef4" stroke-width="1"/>';
+  }
+  s += '<line x1="' + PX(-6) + '" y1="' + oy + '" x2="' + PX(6.7) + '" y2="' + oy + '" stroke="#2a2d37" stroke-width="1.8"/>';
+  s += '<line x1="' + ox + '" y1="' + PY(6.7) + '" x2="' + ox + '" y2="' + PY(-6) + '" stroke="#2a2d37" stroke-width="1.8"/>';
+  s += '<text x="' + (PX(-6) - 8) + '" y="' + (oy + 13) + '" font-size="9" fill="#5a6072">' + (-6) + '</text>';
+  s += '<text x="' + (PX(6) - 5) + '" y="' + (oy + 13) + '" font-size="9" fill="#5a6072">6</text>';
+  s += '<text x="' + (ox - 14) + '" y="' + (PY(6) + 4) + '" font-size="9" fill="#5a6072">6</text>';
+  s += '<text x="' + (ox - 14) + '" y="' + (PY(-6) + 4) + '" font-size="9" fill="#5a6072">' + (-6) + '</text>';
+  pts.forEach((p, i) => {
+    s += '<circle cx="' + PX(p[0]) + '" cy="' + PY(p[1]) + '" r="4" fill="#e05a3a"/>';
+    const lab = String.fromCharCode(65 + i) + '(' + p[0] + '; ' + p[1] + ')';
+    s += '<text x="' + (PX(p[0]) + 6) + '" y="' + (PY(p[1]) - 7) + '" font-size="10" font-weight="600" fill="#2a2d37">' + lab + '</text>';
+  });
+  return '<svg viewBox="0 0 220 220" width="220" height="220" class="doli-svg">' + s + '</svg>';
+}
+
+const MCOPT = {
+  doli3: c => {
+    const a = Number(c.a);
+    if (!isFinite(a)) return null;
+    const pool = [a - 2, a - 1, a + 1, a + 2, a + 3].filter(v => v > 0 && v !== a)
+      .sort(() => Math.random() - 0.5).slice(0, 3);
+    return pool.concat([a]).sort(() => Math.random() - 0.5).map(v => ({ label: String(v), value: String(v) }));
+  },
+  angkinds4: c => ['\u043e\u0441\u0442\u0440\u044b\u0439', '\u043f\u0440\u044f\u043c\u043e\u0439', '\u0442\u0443\u043f\u043e\u0439'].map(w => ({ label: w.charAt(0).toUpperCase() + w.slice(1), value: w })),
+  divis5: c => c.q.indexOf('\u0434\u0430 \u0438\u043b\u0438 \u043d\u0435\u0442') >= 0 ? [{ label: '\u0414\u0430', value: '\u0434\u0430' }, { label: '\u041d\u0435\u0442', value: '\u043d\u0435\u0442' }] : null,
+  even2: c => {
+    const m = c.q.match(/(?:\u0447\u0451\u0442\u043d\u043e\u0435|\u043d\u0435\u0447\u0451\u0442\u043d\u043e\u0435): (\d+) \u0438\u043b\u0438 (\d+)\?/);
+    if (!m) return null;
+    return [m[1], m[2]].map(v => ({ label: v, value: v }));
+  },
+  negcmp6: c => {
+    let m = c.q.match(/\u0431\u043e\u043b\u044c\u0448\u0435: \u2212(\d+) \u0438\u043b\u0438 \u2212(\d+)\?/);
+    let opts = null;
+    if (m) opts = ['-' + m[1], '-' + m[2]];
+    else if ((m = c.q.match(/\u0431\u043b\u0438\u0436\u0435 \u043a \u043d\u0443\u043b\u044e: \u2212(\d+) \u0438\u043b\u0438 \u2212(\d+)\?/))) opts = ['-' + m[1], '-' + m[2]];
+    else if ((m = c.q.match(/\u0431\u043e\u043b\u044c\u0448\u0435: \u2212(\d+) \u0438\u043b\u0438 \u2212\((\d+) \+ (\d+)\)\?/))) opts = ['-' + m[1], String(-(Number(m[2]) + Number(m[3])))];
+    if (!opts) return null;
+    const seen = {}, out = [];
+    opts.forEach(v => { if (!seen[v]) { seen[v] = 1; out.push({ label: '\u2212' + v.slice(1), value: v }); } });
+    return out;
+  },
+  cmp1: c => {
+    let m = c.q.match(/\u0427\u0442\u043e \u0431\u043e\u043b\u044c\u0448\u0435: (\d+) \+ (\d+) \u0438\u043b\u0438 (\d+)\?/);
+    let vals = null;
+    if (m) vals = [Number(m[1]) + Number(m[2]), Number(m[3])];
+    else if ((m = c.q.match(/\u0427\u0442\u043e \u0431\u043e\u043b\u044c\u0448\u0435: (\d+) \u00d7 (\d+) \u0438\u043b\u0438 (\d+)\?/))) vals = [Number(m[1]) * Number(m[2]), Number(m[3])];
+    else if ((m = c.q.match(/\u0427\u0442\u043e \u0431\u043e\u043b\u044c\u0448\u0435: (\d+) \u00d7 (\d+) \u0438\u043b\u0438 (\d+) \+ (\d+)\?/))) vals = [Number(m[1]) * Number(m[2]), Number(m[3]) + Number(m[4])];
+    if (!vals) return null;
+    if (vals[0] === vals[1]) return [{ label: String(vals[0]), value: String(vals[0]) }];
+    return [{ label: String(vals[0]), value: String(vals[0]) }, { label: String(vals[1]), value: String(vals[1]) }];
+  }
+};
+
+const SVGFUN = {
+  wclock2: c => {
+    const m = c.q.match(/\u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 (\d+):(\d+)/) || c.q.match(/\u043d\u0430\u0447\u0430\u043b\u0441\u044f \u0432 (\d+):(\d+)/);
+    return m ? clockSvg(Number(m[1]), Number(m[2])) : null;
+  },
+  count1: c => {
+    const m = c.q.match(/(\d+)/);
+    if (!m) return null;
+    const n = Number(m[1]);
+    return lineSvg(0, Math.max(n + 3, 12), [{ v: n, label: String(n) }]);
+  },
+  negcmp6: c => {
+    let m = c.q.match(/\u2212(\d+) \u0438\u043b\u0438 \u2212(\d+)\?/);
+    let nums = null;
+    if (m) nums = [Number(m[1]), Number(m[2])];
+    else if ((m = c.q.match(/\u2212(\d+) \u0438\u043b\u0438 \u2212\((\d+) \+ (\d+)\)/))) nums = [Number(m[1]), Number(m[2]) + Number(m[3])];
+    if (!nums) return null;
+    return lineSvg(-Math.max(nums[0], nums[1]) - 2, 0, [
+      { v: -nums[0], label: '\u2212' + nums[0] },
+      { v: -nums[1], label: '\u2212' + nums[1] }
+    ]);
+  },
+  shape1: c => {
+    const names = [];
+    const re = /(?:\u0442\u0440\u0435\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a|\u043a\u0432\u0430\u0434\u0440\u0430\u0442|\u043f\u044f\u0442\u0438\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a|\u0448\u0435\u0441\u0442\u0438\u0443\u0433\u043e\u043b\u044c\u043d\u0438\u043a)\u0430/g;
+    let mm;
+    while ((mm = re.exec(c.q))) {
+      const nm = mm[0].slice(0, -1);
+      if (names.indexOf(nm) < 0) names.push(nm);
+    }
+    return names.length ? polysSvg(names) : null;
+  },
+  ang7: c => {
+    let m = c.q.match(/\u0440\u0430\u0432\u043d\u044b (\d+)\u00b0 \u0438 (\d+)\u00b0/);
+    if (m) return triAngleSvg(Number(m[1]), Number(m[2]), 0);
+    if ((m = c.q.match(/\u043f\u0440\u0438 \u0432\u0435\u0440\u0448\u0438\u043d\u0435 \u0440\u0430\u0432\u0435\u043d (\d+)\u00b0/))) return triAngleSvg(Number(m[1]), 0, 1);
+    if ((m = c.q.match(/\u043e\u0441\u0442\u0440\u044b\u0445 \u0443\u0433\u043b\u043e\u0432 \u0440\u0430\u0432\u0435\u043d (\d+)\u00b0/))) return triAngleSvg(Number(m[1]), 0, 2);
+    return null;
+  },
+  angkinds4: c => {
+    let m = c.q.match(/\u0423\u0433\u043e\u043b \u0440\u0430\u0432\u0435\u043d (\d+)\u00b0/);
+    if (m) return angleSvg(Number(m[1]));
+    if ((m = c.q.match(/\u041e\u0434\u0438\u043d \u0443\u0433\u043e\u043b \u0440\u0430\u0432\u0435\u043d (\d+)\u00b0, \u0430 \u0434\u0440\u0443\u0433\u043e\u0439 \u2014 \u0432 (\d+) \u0440\u0430\u0437\u0430/))) return angleSvg(Number(m[1]) * Number(m[2]));
+    return null;
+  },
+  wfun7: c => {
+    let m = c.q.match(/y = (\d+)x \+ (\d+)\. \u041d\u0430\u0439\u0434\u0438\u0442\u0435 y \u043f\u0440\u0438 x = (\d+)/);
+    if (m) return funGraphSvg(Number(m[1]), Number(m[2]), Number(m[3]), null);
+    if ((m = c.q.match(/y = (\d+)x \u2212 (\d+)\. \u041d\u0430\u0439\u0434\u0438\u0442\u0435 y \u043f\u0440\u0438 x = (\d+)/))) return funGraphSvg(Number(m[1]), -Number(m[2]), Number(m[3]), null);
+    if ((m = c.q.match(/y = (\d+)x \+ (\d+)\. \u041d\u0430\u0439\u0434\u0438\u0442\u0435 x, \u043f\u0440\u0438 \u043a\u043e\u0442\u043e\u0440\u043e\u043c y = (\d+)\./))) return funGraphSvg(Number(m[1]), Number(m[2]), null, Number(m[3]));
+    if ((m = c.q.match(/y = (\d+)x \u2212 (\d+)\. \u041d\u0430\u0439\u0434\u0438\u0442\u0435 x, \u043f\u0440\u0438 \u043a\u043e\u0442\u043e\u0440\u043e\u043c y = (\d+)\./))) return funGraphSvg(Number(m[1]), -Number(m[2]), null, Number(m[3]));
+    if ((m = c.q.match(/\u041f\u0440\u0438 x = 0 \u043b\u0438\u043d\u0435\u0439\u043d\u0430\u044f \u0444\u0443\u043d\u043a\u0446\u0438\u044f \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 (\d+), \u0430 \u043f\u0440\u0438 x = 2 \u2014 \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 (\d+)\./))) return funGraphSvg((Number(m[2]) - Number(m[1])) / 2, Number(m[1]), null, null);
+    return null;
+  },
+  per3: c => {
+    let m = c.q.match(/\u0441\u0442\u043e\u0440\u043e\u043d\u0430\u043c\u0438 (\d+) \u0441\u043c \u0438 (\d+) \u0441\u043c/);
+    if (m) return rectSvg(Number(m[1]), Number(m[2]), m[1] + ' \u0441\u043c', m[2] + ' \u0441\u043c');
+    if (c.q.indexOf('\u041f\u0435\u0440\u0438\u043c\u0435\u0442\u0440 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0430') === 0) return rectSvg(6, 6, null, null);
+    if ((m = c.q.match(/\u0440\u0430\u0432\u0435\u043d (\d+) \u0441\u043c, \u043e\u0434\u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0430 \u2014 (\d+) \u0441\u043c/))) return rectSvg(Number(m[2]), 8, m[2] + ' \u0441\u043c', '?');
+    return null;
+  },
+  area3: c => {
+    let m = c.q.match(/\u0441\u0442\u043e\u0440\u043e\u043d\u0430\u043c\u0438 (\d+) \u0441\u043c \u0438 (\d+) \u0441\u043c/);
+    if (m) return rectSvg(Number(m[1]), Number(m[2]), m[1] + ' \u0441\u043c', m[2] + ' \u0441\u043c');
+    if ((m = c.q.match(/\u2014 (\d+) \u0441\u043c\u00b2, \u0434\u043b\u0438\u043d\u0430 \u2014 (\d+) \u0441\u043c/))) return rectSvg(Number(m[2]), 8, m[2] + ' \u0441\u043c', '?');
+    if ((m = c.q.match(/\u043f\u043e\u043b\u043e\u0442\u043d\u0430 (\d+)\u00d7(\d+) \u043c \u0431\u043e\u043b\u044c\u0448\u0435 \u043f\u043b\u043e\u0449\u0430\u0434\u0438 \u0441\u0430\u043b\u0444\u0435\u0442\u043a\u0438 (\d+)\u00d7(\d+)/))) return rectPairSvg(Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4]));
+    return null;
+  },
+  area4: c => {
+    let m = c.q.match(/\u0441\u0442\u043e\u0440\u043e\u043d\u0430\u043c\u0438 (\d+) \u0441\u043c \u0438 (\d+) \u0441\u043c/);
+    if (m) return rectSvg(Number(m[1]), Number(m[2]), m[1] + ' \u0441\u043c', m[2] + ' \u0441\u043c');
+    if ((m = c.q.match(/\u2014 (\d+) \u0441\u043c\u00b2, \u043e\u0434\u043d\u0430 \u0441\u0442\u043e\u0440\u043e\u043d\u0430 \u2014 (\d+) \u0441\u043c/))) return rectSvg(Number(m[2]), 8, m[2] + ' \u0441\u043c', '?');
+    if ((m = c.q.match(/(\d+)\u00d7(\d+) \u0441\u043c \u0431\u043e\u043b\u044c\u0448\u0435 \u043f\u043b\u043e\u0449\u0430\u0434\u0438 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0430 \u0441\u043e \u0441\u0442\u043e\u0440\u043e\u043d\u043e\u0439 (\d+)/))) return rectPairSvg(Number(m[1]), Number(m[2]), Number(m[3]), Number(m[3]));
+    return null;
+  },
+  percent5: c => {
+    const m = c.q.match(/\u041d\u0430\u0439\u0434\u0438\u0442\u0435 (\d+)% \u043e\u0442/) || c.q.match(/(\d+)% \u0447\u0438\u0441\u043b\u0430 \u0440\u0430\u0432\u043d\u044b/);
+    return m ? percBarSvg(Number(m[1])) : null;
+  },
+  percentw: c => {
+    if (c.q.indexOf('\u0441\u043d\u0438\u0437\u0438\u043b\u0430\u0441\u044c') >= 0) return null;
+    const m = c.q.match(/(\d+)%/);
+    return m ? percBarSvg(Number(m[1])) : null;
+  },
+  fracpart: c => {
+    const m = c.q.match(/(\d+)\/(\d+)/);
+    if (!m) return null;
+    const k = Number(m[1]), n = Number(m[2]);
+    if (n < 2 || n > 12 || k < 1 || k >= n) return null;
+    return pieSvg(k, n, '\u0417\u0430\u043a\u0440\u0430\u0448\u0435\u043d\u043e ' + k + '/' + n + ' \u043a\u0440\u0443\u0433\u0430');
+  },
+  money2: c => {
+    const ent = [];
+    const re = /(\d+) (\u043a\u0443\u043f\u044e\u0440\u044b|\u043c\u043e\u043d\u0435\u0442\u044b) \u043f\u043e (\d+) \u0440\u0443\u0431/g;
+    let m;
+    while ((m = re.exec(c.q))) ent.push({ k: Number(m[1]), v: Number(m[3]), coin: m[2] === '\u043c\u043e\u043d\u0435\u0442\u044b' });
+    if (ent.length) return moneySvg(ent);
+    m = c.q.match(/\u041f\u043e\u043a\u0443\u043f\u043a\u0430 \u0441\u0442\u043e\u0438\u0442 (\d+) \u0440\u0443\u0431\. \u041f\u043b\u0430\u0442\u044f\u0442 \u043a\u0443\u043f\u044e\u0440\u043e\u0439 \u0432 100 \u0440\u0443\u0431/);
+    return m ? moneyL3Svg(m[1]) : null;
+  },
+  coord6: c => {
+    const pts = [];
+    const re = /\(([\-\u2212]?\d+); ([\-\u2212]?\d+)\)/g;
+    let m;
+    while ((m = re.exec(c.q))) pts.push([Number(m[1].replace('\u2212', '-')), Number(m[2].replace('\u2212', '-'))]);
+    return pts.length ? coordSvg(pts) : null;
+  },
+  scale6: c => {
+    const m = c.q.match(/1 : (\d+)/);
+    const a = c.q.match(/(\d+) \u0441\u043c/);
+    return (m && a) ? scaleSvg(Number(a[1]), Number(m[1])) : null;
+  },
+  coladd2: c => colSvg(c.aCol, c.bCol, '+'),
+  colsub2: c => colSvg(c.aCol, c.bCol, '−'),
+  colmul3: c => colSvg(c.aCol, c.bCol, '×'),
+  coldiv3: c => colDivSvg(c.aCol, c.bCol),
+  coldivrem3: c => colDivSvg(c.aCol, c.bCol),
+  coldiv4: c => colDivSvg(c.aCol, c.bCol),
+  coldivrem4: c => colDivSvg(c.aCol, c.bCol)
+};
+
 function pieSvg(k, n, label) {
   let wedges = '';
   for (let i = 0; i < n; i++) {
@@ -1939,7 +2469,7 @@ function gWTime3(L) {
 
 function gDiv2d(L) {
   const l = L || 1;
-  if (l === 1) { const b = R(3,9), k = R(4,11), a = b*k;
+  if (l === 1) { const b = R(11,19), k = R(2,7), a = b*k;
     return { q: `${a} : ${b} = ?`, a: k, hint: 'Дели столбиком или подбирай.', sol: `${a} : ${b} = ${k}` }; }
   if (l === 2) { const b = R(11,29), k = R(3,9), a = b*k;
     return { q: `${a} : ${b} = ?`, a: k, hint: `Подбирай: ${b} × ? = ${a}.`, sol: `${a} : ${b} = ${k}` }; }
@@ -4661,6 +5191,302 @@ function ruFixNumWords(t) {
   });
 }
 
+
+// ===== Новая партия: +10 тем =====
+
+function gWRem3(L) {
+  if (L === 1) {
+    const total = R(13, 49), per = P([3, 4, 5, 6]);
+    const full = Math.floor(total / per);
+    return { q: `Было ${total} конфет. Их разложили по ${per} конфет в пакетик. Сколько получилось полных пакетиков?`, a: full,
+      hint: `Дели с остатком: сколько раз по ${per} помещается в ${total}.`,
+      sol: `${total} : ${per} = ${full} (ост. ${total % per}). Полных пакетиков — ${full}.` };
+  }
+  if (L === 2) {
+    let total = R(23, 80), per = P([6, 7, 8]);
+    while (total % per === 0) total++;
+    return { q: `${total} марок разложили по ${per} штук в альбом. Сколько марок осталось без альбома?`, a: total % per,
+      hint: `Сначала посчитай полные альбомы: ${total} : ${per}.`,
+      sol: `${total} : ${per} = ${Math.floor(total / per)} (ост. ${total % per}). Без альбома осталось — ${total % per}.` };
+  }
+  let per = R(4, 8), total = R(per + 2, per * 7 - 1);
+  while (total % per === 0) total++;
+  return { q: `Нужно перевезти ${total} человек. В машине ${per} мест. Сколько машин потребуется?`, a: Math.ceil(total / per),
+    hint: 'Остаток тоже едет: округляй в большую сторону.',
+    sol: `${total} : ${per} = ${Math.floor(total / per)} (ост. ${total % per}). Потребуется ${Math.ceil(total / per)} машин.` };
+}
+
+function gMul1000(L) {
+  const a = R(2, 99);
+  if (L === 1) return { q: `Вычисли: ${a} × 1000`, a: a * 1000, hint: 'Припиши три нуля к числу.', sol: `${a} × 1000 = ${a}000 = ${a * 1000}.` };
+  if (L === 2) return { q: `Вычисли: ${a * 1000} : 1000`, a, hint: 'Убери три нуля в конце числа.', sol: `${a * 1000} : 1000 = ${a}.` };
+  return { q: `Реши уравнение: x × 1000 = ${a * 1000}`, a, hint: 'x — это число тысяч.', sol: `x = ${a * 1000} : 1000 = ${a}.` };
+}
+
+function gCube5(L) {
+  const n = R(2, 12);
+  if (L === 1) return { q: `Вычисли: ${n}³`, a: n * n * n, hint: `${n}³ — это ${n} × ${n} × ${n}.`, sol: `${n} × ${n} = ${n * n}; ${n * n} × ${n} = ${n * n * n}.` };
+  if (L === 2) return { q: `Найдите число, куб которого равен ${n * n * n}.`, a: n, hint: 'Подбирай: какое число, умноженное трижды на себя, даёт столько?', sol: `${n} × ${n} × ${n} = ${n * n * n}, значит, это число ${n}.` };
+  const a = R(2, 6), b = R(2, 6);
+  return { q: `Вычисли: ${a}³ + ${b}³`, a: a * a * a + b * b * b, hint: 'Сначала посчитай каждый куб, потом сложи.', sol: `${a}³ = ${a * a * a}; ${b}³ = ${b * b * b}; сумма — ${a * a * a + b * b * b}.` };
+}
+
+function gVolCube5(L) {
+  const a = R(2, 12);
+  if (L === 1) return { q: `Найдите объём куба с ребром ${a} см. Ответ — в кубических сантиметрах.`, a: a * a * a, hint: 'V = a × a × a.', sol: `V = ${a} × ${a} × ${a} = ${a * a * a} см³.` };
+  if (L === 2) return { q: `Объём куба равен ${a * a * a} см³. Найдите длину его ребра (в см).`, a, hint: 'Подбирай число, у которого куб равен объёму.', sol: `${a} × ${a} × ${a} = ${a * a * a}, значит, ребро — ${a} см.` };
+  const k = R(3, 6);
+  return { q: `Куб с ребром ${k} см собрали из кубиков с ребром 1 см. Сколько кубиков понадобилось?`, a: k * k * k, hint: `Посчитай кубики по слоям: ${k} на ${k}.`, sol: `${k} × ${k} × ${k} = ${k * k * k} кубиков.` };
+}
+
+function gRatio6(L) {
+  if (L === 1) {
+    const g = R(2, 9); let a = g * R(2, 9), b = g * R(2, 9);
+    if (a === b) b += g;
+    return { q: `Вырази отношение ${a} : ${b} дробью (сократи, ответ вида 3/2).`, a: `${a / g}/${b / g}`,
+      hint: 'Отношение — это дробь. Сократи на общий множитель.',
+      sol: `Общий множитель — ${g}: ${a} : ${b} = ${a / g} : ${b / g}, то есть ${a / g}/${b / g}.` };
+  }
+  if (L === 2) {
+    const w = R(15, 95), m = R(1, 3), g = gcd(w, m * 100);
+    return { q: `Вырази отношение ${w} см к ${m} м дробью (единицы одинаковые, ответ вида 3/10).`, a: `${w / g}/${m * 100 / g}`,
+      hint: `Сначала переведи ${m} м в сантиметры.`,
+      sol: `${m} м = ${m * 100} см. Отношение: ${w}/${m * 100}, после сокращения на ${g} — ${w / g}/${m * 100 / g}.` };
+  }
+  const m = R(1, 5), n = R(1, 5), k = R(2, 9), T = (m + n) * k;
+  return { q: `Краску развели с водой в отношении ${m} : ${n}. Всего получилось ${T} мл смеси. Сколько миллилитров воды?`, a: n * k,
+    hint: `Всего частей: ${m} + ${n}. Найди одну часть.`,
+    sol: `Всего частей: ${m} + ${n} = ${m + n}. Одна часть: ${T} : ${m + n} = ${k}. Воды: ${n} × ${k} = ${n * k} мл.` };
+}
+
+function gPolyMul7(L) {
+  const a = R(1, 9), b = R(1, 9);
+  if (L === 1) return { q: `Раскройте скобки: (x + ${a})(x + ${b}). Найдите свободный член полученного многочлена.`, a: a * b,
+    hint: 'Свободный член — это произведение двух чисел.',
+    sol: `(x + ${a})(x + ${b}) = x² + ${a + b}x + ${a * b}. Свободный член — ${a * b}.` };
+  if (L === 2) return { q: `Раскройте скобки: (x + ${a})(x + ${b}). Найдите коэффициент при x.`, a: a + b,
+    hint: `Сложи числовые множители: ${a} + ${b}.`,
+    sol: `(x + ${a})(x + ${b}) = x² + ${a + b}x + ${a * b}. Коэффициент при x — ${a + b}.` };
+  return { q: `Раскройте скобки: (2x + ${a})(x − ${b}). Найдите коэффициент при x.`, a: a - 2 * b,
+    hint: 'Умножай каждый на каждый, затем сложи члены с x.',
+    sol: `(2x + ${a})(x − ${b}) = 2x² + (${a - 2 * b})x − ${a * b}. Коэффициент при x — ${a - 2 * b}.` };
+}
+
+function gPolyAng8(L) {
+  const names = { 3: 'треугольника', 4: 'четырёхугольника', 5: 'пятиугольника', 6: 'шестиугольника', 7: 'семиугольника', 8: 'восьмиугольника', 9: 'девятиугольника', 10: 'десятиугольника', 12: 'двенадцатиугольника' };
+  if (L === 1) {
+    const n = R(3, 8);
+    return { q: `Найдите сумму углов выпуклого ${names[n]} (в градусах).`, a: (n - 2) * 180, hint: `Разбей фигуру на треугольники из одной вершины: их ${n - 2}.`, sol: `(${n} − 2) × 180° = ${(n - 2) * 180}°.` };
+  }
+  if (L === 2) {
+    const n = R(4, 9);
+    return { q: `Сумма углов выпуклого многоугольника равна ${(n - 2) * 180}°. Сколько у него сторон?`, a: n, hint: 'Раздели сумму на 180 и прибавь 2.', sol: `${(n - 2) * 180}° : 180° = ${n - 2}; сторон: ${n - 2} + 2 = ${n}.` };
+  }
+  const n = P([3, 4, 5, 6, 8, 10, 12]);
+  return { q: `Найдите градусную меру угла правильного ${names[n]}.`, a: 180 * (n - 2) / n, hint: `Сначала найди сумму всех углов, потом раздели на ${n}.`, sol: `Сумма углов: ${(n - 2) * 180}°. Один угол: ${(n - 2) * 180} : ${n} = ${180 * (n - 2) / n}°.` };
+}
+
+function gSimilar8(L) {
+  if (L === 1) {
+    const k = R(2, 5), a = R(2, 9);
+    return { q: `Треугольники подобны, коэффициент подобия равен ${k}. Сторона меньшего треугольника — ${a} см. Найдите соответствующую сторону большего (в см).`, a: k * a, hint: 'Соответственная сторона больше в k раз.', sol: `${a} × ${k} = ${k * a} см.` };
+  }
+  if (L === 2) {
+    const k = R(2, 5);
+    return { q: `Стороны первого треугольника — 3 см, 4 см и 5 см. В подобном ему треугольнике наименьшая сторона равна ${3 * k} см. Найдите наибольшую сторону второго треугольника (в см).`, a: 5 * k, hint: 'Наибольшая сторона относится к наименьшей так же, как 5 к 3.', sol: `Коэффициент: ${3 * k} : 3 = ${k}. Наибольшая сторона: 5 × ${k} = ${5 * k} см.` };
+  }
+  const k = R(2, 4), S = R(2, 9);
+  return { q: `Коэффициент подобия двух фигур равен ${k}. Площадь меньшей фигуры — ${S} см². Найдите площадь большей фигуры (в см²).`, a: k * k * S, hint: 'Площади относятся как k².', sol: `k² = ${k * k}. Площадь: ${S} × ${k * k} = ${k * k * S} см².` };
+}
+
+function gProgSum9(L) {
+  if (L === 1) {
+    const a1 = R(1, 9), d = R(2, 7), n = R(5, 12);
+    const s = n * (2 * a1 + (n - 1) * d) / 2;
+    return { q: `В арифметической прогрессии первый член равен ${a1}, разность равна ${d}. Найдите сумму первых ${n} членов.`, a: s,
+      hint: 'S = n × (a₁ + aₙ) : 2.',
+      sol: `Последний член: ${a1} + ${n - 1} × ${d} = ${a1 + (n - 1) * d}. S = ${n} × (${a1} + ${a1 + (n - 1) * d}) : 2 = ${s}.` };
+  }
+  if (L === 2) {
+    const a1 = R(1, 5), r = P([2, 3]), n = R(2, 6);
+    const s = a1 * (Math.pow(r, n) - 1) / (r - 1);
+    return { q: `В геометрической прогрессии первый член равен ${a1}, знаменатель равен ${r}. Найдите сумму первых ${n} членов.`, a: s,
+      hint: 'S = b₁ × (qⁿ − 1) : (q − 1).',
+      sol: `qⁿ = ${Math.pow(r, n)}. S = ${a1} × (${Math.pow(r, n)} − 1) : ${r - 1} = ${s}.` };
+  }
+  const a1 = R(2, 6), d = R(1, 4), n = R(4, 9);
+  const s = n * (2 * a1 + (n - 1) * d) / 2;
+  return { q: `Турист в первый день прошёл ${a1} км, а каждый следующий день — на ${d} км больше, чем в предыдущий. Сколько километров он прошёл за ${n} дней?`, a: s,
+    hint: 'Это арифметическая прогрессия: считай сумму через первый и последний члены.',
+    sol: `Пройдено: ${n} × (${a1} + ${a1 + (n - 1) * d}) : 2 = ${s} км.` };
+}
+
+function gComb9(L) {
+  if (L === 1) {
+    const n = R(4, 10);
+    return { q: `В классе ${n} человек. Сколькими способами можно выбрать двух дежурных?`, a: n * (n - 1) / 2,
+      hint: 'Каждый с каждым, порядок не важен.',
+      sol: `C = ${n} × ${n - 1} : 2 = ${n * (n - 1) / 2} способов.` };
+  }
+  if (L === 2) {
+    const n = R(6, 20);
+    return { q: `Вычислите C(${n}, 2) — число способов выбрать 2 предмета из ${n}, если порядок не важен.`, a: n * (n - 1) / 2,
+      hint: 'Формула: n × (n − 1) : 2.',
+      sol: `${n} × ${n - 1} : 2 = ${n * (n - 1) / 2}.` };
+  }
+  const n = R(8, 20);
+  return { q: `В компании из ${n} человек каждый пожал руку каждому. Сколько всего было рукопожатий?`, a: n * (n - 1) / 2,
+    hint: 'У каждого n − 1 рукопожатие, но каждое посчитано дважды.',
+    sol: `${n} × ${n - 1} : 2 = ${n * (n - 1) / 2} рукопожатий.` };
+}
+
+
+// ===== Новая партия: +3 темы «в столбик» =====
+
+function colSvg(aCol, bCol, op) {
+  const cells = Math.max(aCol.length, bCol.length) + 1;
+  const cw = 17;
+  const W = 14 + cells * cw + 14, H = 124;
+  const rightX = W - 14;
+  const opX = rightX - cells * cw;
+  const fnt = 'font-family="monospace" font-size="24" fill="#2a2d37"';
+  const t1 = '<text x="' + rightX + '" y="28" text-anchor="end" ' + fnt + '>' + aCol + '</text>';
+  const t2 = '<text x="' + rightX + '" y="56" text-anchor="end" ' + fnt + '>' + bCol + '</text>';
+  const ts = '<text x="' + (opX + 4) + '" y="56" ' + fnt + '>' + op + '</text>';
+  const ln = '<line x1="' + (opX + 2) + '" y1="66" x2="' + (rightX + 2) + '" y2="66" stroke="#2a2d37" stroke-width="1.5"/>';
+  const bx = '<rect x="' + (opX + 2) + '" y="78" width="' + (cells * cw - 4) + '" height="32" rx="6" fill="#eef2fd" stroke="#b8860b" stroke-width="1.4"/>';
+  const qm = '<text x="' + (opX + 2 + (cells * cw - 4) / 2) + '" y="101" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#3b6ef5">?</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + t1 + t2 + ts + ln + bx + qm + '</svg>';
+}
+
+function gColAdd2(L) {
+  if (L === 1) {
+    const a = R(11, 49), b = R(11, 99 - a);
+    return { q: `Вычисли в столбик:\n${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+',
+      hint: 'Единицы под единицами, десятки под десятками. Не забудь про переход.',
+      sol: `Столбиком: единицы: ${(a % 10)} + ${(b % 10)}, десятки: ${Math.floor(a / 10)} + ${Math.floor(b / 10)}. Сумма — ${a + b}.` };
+  }
+  if (L === 2) {
+    const a = R(23, 89), b = R(12, 99);
+    return { q: `Вычисли в столбик:\n${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+',
+      hint: 'Складывай поразрядно, десяток запоминай.',
+      sol: `${a} + ${b} = ${a + b}.` };
+  }
+  const a = R(112, 799), b = R(23, 299);
+  return { q: `Вычисли в столбик:\n${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+',
+    hint: 'Сотни, десятки, единицы — по порядку справа налево.',
+    sol: `${a} + ${b} = ${a + b}.` };
+}
+
+function gColSub2(L) {
+  if (L === 1) {
+    const A = R(2, 5), u = R(2, 9), B = R(1, A - 1), v = R(1, u);
+    const a = 10 * A + u, b = 10 * B + v;
+    return { q: `Вычисли в столбик:\n${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−',
+      hint: 'Вычитай единицы из единиц, десятки из десятков. Заём не нужен.',
+      sol: `${a} − ${b} = ${a - b}.` };
+  }
+  if (L === 2) {
+    const A = R(2, 9), u = R(0, 5), B = R(1, A - 1), v = R(u + 1, 9);
+    const a = 10 * A + u, b = 10 * B + v;
+    return { q: `Вычисли в столбик:\n${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−',
+      hint: 'В единицах не хватает — занимай десяток.',
+      sol: `Занимаем десяток: из ${a} вычитаем ${b}, получится ${a - b}.` };
+  }
+  const a = R(123, 899), b = R(112, a - 1);
+  return { q: `Вычисли в столбик:\n${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−',
+    hint: 'Вычитай поразрядно, где нужно — с заёмом.',
+    sol: `${a} − ${b} = ${a - b}.` };
+}
+
+function gColMul3(L) {
+  if (L === 1) {
+    const a = R(12, 49), b = R(2, 9);
+    return { q: `Вычисли в столбик:\n${a} × ${b} = ?`, a: a * b, aCol: String(a), bCol: String(b), op: '×',
+      hint: `Умножай ${a} на ${b} поразрядно: единицы, потом десятки, потом сложи.`,
+      sol: `${a} × ${b} = ${a * b}.` };
+  }
+  if (L === 2) {
+    const a = R(102, 799), b = R(2, 9);
+    return { q: `Вычисли в столбик:\n${a} × ${b} = ?`, a: a * b, aCol: String(a), bCol: String(b), op: '×',
+      hint: 'Умножай на однозначное число столбиком, не забыв перенос.',
+      sol: `${a} × ${b} = ${a * b}.` };
+  }
+  const a = R(12, 29), b = R(12, 29);
+  return { q: `Вычисли в столбик:\n${a} × ${b} = ?`, a: a * b, aCol: String(a), bCol: String(b), op: '×',
+    hint: 'Сначала на единицы второго числа, потом на десятки, сдвинув строку на разряд влево.',
+    sol: `${a} × ${b} = ${a * b}.` };
+}
+
+
+
+// ===== Новая партия: +4 темы «деление в столбик» =====
+
+function colDivSvg(aCol, bCol) {
+  const cw = 17;
+  const W = aCol.length * cw + 90, H = 124;
+  const dxR = 14 + aCol.length * cw;
+  const vx = dxR + 6;
+  const qx = vx + 10;
+  const fnt = 'font-family="monospace" font-size="24" fill="#2a2d37"';
+  const tA = '<text x="' + dxR + '" y="30" text-anchor="end" ' + fnt + '>' + aCol + '</text>';
+  const tB = '<text x="' + qx + '" y="30" ' + fnt + '>' + bCol + '</text>';
+  const vl = '<line x1="' + vx + '" y1="10" x2="' + vx + '" y2="66" stroke="#2a2d37" stroke-width="1.5"/>';
+  const hl = '<line x1="' + vx + '" y1="34" x2="' + (qx + 46) + '" y2="34" stroke="#2a2d37" stroke-width="1.5"/>';
+  const bx = '<rect x="' + qx + '" y="44" width="46" height="32" rx="6" fill="#eef2fd" stroke="#b8860b" stroke-width="1.4"/>';
+  const qm = '<text x="' + (qx + 23) + '" y="67" text-anchor="middle" font-family="monospace" font-size="22" font-weight="bold" fill="#3b6ef5">?</text>';
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '">' + tA + tB + vl + hl + bx + qm + '</svg>';
+}
+
+function colDivRanges(L) {
+  if (L === 1) return [10, 99];
+  if (L === 2) return [100, 999];
+  return [1000, 9999];
+}
+
+function gColDiv3(L) {
+  const d = R(2, 9), rg = colDivRanges(L);
+  const r = R(Math.max(2, Math.ceil(rg[0] / d)), Math.floor(rg[1] / d));
+  const a = d * r;
+  return { q: `Выполни деление в столбик:\n${a} : ${d} = ?`, a: r, aCol: String(a), bCol: String(d),
+    hint: `Подбирай по разрядам: сколько раз ${d} помещается в первую часть числа.`,
+    sol: `${a} : ${d} = ${r}. Проверка: ${d} × ${r} = ${a}.` };
+}
+
+function gColDivRem3(L) {
+  const d = R(2, 9), rg = colDivRanges(L);
+  const r = R(Math.max(2, Math.ceil(rg[0] / d)), Math.floor((rg[1] - (d - 1)) / d));
+  const rem = R(1, d - 1);
+  const a = d * r + rem;
+  return { q: `Выполни деление с остатком в столбик. Запиши частное (без остатка):\n${a} : ${d} = ?`, a: r, aCol: String(a), bCol: String(d),
+    hint: 'Найди частное; остаток должен получиться меньше делителя.',
+    sol: `${a} : ${d} = ${r} (ост. ${rem}). Проверка: ${d} × ${r} + ${rem} = ${a}.` };
+}
+
+function gColDiv4(L) {
+  let d, r;
+  if (L === 1) { d = R(2, 9); r = R(30, 999); }
+  else if (L === 2) { d = R(11, 49); r = R(Math.max(3, Math.ceil(100 / d)), 99); }
+  else { d = R(101, 299); r = R(2, 25); }
+  const a = d * r;
+  return { q: `Выполни деление в столбик:\n${a} : ${d} = ?`, a: r, aCol: String(a), bCol: String(d),
+    hint: 'Дели по разрядам делимого, каждый раз подбирая наибольшее частное.',
+    sol: `${a} : ${d} = ${r}. Проверка: ${d} × ${r} = ${a}.` };
+}
+
+function gColDivRem4(L) {
+  let d, r;
+  if (L === 1) { d = R(2, 9); r = R(30, 999); }
+  else if (L === 2) { d = R(11, 49); r = R(Math.max(3, Math.ceil(100 / d)), 99); }
+  else { d = R(101, 299); r = R(2, 25); }
+  const rem = R(1, d - 1);
+  const a = d * r + rem;
+  return { q: `Выполни деление с остатком в столбик. Запиши частное (без остатка):\n${a} : ${d} = ?`, a: r, aCol: String(a), bCol: String(d),
+    hint: 'Найди частное; остаток останется меньше делителя.',
+    sol: `${a} : ${d} = ${r} (ост. ${rem}). Проверка: ${d} × ${r} + ${rem} = ${a}.` };
+}
+
+
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -4893,6 +5719,7 @@ function nextQuestion() {
   }
   locked = false;
   qNum++;
+  if (SVGFUN[curTid] && !cur.svg) { try { cur.svg = SVGFUN[curTid](cur); } catch (e) {} }
   $('qtext').innerHTML = cur.qh || fracify(ruFixNumWords(cur.q));
   const qsvg = $('qsvg');
   if (cur.svg) { qsvg.innerHTML = cur.svg; qsvg.hidden = false; } else { qsvg.innerHTML = ''; qsvg.hidden = true; }
@@ -4904,6 +5731,26 @@ function nextQuestion() {
   $('anshint').hidden = !fracHint;
   if (fracHint) $('anshint').textContent = 'Ответ с дробью вводи так: 3/4 — через дробную черту (можно и десятичную: 0,75)';
   $('answer').placeholder = fracHint ? 'Твой ответ (например, 3/4)' : 'Твой ответ';
+  const mcb = $('mchoices');
+  mcb.innerHTML = '';
+  let mcOpts = null;
+  if (MCOPT[curTid]) { try { mcOpts = MCOPT[curTid](cur); } catch (e) { mcOpts = null; } }
+  if (mcOpts && mcOpts.length) {
+    mcOpts.forEach(o => {
+      const bb = document.createElement('button');
+      bb.type = 'button';
+      bb.className = 'mchoice';
+      bb.textContent = o.label;
+      bb.onclick = () => {
+        $('answer').value = o.value;
+        const all = mcb.querySelectorAll('.mchoice');
+        for (let i = 0; i < all.length; i++) all[i].classList.remove('sel');
+        bb.classList.add('sel');
+      };
+      mcb.appendChild(bb);
+    });
+    mcb.hidden = false;
+  } else mcb.hidden = true;
   $('feedback').textContent = ''; $('feedback').className = 'feedback';
   $('hintbox').hidden = true; $('solution').hidden = true;
   $('btnCheck').hidden = false; $('btnNext').hidden = true; $('btnSkip').hidden = false; $('btnHint').hidden = false;
@@ -5279,7 +6126,24 @@ const FORMULAS = [
 {g:6, t:'Умножение смешанных', f:'2 1/2 × 1 1/3 = 5/2 × 4/3 = 10/3', d:'Переводим в неправильные дроби и перемножаем.'},
 {g:7, t:'Одночлены и многочлены', f:'3x(2x + 5) = 6x² + 15x', d:'Умножаем одночлен на каждый член многочлена.'},
 {g:8, t:'Функция y = x²', f:'y(−5) = 25', d:'Квадрат всегда неотрицателен; по y = c находим x = ±√c.'},
-{g:9, t:'Теорема Виета', f:'x² + px + q = 0: x₁ + x₂ = −p, x₁·x₂ = q', d:'Сумма корней — минус коэффициент при x; произведение — свободный член.'}
+{g:9, t:'Теорема Виета', f:'x² + px + q = 0: x₁ + x₂ = −p, x₁·x₂ = q', d:'Сумма корней — минус коэффициент при x; произведение — свободный член.'},
+{g:3, t:'Деление с остатком', f:'a = b × частное + остаток (остаток < b)', d:'Проверка: умножь частное на делитель и прибавь остаток.'},
+{g:4, t:'Умножение на 1000', f:'a × 1000 — приписать три нуля; деление — убрать три нуля', d:'Считай нули: их ровно три.'},
+{g:5, t:'Куб числа', f:'n³ = n × n × n', d:'4³ = 4 · 4 · 4 = 64.'},
+{g:5, t:'Объём куба', f:'V = a × a × a', d:'У куба все три измерения равны.'},
+{g:6, t:'Отношение', f:'a : b = a/b', d:'Отношение — это дробь: сокращай на общий множитель.'},
+{g:7, t:'Умножение многочленов', f:'(x + a)(x + b) = x² + (a + b)x + a·b', d:'Каждый член на каждый член.'},
+{g:8, t:'Сумма углов многоугольника', f:'(n − 2) × 180°', d:'Разбей фигуру на треугольники — их n − 2.'},
+{g:8, t:'Подобие фигур', f:'стороны умножаются на k, площади — на k²', d:'Соответственные стороны пропорциональны.'},
+{g:9, t:'Сумма прогрессии', f:'арифм.: S = n(a₁ + aₙ)/2; геом.: S = b₁(qⁿ − 1)/(q − 1)', d:'Подставь первый и последний члены.'},
+{g:9, t:'Выбор двух', f:'C(n, 2) = n(n − 1)/2', d:'У каждого n − 1 пара; делим на 2, чтобы не считать дважды.'},
+{g:2, t:'Сложение в столбик', f:'поразрядно: единицы, десятки, переход не терять', d:'Записывай разряды друг под другом.'},
+{g:2, t:'Вычитание в столбик', f:'поразрядно; если не хватает — заём из десятков', d:'Уменьшай разряды справа налево.'},
+{g:3, t:'Умножение в столбик', f:'умножай на разряды второго числа, сдвигай строку влево', d:'Складывай неполные произведения.'},
+{g:3, t:'Деление в столбик', f:'подбирай по разрядам: сколько раз делитель помещается', d:'Проверка: делитель × частное = делимое.'},
+{g:3, t:'Деление в столбик с остатком', f:'a = b × частное + остаток (остаток < b)', d:'Остаток всегда меньше делителя.'},
+{g:4, t:'Деление на многозначное', f:'делим первую неполную часть делимого на делитель', d:'Подбирай наибольшее частное, которое не превышает часть.'},
+{g:4, t:'Остаток при делении', f:'последний остаток меньше делителя', d:'Проверка: делитель × частное + остаток = делимое.'}
 ];
 
 let refGrade = 0; // 0 — все классы
@@ -5488,7 +6352,24 @@ const REF_MAP = {
 'Умножение смешанных': ['mixedmul6',1],
 'Одночлены и многочлены': ['monom7',2],
 'Функция y = x²': ['parab8',1],
-'Теорема Виета': ['factorq9',1]
+'Теорема Виета': ['factorq9',1],
+'Задачи: деление с остатком': ['wrem3',1],
+'Умножение и деление на 1000': ['mul1000',1],
+'Куб числа': ['cube5',1],
+'Объём куба': ['volcube5',1],
+'Отношения': ['ratio6',1],
+'Умножение многочленов': ['polymul7',1],
+'Сумма углов многоугольника': ['polyang8',1],
+'Подобные треугольники': ['similar8',1],
+'Прогрессия: сумма': ['progsum9',1],
+'Комбинаторика: выбор двух': ['comb9',1],
+'Сложение в столбик': ['coladd2',1],
+'Вычитание в столбик': ['colsub2',1],
+'Умножение в столбик': ['colmul3',1],
+'Деление в столбик': ['coldiv3',1],
+'Деление с остатком в столбик': ['coldivrem3',1],
+'Деление в столбик: большие числа': ['coldiv4',1],
+'Деление с остатком: большие числа': ['coldivrem4',1]
 };
 
 function refKey() { return 'mt_ref__' + user.id; }
