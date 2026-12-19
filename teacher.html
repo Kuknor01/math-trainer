@@ -5879,15 +5879,42 @@ const REF_MAP = {
     } else showAuth();
   };
 
-  async function authReq(path, body) {
-    const res = await fetch(CFG.url.replace(/\/+$/, '') + path, {
-      method: 'POST',
-      headers: { 'apikey': CFG.key, 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
+  function xhrPost(path, body) {
+    return new Promise((resolve, reject) => {
+      try {
+        const x = new XMLHttpRequest();
+        x.open('POST', CFG.url.replace(/\/+$/, '') + path, true);
+        x.setRequestHeader('apikey', CFG.key);
+        x.setRequestHeader('Content-Type', 'application/json');
+        x.onload = () => {
+          let d = null; try { d = JSON.parse(x.responseText); } catch (e2) {}
+          if (x.status >= 200 && x.status < 300) resolve(d);
+          else reject(new Error((d && (d.msg || d.error_description || d.error)) || ('HTTP ' + x.status)));
+        };
+        x.onerror = () => reject(new Error('Load failed'));
+        x.ontimeout = () => reject(new Error('Load failed'));
+        x.send(JSON.stringify(body));
+      } catch (e2) { reject(e2); }
     });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.msg || data.error_description || data.error || ('HTTP ' + res.status));
-    return data;
+  }
+  async function authReq(path, body) {
+    try {
+      const res = await fetch(CFG.url.replace(/\/+$/, '') + path, {
+        method: 'POST',
+        headers: { 'apikey': CFG.key, 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.msg || data.error_description || data.error || ('HTTP ' + res.status));
+      return data;
+    } catch (e) {
+      const s = String(e && e.message || e);
+      if (/load failed|failed to fetch|networkerror/i.test(s)) {
+        await new Promise(r => setTimeout(r, 800));
+        return await xhrPost(path, body);
+      }
+      throw e;
+    }
   }
   function authErrMsg(m) {
     const s = String(m || '');
@@ -5911,9 +5938,13 @@ const REF_MAP = {
       showApp(); loadGroups();
     } catch (e) {
       const m = e.message || String(e);
-      setErr('authErr', m.indexOf('404') >= 0
-        ? 'Не удалось войти: сервер не нашёл точку входа авторизации (HTTP 404). Проверьте «Project URL» — он должен заканчиваться на .supabase.co.'
-        : authErrMsg(m));
+      if (m.indexOf('404') >= 0) {
+        setErr('authErr', 'Не удалось войти: сервер не нашёл точку входа авторизации (HTTP 404). Проверьте «Project URL» — он должен заканчиваться на .supabase.co.');
+      } else if (/load failed|failed to fetch|networkerror/i.test(m)) {
+        $('authErr').innerHTML = 'Не получилось связаться с сервером Supabase — похоже, на этом устройстве что-то мешает соединению. Проверьте: откройте <a href="' + CFG.url + '/auth/v1/health?apikey=' + encodeURIComponent(CFG.key) + '" target="_blank" rel="noopener">эту ссылку</a> в новой вкладке — если появится текст с версией GoTrue, сеть в порядке, попробуйте войти ещё раз. Если ссылка не открывается: переключите Wi-Fi на мобильный интернет или наоборот, отключите VPN и блокировщики рекламы, попробуйте другой браузер (Chrome или Яндекс).';
+      } else {
+        setErr('authErr', authErrMsg(m));
+      }
     }
     btn.disabled = false; btn.textContent = oldTxt;
   };
