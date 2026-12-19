@@ -33,7 +33,9 @@
   button.chip { border-radius:999px; padding:6px 14px; }
   button.chip.on { background:var(--accent); border-color:var(--accent); color:#fff; }
   .hint { color:var(--ink2); font-size:13px; margin:6px 0; }
-  .err { color:#c0392b; font-size:14px; min-height:18px; margin:6px 0; }
+  .err { color:#b3261e; background:#fdecec; border:1px solid #f3b6b6; border-radius:10px; padding:10px 12px; font-size:14px; line-height:1.4; margin:6px 0 10px; }
+  .err:empty { display:none; }
+  #btnLogin:disabled { opacity:.6; cursor:default; }
   table { border-collapse:collapse; width:100%; font-size:14px; background:#fff; }
   th, td { border:1px solid var(--line); padding:6px 9px; text-align:center; }
   th { background:#eef1f9; position:sticky; top:0; }
@@ -5887,8 +5889,21 @@ const REF_MAP = {
     if (!res.ok) throw new Error(data.msg || data.error_description || data.error || ('HTTP ' + res.status));
     return data;
   }
+  function authErrMsg(m) {
+    const s = String(m || '');
+    if (/invalid login credentials|invalid_credentials/i.test(s)) return 'Неверный email или пароль. Проверьте раскладку и регистр.';
+    if (/email not confirmed/i.test(s)) return 'Email ещё не подтверждён — откройте письмо от Supabase и перейдите по ссылке подтверждения.';
+    if (/user not found/i.test(s)) return 'Пользователь с таким email не найден.';
+    if (/rate limit/i.test(s)) return 'Слишком много попыток входа. Подождите пару минут.';
+    if (/failed to fetch|networkerror/i.test(s)) return 'Нет связи с Supabase. Проверьте интернет и блокировщики, затем попробуйте снова.';
+    return 'Не удалось войти: ' + s;
+  }
   $('btnLogin').onclick = async () => {
     setErr('authErr');
+    if (!/^\S+@\S+\.\S+$/.test($('authEmail').value.trim())) { setErr('authErr', 'Введите email — адрес с @, например teacher@mail.ru.'); return; }
+    if (!$('authPass').value) { setErr('authErr', 'Введите пароль.'); return; }
+    const btn = $('btnLogin');
+    btn.disabled = true; const oldTxt = btn.textContent; btn.textContent = 'Входим…';
     try {
       const d = await authReq('/auth/v1/token?grant_type=password', { email: $('authEmail').value.trim(), password: $('authPass').value });
       AUTH = { token: d.access_token, refresh: d.refresh_token, user: d.user };
@@ -5898,9 +5913,15 @@ const REF_MAP = {
       const m = e.message || String(e);
       setErr('authErr', m.indexOf('404') >= 0
         ? 'Не удалось войти: сервер не нашёл точку входа авторизации (HTTP 404). Проверьте «Project URL» — он должен заканчиваться на .supabase.co.'
-        : 'Не удалось войти: ' + m);
+        : authErrMsg(m));
     }
+    btn.disabled = false; btn.textContent = oldTxt;
   };
+['authEmail', 'authPass'].forEach(id => {
+    $(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); $('btnLogin').click(); }
+    });
+  });
   $('btnSignup').onclick = async () => {
     setErr('authErr');
     try {
