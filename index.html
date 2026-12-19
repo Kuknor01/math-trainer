@@ -301,7 +301,7 @@
         <option value="8">8 класс</option>
         <option value="9">9 класс</option>
       </select>
-      <input class="ainput" id="regCode" placeholder="Код группы (спросите у учителя)" maxlength="24" autocomplete="off" value="XK3JMY" style="text-transform:uppercase">
+      <input class="ainput" id="regCode" placeholder="Код группы (спросите у учителя)" maxlength="24" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код (4 цифры)">
       <input class="ainput" id="regPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Повторите PIN-код">
       <div class="autherr" id="regErr"></div>
@@ -4643,7 +4643,8 @@ $('btnRegister').onclick = () => {
   const name = $('regName').value.trim();
   const pin = $('regPin').value.trim(), pin2 = $('regPin2').value.trim();
   const gr = Number($('regGrade').value);
-  const gcode = ($('regCode').value || '').trim().toUpperCase() || 'XK3JMY';
+  const gcode = ($('regCode').value || '').trim().toUpperCase();
+  if (!gcode) { $('regErr').textContent = 'Введите код группы (спросите у учителя).'; return; }
   try { localStorage.setItem('mtSyncCode', gcode); } catch (e) {}
   $('regErr').textContent = '';
   if (!name) { $('regErr').textContent = 'Введите имя ученика.'; return; }
