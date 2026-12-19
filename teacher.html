@@ -99,12 +99,14 @@
   #matrix tbody tr:nth-child(even) td { background:#f7f9fd; }
   #matrix td.name, #matrix th.name { font-weight:600; }
   .scroll { max-height:62vh; overflow:auto; }
+  #authCard .hint { background:#fff8e6; border:1px solid #ffe3a3; border-radius:10px; padding:8px 10px; }
+  #authCard .row input { font-size:15px; padding:10px 12px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top"><h1>🧑‍🏫 Раздел учителя — «Математика от Алексеевича»</h1><a class="back" href="./">← К тренажёру</a></header>
-  <nav class="tabs"><button class="tab on" id="tabRes">📊 Результаты</button><button class="tab" id="tabTasks">📚 Задания</button><button class="tab" id="tabBoard">🖥 Онлайн-доска</button></nav>
+  <nav class="tabs" id="tabsNav" hidden><button class="tab on" id="tabRes">📊 Результаты</button><button class="tab" id="tabTasks">📚 Задания</button><button class="tab" id="tabBoard">🖥 Онлайн-доска</button></nav>
 <section id="paneRes">
 
   <section class="card" id="cfgCard">
@@ -117,7 +119,8 @@
   </section>
 
   <section class="card" id="authCard" hidden>
-    <h2>Вход учителя</h2>
+    <h2>🔒 Вход для учителя</h2>
+    <div class="hint">Раздел доступен только учителю. Введите email и пароль учителя — задания, онлайн-доска и результаты откроются после входа. На этом устройстве вход запомнится, повторно вводить не придётся.</div>
     <div class="row"><input id="authEmail" type="email" placeholder="email"></div>
     <div class="row"><input id="authPass" type="password" placeholder="пароль"></div>
     <div class="row">
@@ -5807,7 +5810,7 @@ const REF_MAP = {
 
   /* ============ РЕЗУЛЬТАТЫ (кабинет, Supabase) ============ */
   const LS_CFG = 'mtCabinetCfg', LS_AUTH = 'mtCabinetAuth';
-  let CFG = null, AUTH = null, GID = null;
+  let CFG = null, AUTH = null, GID = null, GROUPS = [];
   let LAST = { students: [], sessions: [] };
 
   function setErr(id, msg) { $(id).textContent = msg || ''; }
@@ -5844,9 +5847,9 @@ const REF_MAP = {
       return text ? JSON.parse(text) : null;
     }
   }
-  function showCfg() { $('cfgCard').hidden = false; $('authCard').hidden = true; $('app').hidden = true; }
-  function showAuth() { $('cfgCard').hidden = true; $('authCard').hidden = false; $('app').hidden = true; $('userCard').hidden = true; }
-  function showApp() { $('cfgCard').hidden = true; $('authCard').hidden = true; $('app').hidden = false; $('userCard').hidden = false; $('whoLine').textContent = 'Вы вошли как ' + (AUTH && AUTH.user ? (AUTH.user.email || 'учитель') : 'учитель'); }
+  function showCfg() { $('tabsNav').hidden = true; $('cfgCard').hidden = false; $('authCard').hidden = true; $('app').hidden = true; $('userCard').hidden = true; }
+  function showAuth() { $('tabsNav').hidden = true; $('cfgCard').hidden = true; $('authCard').hidden = false; $('app').hidden = true; $('userCard').hidden = true; }
+  function showApp() { $('tabsNav').hidden = false; $('cfgCard').hidden = true; $('authCard').hidden = true; $('app').hidden = false; $('userCard').hidden = false; $('whoLine').textContent = 'Вы вошли как ' + (AUTH && AUTH.user ? (AUTH.user.email || 'учитель') : 'учитель'); }
 
   $('btnSave').onclick = async () => {
     const clean = s => String(s || '').replace(/[\u2000-\u200F\u202A-\u202E\u2060\uFEFF«»“”]/g, '').trim();
