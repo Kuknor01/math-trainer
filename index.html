@@ -388,6 +388,17 @@
   .floatmark.plus { color:#2eb488; }
   .floatmark.minus { color:#e05a3a; }
   @keyframes floatup { from { transform:translateY(8px); opacity:1; } to { transform:translateY(-36px); opacity:0; } }
+  .fracpick { margin: 2px 0 12px; padding: 12px 14px; background: #fbf7ef; border: 1.5px solid #eee6d4; border-radius: 16px; }
+  .taphint { font-size: 13.5px; color: #6b5200; margin-bottom: 8px; font-weight: 600; }
+  .tapgrid { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tapcell { width: 26px; height: 26px; border-radius: 7px; background: #fff; border: 1.5px solid #d8d2c2; cursor: pointer; transition: all .12s ease; }
+  .tapcell:hover { border-color: #b98f00; transform: translateY(-1px); }
+  .tapcell.tapped { background: #2eb488; border-color: #2eb488; }
+  .taprow { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .tapcount { font-size: 14px; color: #2b2a26; font-weight: 700; }
+  .tapbtn { padding: 6px 12px; font-size: 12.5px; border-radius: 999px; font-family: inherit; font-weight: 700; cursor: pointer; background: #fff; border: 1.5px solid #d9d4c8; color: #6b675d; }
+  .tapbtn:hover { border-color: #b98f00; color: #2b2a26; }
+  @media (max-width:480px) { .tapcell { width: 21px; height: 21px; border-radius: 6px; } }
 </style>
 </head>
 <body>
@@ -516,6 +527,7 @@
       <div class="qtag" id="qtag" hidden></div>
       <div class="qtext" id="qtext"></div>
       <div class="qsvg" id="qsvg" hidden></div>
+      <div class="fracpick" id="fracpick" hidden></div>
       <div class="answer-row">
         <input id="answer" placeholder="Твой ответ" autocomplete="off">
         <button class="btn btn-primary" id="btnCheck">Проверить</button>
@@ -2368,6 +2380,32 @@ const MCOPT = {
     if (!vals) return null;
     if (vals[0] === vals[1]) return [{ label: String(vals[0]), value: String(vals[0]) }];
     return [{ label: String(vals[0]), value: String(vals[0]) }, { label: String(vals[1]), value: String(vals[1]) }];
+  }
+};
+
+const FRACTAP = {
+  half2: c => {
+    let m = c.q.match(/Найди половину числа (\d+)/);
+    if (m) return { n: Number(m[1]), cap: 'Каждая клетка — одна часть. Закрась половину клеток: тапай по клеткам и смотри на счётчик.' };
+    m = c.q.match(/Найди четверть числа (\d+)/);
+    if (m) return { n: Number(m[1]), cap: 'Закрась четверть клеток: тапай по клеткам и смотри на счётчик.' };
+    return null;
+  },
+  doli3: c => {
+    let m = c.q.match(/Найди половину числа (\d+)/);
+    if (m) return { n: Number(m[1]), cap: 'Закрась половину клеток: тапай по клеткам и смотри на счётчик.' };
+    m = c.q.match(/Найди треть числа (\d+)/);
+    if (m) return { n: Number(m[1]), cap: 'Закрась треть клеток: тапай по клеткам и смотри на счётчик.' };
+    m = c.q.match(/Найди четверть числа (\d+)/);
+    if (m) return { n: Number(m[1]), cap: 'Закрась четверть клеток: тапай по клеткам и смотри на счётчик.' };
+    m = c.q.match(/две трети числа (\d+)/);
+    if (m) return { n: Number(m[1]), cap: 'Закрась две трети клеток: тапай по клеткам и смотри на счётчик.' };
+    return null;
+  },
+  wpart6: c => {
+    const m = c.q.match(/В книге (\d+) страниц[\s\S]*?прочитал (\d+)\/(\d+) книги/);
+    if (m) return { n: Number(m[1]), cap: 'Каждая клетка — страница книги. Закрась прочитанные: ' + m[2] + '/' + m[3] + ' книги.' };
+    return null;
   }
 };
 
@@ -5906,6 +5944,34 @@ function nextQuestion() {
   $('qtext').innerHTML = ruDec(cur.qh || fracify(ruFixNumWords(cur.q)));
   const qsvg = $('qsvg');
   if (cur.svg) { qsvg.innerHTML = cur.svg; qsvg.hidden = false; } else { qsvg.innerHTML = ''; qsvg.hidden = true; }
+  const fp = $('fracpick');
+  if (fp) {
+    let ft = null;
+    if (FRACTAP[curTid]) { try { ft = FRACTAP[curTid](cur); } catch (e) { ft = null; } }
+    if (ft && ft.n >= 4 && ft.n <= 60) {
+      const cells = [];
+      for (let i = 0; i < ft.n; i++) cells.push('<span class="tapcell"></span>');
+      fp.innerHTML = '<div class="taphint">' + ruDec(ft.cap) + '</div><div class="tapgrid">' + cells.join('') + '</div>' +
+        '<div class="taprow"><span class="tapcount">Закрашено: <b id="tapcount">0</b></span>' +
+        '<button class="tapbtn" id="btnTapAns" type="button">Записать в ответ</button>' +
+        '<button class="tapbtn" id="btnTapClear" type="button">Сброс</button></div>';
+      fp.hidden = false;
+      const grid = fp.querySelector('.tapgrid');
+      const tapCnt = () => grid.querySelectorAll('.tapped').length;
+      const updCnt = () => { const tc = fp.querySelector('#tapcount'); if (tc) tc.textContent = String(tapCnt()); };
+      grid.addEventListener('click', e => {
+        const el = e.target.closest('.tapcell');
+        if (!el) return;
+        el.classList.toggle('tapped');
+        updCnt();
+        beep(440 + (tapCnt() % 5) * 40, 0.06, 0, 'sine', 0.08);
+      });
+      const ba = fp.querySelector('#btnTapAns');
+      if (ba) ba.onclick = () => { $('answer').value = String(tapCnt()); $('answer').focus(); };
+      const bc = fp.querySelector('#btnTapClear');
+      if (bc) bc.onclick = () => { grid.querySelectorAll('.tapped').forEach(x => x.classList.remove('tapped')); updCnt(); };
+    } else { fp.hidden = true; fp.innerHTML = ''; }
+  }
   lastQ = cur.q;
   if (usedQ.indexOf(cur.q) < 0) usedQ.push(cur.q);
   $('answer').value = '';
@@ -5919,6 +5985,7 @@ function nextQuestion() {
   let mcOpts = null;
   if (MCOPT[curTid]) { try { mcOpts = MCOPT[curTid](cur); } catch (e) { mcOpts = null; } }
   if (!mcOpts) mcOpts = autoChoices(cur, isBoss ? null : topic);
+  if (mcOpts && FRACTAP[curTid]) { try { if (FRACTAP[curTid](cur)) mcOpts = null; } catch (e) {} }
   if (mcOpts && mcOpts.length) {
     mcOpts.forEach(o => {
       const bb = document.createElement('button');
@@ -6069,6 +6136,7 @@ setSndBtn();
    а ответ — целое число 0..200, показать 4 кнопки-варианта. */
 function autoChoices(cur, tp) {
   if (typeof cur.check === 'function') return null;
+  try { if (tp && FRACTAP[tp.id] && FRACTAP[tp.id](cur)) return null; } catch (e0) {}
   const na = Number(String(cur.a).trim().replace(',', '.'));
   if (!isFinite(na) || !Number.isInteger(na) || na < 0 || na > 200) return null;
   if (!tp || (tp.g || 0) > 3) return null;
