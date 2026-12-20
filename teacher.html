@@ -195,6 +195,12 @@
       <div class="hint">В ячейке: верно/всего и точность. Красным — точность ниже 60%. Один круг = 10 заданий. Нажмите на имя ученика или на ячейку — покажу каждое задание круга: вопрос, ответ ученика, правильный ответ, уровень и время.</div>
     </section>
 
+    <section class="card">
+      <h2>👥 Ученики</h2>
+      <div class="hint">Все зарегистрированные ученики по вашим группам — включая тех, кто ещё не закончил ни одного круга. Список обновляется кнопкой «Обновить».</div>
+      <div class="scroll"><table id="studentsTbl"></table></div>
+    </section>
+
     <section class="card" id="detailCard" hidden>
       <h2>Детали: <span id="dName"></span></h2>
       <div class="row"><button class="grey" id="btnDetailClose">Свернуть детали</button></div>
@@ -6028,10 +6034,49 @@ const REF_MAP = {
         chips.appendChild(del);
       });
       if (!GROUPS.length) $('groupChips').innerHTML = '<span class="hint">Пока нет ни одной группы — создайте первую.</span>';
+      loadStudentsAll();
       if (GID && GROUPS.some(g => g.id === GID)) loadGroup();
     } catch (e) { setErr('groupErr', 'Не удалось загрузить группы: ' + e.message); }
   }
   function renderGroups() { loadGroups(); }
+  /* ---------- Список зарегистрированных учеников ---------- */
+  function fmtDT(s) {
+    if (!s) return '—';
+    const d = new Date(s);
+    if (isNaN(d)) return '—';
+    return d.toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' });
+  }
+  async function loadStudentsAll() {
+    const tbl = $('studentsTbl');
+    if (!tbl) return;
+    const rows = [];
+    for (const g of GROUPS) {
+      let st = [], se = [];
+      try { st = await sb('/rest/v1/students?group_id=eq.' + g.id + '&select=*&order=created_at.desc'); } catch (e) { continue; }
+      try { se = await sb('/rest/v1/sessions?group_id=eq.' + g.id + '&select=ok,total,device_id,created_at&order=created_at.desc&limit=20000'); } catch (e2) { se = []; }
+      const per = {};
+      se.forEach(x => {
+        const p = per[x.device_id] || (per[x.device_id] = { n: 0, ok: 0, total: 0, last: '' });
+        p.n++; p.ok += x.ok || 0; p.total += x.total || 0;
+        if (!p.last || (x.created_at && x.created_at > p.last)) p.last = x.created_at;
+      });
+      st.forEach(s => rows.push({ s: s, g: g, stat: per[s.device_id] || { n: 0, ok: 0, total: 0, last: '' } }));
+    }
+    rows.sort((a, b) => new Date(b.s.created_at || 0) - new Date(a.s.created_at || 0));
+    let html = '<tr><th>Ученик</th><th>Группа</th><th>Зарегистрирован</th><th>Кругов</th><th>Точность</th><th>Последний круг</th></tr>';
+    if (!rows.length) html += '<tr><td colspan="6">Зарегистрированных учеников пока нет.</td></tr>';
+    rows.forEach(r => {
+      const p = r.stat.total ? Math.round(r.stat.ok / r.stat.total * 100) : null;
+      const acc = p === null ? '—' : p + '%';
+      html += '<tr><td class="name">' + escapeHtml(r.s.name) + '</td>'
+        + '<td>' + escapeHtml(r.g.title || '') + ' · <b>' + escapeHtml(r.g.code || '') + '</b></td>'
+        + '<td>' + fmtDT(r.s.created_at) + '</td>'
+        + '<td>' + r.stat.n + '</td>'
+        + '<td' + (p !== null && p < 60 ? ' class="weak"' : '') + '>' + acc + '</td>'
+        + '<td>' + (r.stat.last ? fmtDT(r.stat.last) : 'нет кругов') + '</td></tr>';
+    });
+    tbl.innerHTML = html;
+  }
 
   $('btnNewGroup').onclick = async () => {
     setErr('groupErr');
@@ -6060,7 +6105,7 @@ const REF_MAP = {
       renderMatrix();
     } catch (e) { setErr('groupErr', 'Не удалось загрузить данные: ' + e.message); }
   }
-  $('btnRefresh').onclick = loadGroup;
+  $('btnRefresh').onclick = async () => { await loadGroup(); loadStudentsAll(); };
   $('period').onchange = renderMatrix;
 
   function renderMatrix() {
