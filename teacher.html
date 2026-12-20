@@ -66,9 +66,10 @@
               background:#fff; touch-action:none; display:block; cursor:crosshair; }
   #bwCanvas.tool-move { cursor:move; } #bwCanvas.tool-erase { cursor:cell; }
   .toolb { font-size:13.5px; padding:6px 10px; }
-  section.card:fullscreen, section.card:-webkit-full-screen { display:flex; flex-direction:column; padding:8px; border-radius:0; }
-  section.card:fullscreen h2, section.card:-webkit-full-screen h2 { display:none; }
-  section.card:fullscreen #bwCanvas, section.card:-webkit-full-screen #bwCanvas { flex:1 1 auto; height:auto; min-height:0; }
+  body.bwWide { overflow:hidden; }
+  body.bwWide #boardCard { position:fixed; inset:0; z-index:60; display:flex; flex-direction:column; margin:0; border-radius:0; padding:10px; }
+  body.bwWide #boardCard h2 { display:none; }
+  body.bwWide #bwCanvas { flex:1 1 auto; height:auto; min-height:0; }
   #bwText { position:absolute; border:1.5px dashed var(--accent); background:rgba(255,255,255,.8);
             padding:2px 6px; margin:0; resize:none; overflow:hidden; width:60%;
             font-family:'Segoe UI', Arial, sans-serif; font-weight:600; z-index:2; min-height:1.2em; }
@@ -225,7 +226,7 @@
 
 
   <section id="paneBoard" hidden>
-    <section class="card">
+    <section class="card" id="boardCard">
       <h2>Онлайн-доска</h2>
       <div class="row tools" id="bwTools">
         <button class="chip toolb on" data-tool="free">✏ Ручка</button>
@@ -253,7 +254,7 @@
         <button id="bwUndo">↩ Отменить</button>
         <button class="grey" id="bwClear">🗑 Очистить</button>
         <button class="grey" id="bwSave">⬇ PNG</button>
-        <button class="grey" id="bwFull">⛶ На весь экран</button>
+        <button class="grey" id="bwFull">⛶ Развернуть</button>
       </div>
       <div id="bwWrap" style="position:relative">
         <canvas id="bwCanvas" width="1600" height="900"></canvas>
@@ -6643,17 +6644,16 @@ const REF_MAP = {
       document.body.appendChild(a); a.click(); a.remove();
     } catch (e) { alert('Не удалось сохранить: ' + e.message); }
   };
-  $('bwFull').onclick = () => {
-    const el = $('bwFull').closest('section.card') || $('paneBoard');
-    try {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (el.requestFullscreen) el.requestFullscreen();
-      else alert('Полноэкранный режим не поддерживается этим браузером.');
-    } catch (e) { alert('Не удалось развернуть: ' + e.message); }
-  };
-  document.addEventListener('fullscreenchange', () => {
-    $('bwHint').hidden = !!document.fullscreenElement;
+  function setBoardWide(on) {
+    document.body.classList.toggle('bwWide', !!on);
+    const b = $('bwFull');
+    if (b) b.textContent = on ? '✕ Свернуть доску' : '⛶ Развернуть';
+    $('bwHint').hidden = !!on;
     setTimeout(fitCanvas, 80);
+  }
+  $('bwFull').onclick = () => setBoardWide(!document.body.classList.contains('bwWide'));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.body.classList.contains('bwWide')) setBoardWide(false);
   });
 
   const bSel = $('bTopic');
