@@ -5054,11 +5054,12 @@ function gWSeq9(L) {
 
 (function () {
   'use strict';
-  let BASE = '', KEY = '', GROUP_CODE = '', GROUP_ID = '';
-  let idPromise = null;
+  /* Синхронизация тренажёра — собственный API на api.mathwithalekseevich.ru. */
+  const SYNC_API = 'https://api.mathwithalekseevich.ru';
   const LS_DEVICE = 'mtSyncDeviceId';
-
   var DEVICE = '';
+  var GROUP_CODE = '';
+
   function deviceId() {
     if (DEVICE) return DEVICE;
     let id = null;
@@ -5067,140 +5068,77 @@ function gWSeq9(L) {
       id = (typeof crypto !== 'undefined' && crypto.randomUUID)
         ? crypto.randomUUID()
         : 'dev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-      try { localStorage.setItem(LS_DEVICE, id); } catch (e) {}
+      try { localStorage.setItem(LS_DEVICE, id); } catch (e2) {}
     }
     return id;
   }
+
   /* Свой идентификатор устройства для текущего профиля, чтобы прогресс разных
      профилей на одном устройстве не смешивался в базе. */
   function setDevice(id) {
     DEVICE = (typeof id === 'string' && /^[A-Za-z0-9\-_.:]{6,64}$/.test(id)) ? id : '';
   }
 
-  async function api(path, options) {
-    const o = Object.assign({}, options || {});
-    o.headers = Object.assign({
-      'apikey': KEY,
-      'Authorization': 'Bearer ' + KEY,
-      'Content-Type': 'application/json'
-    }, o.headers || {});
-    const res = await fetch(BASE + path, o);
-    if (!res.ok) {
-      let msg = 'HTTP ' + res.status;
-      try { msg += ' ' + JSON.stringify(await res.json()).slice(0, 300); } catch (e) {}
-      throw new Error('TrainerSync: ' + msg);
-    }
-    const text = await res.text();
-    return text ? JSON.parse(text) : null;
+  /* Выбор группы (класса) — код группы задаётся формой регистрации. */
+  function setGroup(code) {
+    GROUP_CODE = String(code || '').trim().toUpperCase();
   }
 
-  /* Группа определяется один раз по коду (аноним не читает таблицу groups). */
-  async function resolveGroup() {
-    if (GROUP_ID) return GROUP_ID;
+  /* Совместимость со старым вызовом: инициализируется кодом группы. */
+  function init(url, anonKey, groupCode) {
+    setGroup(groupCode);
+    return { ready: true };
+  }
+
+  /* Регистрация/переименование ученика: upsert по паре группа+устройство. */
+  async function joinAs(name) {
     if (typeof fetch === 'undefined') return null;
     try {
-      const rows = await api('/rest/v1/rpc/get_group_by_code', {
+      const res = await fetch(SYNC_API + '/api/sync/join', {
         method: 'POST',
-        body: JSON.stringify({ p_code: GROUP_CODE })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: GROUP_CODE || 'XK3JMY',
+          device_id: deviceId(),
+          name: String(name || 'Ученик').slice(0, 40)
+        })
       });
-      let id = null;
-      if (typeof rows === 'string') id = rows;
-      else if (Array.isArray(rows) && rows.length) {
-        id = (typeof rows[0] === 'string') ? rows[0] : (rows[0] && (rows[0].get_group_by_code || rows[0].id));
-      }
-      if (id) { GROUP_ID = id; return id; }
-    } catch (e) {
-      if (typeof console !== 'undefined' && console.warn) console.warn('TrainerSync:', e);
+      if (!res.ok) return null;
+      return deviceId();
+    } catch (e3) {
+      return null;
     }
-    return null;
-  }
-
-  function ensureId() {
-    if (!idPromise) idPromise = resolveGroup();
-    return idPromise;
-  }
-
-  function init(url, anonKey, groupCode) {
-    BASE = String(url || '').replace(/\/+$/, '');
-    KEY = anonKey || '';
-    GROUP_CODE = String(groupCode || '').trim().toUpperCase();
-    GROUP_ID = '';
-    idPromise = (BASE && KEY && GROUP_CODE && typeof fetch !== 'undefined')
-      ? resolveGroup() : Promise.resolve(null);
-    return { ready: !!(BASE && KEY && GROUP_CODE) };
-  }
-
-  /* Переключение группы (например, перед входом ученика в другой класс). */
-  function setGroup(code) {
-    const c = String(code || '').trim().toUpperCase();
-    if (!c || c === GROUP_CODE) return;
-    GROUP_CODE = c;
-    GROUP_ID = '';
-    idPromise = null;
-  }
-
-  /* Регистрация/переименование ученика: сначала вставка,
-     при повторе (уже есть такая пара группа+устройство) — обновляем имя. */
-  async function joinAs(name) {
-    if (!BASE) throw new Error('TrainerSync не инициализирован');
-    const id = await ensureId();
-    if (!id) return null;
-    const row = {
-      group_id: id,
-      group_code: GROUP_CODE,
-      device_id: deviceId(),
-      name: String(name || 'Ученик').slice(0, 40)
-    };
-    try {
-      await api('/rest/v1/students', {
-        method: 'POST',
-        headers: { 'Prefer': 'return=minimal' },
-        body: JSON.stringify(row)
-      });
-    } catch (e) {
-      const m = String(e && e.message || e);
-      if (m.indexOf('23505') < 0 && m.indexOf('duplicate key') < 0 && m.indexOf('409') < 0) throw e;
-      await api('/rest/v1/students?group_id=eq.' + encodeURIComponent(id) + '&device_id=eq.' + encodeURIComponent(deviceId()), {
-        method: 'PATCH',
-        headers: { 'Prefer': 'return=minimal' },
-        body: JSON.stringify({ name: row.name })
-      });
-    }
-    return deviceId();
   }
 
   /* Отправка результата круга. Возвращает true при успехе. */
   async function pushResult(r) {
-    if (!BASE || !r) return false;
-    const id = await ensureId();
-    if (!id) return false;
-    const row = {
-      group_id: id,
-      device_id: deviceId(),
-      topic_id: String(r.topicId || '').slice(0, 40),
-      topic_name: String(r.topicName || '').slice(0, 120),
-      grade: r.grade | 0,
-      level: r.level | 0,
-      ok: r.ok | 0,
-      total: r.total | 0
-    };
-    if (Array.isArray(r.details)) {
-      row.details = r.details.slice(0, 10).map(d => ({
-        q: String(d && d.q || '').slice(0, 200),
-        a: String(d && d.a || '').slice(0, 120),
-        ans: String(d && d.ans || '').slice(0, 60),
-        ok: !!(d && d.ok)
-      }));
-    }
+    if (typeof fetch === 'undefined' || !r) return false;
     try {
-      await api('/rest/v1/sessions', {
+      const row = {
+        code: GROUP_CODE || 'XK3JMY',
+        device_id: deviceId(),
+        topic_id: String(r.topicId || '').slice(0, 40),
+        topic_name: String(r.topicName || '').slice(0, 120),
+        grade: r.grade | 0,
+        level: r.level | 0,
+        ok: r.ok | 0,
+        total: r.total | 0
+      };
+      if (Array.isArray(r.details)) {
+        row.details = r.details.slice(0, 10).map(d => ({
+          q: String(d && d.q || '').slice(0, 200),
+          a: String(d && d.a || '').slice(0, 120),
+          ans: String(d && d.ans || '').slice(0, 60),
+          ok: !!(d && d.ok)
+        }));
+      }
+      const res = await fetch(SYNC_API + '/api/sync/session', {
         method: 'POST',
-        headers: { 'Prefer': 'return=minimal' },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(row)
       });
-      return true;
-    } catch (e) {
-      if (typeof console !== 'undefined' && console.warn) console.warn('TrainerSync:', e);
+      return res.ok;
+    } catch (e4) {
       return false;
     }
   }
@@ -5209,7 +5147,7 @@ function gWSeq9(L) {
   if (typeof globalThis !== 'undefined') globalThis.TrainerSync = window.TrainerSync;
 })();
 
-try { TrainerSync.init('https://sjoakovkupsoltjqzdwa.supabase.co', 'sb_publishable_vrpLqUhiwN6q_ArTE--CcQ_f8FlZrYl', localStorage.getItem('mtSyncCode') || 'XK3JMY'); } catch (e) {}
+try { TrainerSync.init(null, null, localStorage.getItem('mtSyncCode') || 'XK3JMY'); } catch (e) {}
 var sessionLog = [];
 /* ---------- SVG-иконки ---------- */
 const ICO = {
