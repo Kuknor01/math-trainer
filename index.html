@@ -144,6 +144,10 @@
   .ainput:focus { border-color: #b98f00; }
   .authcol { display: flex; flex-direction: column; gap: 8px; }
   .autherr { color: #c23b2c; font-size: 13px; min-height: 18px; margin-bottom: 6px; font-weight: 700; }
+  .authconsent { display: flex; gap: 8px; align-items: flex-start; text-align: left; font-size: 12.5px; line-height: 1.5; color: #7a766c; margin: 2px 0 6px; cursor: pointer; }
+  .authconsent input { margin-top: 2px; accent-color: #ffae1c; flex: none; }
+  .authconsent a { color: #3b6ef5; }
+  body.dark .authconsent { color: #9aa0ae; }
   #teacherName { font-size: 14px; color: #7a766c; font-weight: 600; }
   .ts-head { font-size: 15px; margin: 18px 0 8px; }
 
@@ -392,6 +396,19 @@
   .pwsummer { margin-bottom: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; border-radius: 12px; background: #e8f6ee; color: #1d7a46; }
   body.dark .pwsummer { background: #1f2e26; color: #6fd69a; }
   .pwhint { font-size: 12px; opacity: .65; }
+  .pwemail { margin: 0 0 12px; }
+  .pwinput { width: 100%; box-sizing: border-box; padding: 11px 12px; font-size: 15px; border-radius: 12px; border: 2px solid rgba(43,42,38,.14); background: #fff; color: inherit; font-family: inherit; }
+  body.dark .pwinput { background: #2b2f39; border-color: #3a4050; }
+  .pwerr { font-size: 12.5px; font-weight: 700; color: #c0392b; margin-top: 6px; min-height: 15px; }
+  body.dark .pwerr { color: #ff8a76; }
+  .pwactivate { margin-top: 12px; padding-top: 12px; border-top: 2px dashed rgba(43,42,38,.15); }
+  body.dark .pwactivate { border-top-color: rgba(255,255,255,.14); }
+  .pwacttitle { font-weight: 800; font-size: 13.5px; margin-bottom: 8px; opacity: .85; }
+  .pwactbtn { margin-top: 8px; width: 100%; padding: 12px; border: none; border-radius: 14px; font-size: 15px; font-weight: 900; cursor: pointer; background: #ffb300; color: #fff; }
+  .pwactbtn:hover { filter: brightness(1.06); }
+  .pwactbtn[disabled] { opacity: .55; cursor: wait; }
+  .pwok { font-size: 13.5px; font-weight: 800; color: #1d7a46; margin-top: 8px; }
+  body.dark .pwok { color: #6fd69a; }
   .mascotrow { display:flex; align-items:center; gap:12px; justify-content:center; margin:2px 0 10px; }
   .mascot { width:96px; height:96px; border-radius:50%; overflow:hidden; background:#fff; border:3px solid #ffd54d; box-shadow:0 4px 14px rgba(255,159,28,.35); flex:0 0 auto; }
   .mascot img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -746,6 +763,7 @@
       <input class="ainput" id="regCode" placeholder="Код группы (спросите у учителя)" maxlength="24" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код (4 цифры)">
       <input class="ainput" id="regPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Повторите PIN-код">
+      <label class="authconsent" for="regConsent"><input type="checkbox" id="regConsent"> <span>Я (или родитель/законный представитель) даю согласие на обработку данных в соответствии с <a href="/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. Для ученика младше 14 лет подтверждаю согласие родителя.</span></label>
       <div class="autherr" id="regErr"></div>
       <div class="authcol">
         <button class="btn btn-primary" id="btnRegister">Создать профиль</button>
@@ -869,7 +887,22 @@
       <a class="pwopt best" id="pwYear" href="#"><span class="pwtag">Выгоднее</span><span class="pwp" id="pwYearPrice">1249 ₽</span><span class="pwt" id="pwYearTerm">на год · ≈104 ₽/мес · −30%</span></a>
     </div>
     <div class="pwsummer" id="pwSummer" hidden></div>
+    <div class="pwok" id="pwActive" hidden></div>
+    <div class="pwemail">
+      <input class="pwinput" id="pwEmail" type="email" placeholder="Ваш email — на него придёт код активации" autocomplete="email">
+      <div class="pwerr" id="pwErr"></div>
+    </div>
     <div class="pwhint">Оплата картой или по СБП. Доступ открывается сразу после подтверждения платежа.</div>
+    <div class="pwactivate" id="pwActivate">
+      <div class="pwacttitle">Уже оплатили? Активируйте подписку</div>
+      <div class="pwrow" style="margin-bottom:0">
+        <input class="pwinput" id="actEmail" type="email" placeholder="Email из счёта" autocomplete="email">
+        <input class="pwinput" id="actCode" placeholder="Код активации" maxlength="8" style="text-transform:uppercase" autocomplete="off">
+      </div>
+      <div class="pwerr" id="actErr"></div>
+      <div class="pwok" id="actOk" hidden></div>
+      <button class="pwactbtn" id="btnActivate" type="button">Активировать подписку</button>
+    </div>
   </div>
 </div>
 <script>
@@ -6839,7 +6872,7 @@ function gHyper9(L) {
 
 
 // ===== Подписка: тарифы, ознакомительный лимит, paywall =====
-const PAY_URL = 'https://t.me/Kuknor'; // TODO: заменить на платёжную ссылку Prodamus
+
 const PRICING = { month: 149, quarter: 339, half: 699, year: 1249, summerYear: 690, summerMonths: [5, 6, 7] };
 
 function isSummer() {
@@ -6854,6 +6887,7 @@ function isPremium() {
     if (user.premiumUntil && new Date(user.premiumUntil) > new Date()) return true;
     return true;
   }
+  try { if (mwaPaidActive()) return true; } catch (e9) {}
   return false;
 }
 function trialDone() {
@@ -6882,17 +6916,107 @@ function showPaywall() {
 function closePaywall() {
   document.getElementById('paywall').hidden = true;
 }
-function openPay(plan, amount) {
-  let url = PAY_URL;
-  if (PAY_URL.indexOf('t.me') < 0) url += (PAY_URL.indexOf('?') >= 0 ? '&' : '?') + 'plan=' + plan + '&amount=' + amount;
-  try { window.open(url, '_blank'); } catch (e) {}
+/* ----- Подписка: боевой цикл оплаты и активации (Prodamus) ----- */
+const MWA_API = 'https://api.mathwithalekseevich.ru';
+const MWA_JWT_KEY = 'mwa_jwt';
+var mwaSub = { premiumUntil: null, plan: null };
+function pwErr(id, msg) { const el = document.getElementById(id); if (el) el.textContent = msg || ''; }
+function isEmailOk(s) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s); }
+function mwaDeviceId() {
+  let id = '';
+  try { id = localStorage.getItem('mwa_pay_device') || ''; } catch (e) {}
+  if (!id) {
+    try { id = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + '-' + Math.random().toString(36).slice(2, 10)); }
+    catch (e2) { id = String(Date.now()); }
+    try { localStorage.setItem('mwa_pay_device', id); } catch (e3) {}
+  }
+  return id;
+}
+async function mwaOrder(plan) {
+  const email = String((document.getElementById('pwEmail') || {}).value || '').trim().toLowerCase();
+  if (!isEmailOk(email)) { pwErr('pwErr', 'Введите корректный email — на него придёт код активации.'); return; }
+  pwErr('pwErr', '');
+  try {
+    const res = await fetch(MWA_API + '/api/orders', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, plan: plan, device_id: mwaDeviceId() })
+    });
+    const d = await res.json().catch(function () { return {}; });
+    if (!res.ok || !d.pay_url) {
+      pwErr('pwErr', d && d.error ? 'Не удалось создать счёт (' + d.error + '). Попробуйте позже.' : 'Не удалось создать счёт. Попробуйте позже.');
+      return;
+    }
+    try { localStorage.setItem('mwa_pay_email', email); } catch (e4) {}
+    window.location.href = d.pay_url;
+  } catch (e) {
+    pwErr('pwErr', 'Сеть недоступна. Проверьте соединение и попробуйте снова.');
+  }
+}
+async function mwaActivate() {
+  const email = String((document.getElementById('actEmail') || {}).value || '').trim().toLowerCase();
+  const code = String((document.getElementById('actCode') || {}).value || '').trim().toUpperCase();
+  if (!isEmailOk(email)) { pwErr('actErr', 'Введите email, на который оформляли подписку.'); return; }
+  if (!/^[A-Z2-9]{8}$/.test(code)) { pwErr('actErr', 'Код состоит из 8 символов: буквы и цифры.'); return; }
+  pwErr('actErr', '');
+  const btn = document.getElementById('btnActivate');
+  if (btn) { btn.disabled = true; btn.textContent = 'Активируем…'; }
+  try {
+    const res = await fetch(MWA_API + '/api/activate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email, code: code, device_id: mwaDeviceId() })
+    });
+    const d = await res.json().catch(function () { return {}; });
+    if (!res.ok) {
+      pwErr('actErr', d && d.error === 'bad_code' ? 'Код не принят: проверьте email и код (действует 24 часа).' :
+                      d && d.error === 'device_limit' ? 'Превышен лимит устройств (3). Напишите нам — поможем.' :
+                      'Сервис недоступен. Попробуйте позже.');
+      return;
+    }
+    try { localStorage.setItem(MWA_JWT_KEY, d.token || ''); } catch (e5) {}
+    await mwaRefreshSub();
+    const act = document.getElementById('pwActivate');
+    if (act) act.remove();
+    updatePwActive();
+  } catch (e) {
+    pwErr('actErr', 'Сеть недоступна. Попробуйте позже.');
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Активировать подписку'; }
+  }
+}
+async function mwaRefreshSub() {
+  try {
+    const tok = localStorage.getItem(MWA_JWT_KEY) || '';
+    if (!tok) return;
+    const res = await fetch(MWA_API + '/api/sub', { headers: { 'Authorization': 'Bearer ' + tok } });
+    if (res.status === 401) { try { localStorage.removeItem(MWA_JWT_KEY); } catch (e6) {} return; }
+    const d = await res.json().catch(function () { return {}; });
+    if (d && d.premium) mwaSub = { premiumUntil: d.until || d.premium_until || null, plan: d.plan || null };
+  } catch (e7) {}
+}
+function updatePwActive() {
+  const el = document.getElementById('pwActive');
+  if (!el) return;
+  if (mwaSub.premiumUntil) { el.hidden = false; el.textContent = 'Подписка активна до ' + mwaSub.premiumUntil.slice(0, 10); }
+  else el.hidden = true;
+}
+function mwaPaidActive() { return !!(mwaSub.premiumUntil && new Date(mwaSub.premiumUntil) > new Date()); }
+function mwaReturnFromPay() {
+  try {
+    if (/[?&]pay=ok/.test(location.search)) {
+      const pw = document.getElementById('paywall');
+      if (pw) pw.hidden = true;
+    }
+  } catch (e8) {}
 }
 document.getElementById('pwClose').onclick = closePaywall;
 document.getElementById('paywall').addEventListener('click', function (e) { if (e.target === e.currentTarget) closePaywall(); });
-document.getElementById('pwMonth').addEventListener('click', function (e) { e.preventDefault(); openPay('month', PRICING.month); });
-document.getElementById('pwYear').addEventListener('click', function (e) { e.preventDefault(); openPay('year', yearPrice()); });
-document.getElementById('pwQuarter').addEventListener('click', function (e) { e.preventDefault(); openPay('quarter', PRICING.quarter); });
-document.getElementById('pwHalf').addEventListener('click', function (e) { e.preventDefault(); openPay('half', PRICING.half); });
+document.getElementById('pwMonth').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('month'); });
+document.getElementById('pwYear').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('year'); });
+document.getElementById('pwQuarter').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('quarter'); });
+document.getElementById('pwHalf').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('half'); });
+document.getElementById('btnActivate').addEventListener('click', function (e) { e.preventDefault(); mwaActivate(); });
+try { const savedEmail = localStorage.getItem('mwa_pay_email') || ''; if (savedEmail) document.getElementById('actEmail').value = savedEmail; } catch (e10) {}
+mwaRefreshSub().then(function () { updatePwActive(); mwaReturnFromPay(); });
 
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
@@ -6985,6 +7109,7 @@ $('btnRegister').onclick = () => {
   if (!name) { $('regErr').textContent = 'Введите имя ученика.'; return; }
   if (!/^\d{4}$/.test(pin)) { $('regErr').textContent = 'PIN-код — это 4 цифры.'; return; }
   if (pin !== pin2) { $('regErr').textContent = 'PIN-коды не совпадают.'; return; }
+  if (!$('regConsent') || !$('regConsent').checked) { $('regErr').textContent = 'Подтвердите согласие с политикой конфиденциальности.'; return; }
   try {
     const users = Array.isArray(loadUsers()) ? loadUsers() : [];
     if (users.some(u => String(u.name || '').toLowerCase() === name.toLowerCase())) { $('regErr').textContent = 'Ученик с таким именем уже есть. Войдите или выберите другое имя.'; return; }
@@ -8339,7 +8464,7 @@ window.addEventListener('error', e => {
 <footer class="footer">
   <div class="fcopy">© 2026 «Математика от Алексеевича». Все права защищены.</div>
   <div class="fdev">Разработчик — Мельников Кирилл Алексеевич · ИНН 780530633312</div>
-  <div class="flinks" style="font-size:12px;opacity:.78;margin-top:4px"><a href="/offer.html" style="color:inherit;text-decoration:underline">Публичная оферта</a></div>
+  <div class="flinks" style="font-size:12px;opacity:.78;margin-top:4px"><a href="/offer.html" style="color:inherit;text-decoration:underline">Публичная оферта</a> · <a href="/privacy.html" style="color:inherit;text-decoration:underline">Политика конфиденциальности</a></div>
   <div class="fcontacts">Вопросы и предложения:
     <a class="socbtn vk" href="https://vk.ru/kuknor" target="_blank" rel="noopener" aria-label="ВКонтакте Кирилла Алексеевича" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a><a class="socbtn tg" href="https://t.me/Kuknor" target="_blank" rel="noopener" aria-label="Telegram Кирилла Алексеевича" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
     <a href="mailto:kirillmelnikov842@gmail.com">kirillmelnikov842@gmail.com</a>
