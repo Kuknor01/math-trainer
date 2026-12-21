@@ -372,6 +372,26 @@
   .footer .socbtn.tg { background: #2aabee; box-shadow: 0 2px 6px rgba(42,171,238,.4); }
   body.dark .footer .socbtn.vk { box-shadow: 0 2px 8px rgba(0,119,255,.5); }
   body.dark .footer .socbtn.tg { box-shadow: 0 2px 8px rgba(42,171,238,.5); }
+  .paywall { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20,20,25,.55); backdrop-filter: blur(4px); }
+  .paywall[hidden] { display: none; }
+  .pwc { position: relative; max-width: 460px; width: 100%; padding: 26px 22px 20px; text-align: center; background: #fffdf6; color: #2b2a26; border: 2px solid #ffd54d; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  body.dark .pwc { background: #22252d; color: #e8e5dc; border-color: #3a4050; }
+  .pwx { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(43,42,38,.08); color: inherit; font-size: 16px; cursor: pointer; }
+  .pwtitle { font-weight: 900; font-size: 20px; margin: 4px 0 6px; }
+  .pwsub { font-size: 14px; opacity: .85; margin-bottom: 6px; }
+  .pwsubs { font-size: 13px; opacity: .7; margin-bottom: 14px; }
+  .pwrow { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .pwopt { position: relative; flex: 1; display: flex; flex-direction: column; gap: 3px; padding: 12px 8px; border-radius: 16px; text-decoration: none; color: inherit; border: 2px solid rgba(43,42,38,.14); background: #fff; }
+  .pwopt .pwp { font-weight: 900; font-size: 20px; }
+  .pwopt .pwt { font-size: 12px; opacity: .72; }
+  .pwopt.best { border-color: #ffb300; background: linear-gradient(180deg,#fff7df,#ffe9ad); }
+  body.dark .pwopt { background: #2b2f39; border-color: #3a4050; }
+  body.dark .pwopt.best { background: linear-gradient(180deg,#3a3323,#4a4028); border-color: #ffd54d; }
+  .pwopt:hover { transform: translateY(-2px); }
+  .pwtag { align-self: center; font-size: 11px; font-weight: 800; background: #ffb300; color: #fff; border-radius: 8px; padding: 2px 9px; }
+  .pwsummer { margin-bottom: 10px; padding: 8px 10px; font-size: 13px; font-weight: 700; border-radius: 12px; background: #e8f6ee; color: #1d7a46; }
+  body.dark .pwsummer { background: #1f2e26; color: #6fd69a; }
+  .pwhint { font-size: 12px; opacity: .65; }
   .mascotrow { display:flex; align-items:center; gap:12px; justify-content:center; margin:2px 0 10px; }
   .mascot { width:96px; height:96px; border-radius:50%; overflow:hidden; background:#fff; border:3px solid #ffd54d; box-shadow:0 4px 14px rgba(255,159,28,.35); flex:0 0 auto; }
   .mascot img { width:100%; height:100%; object-fit:cover; display:block; }
@@ -832,6 +852,23 @@
   </section>
 </div>
 
+<div id="paywall" class="paywall" hidden role="dialog" aria-modal="true">
+  <div class="pwc">
+    <button class="pwx" id="pwClose" type="button" aria-label="Закрыть">✕</button>
+    <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="#ffb300" d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>
+    <div class="pwtitle">Ознакомительный круг использован</div>
+    <div class="pwsub">Разминка удалась! Первая тема позади — впереди уровни, боссы и новые горизонты. Продолжить тренировки поможет подписка: она откроет весь тренажёр сразу.</div>
+    <div class="pwsubs">В подписке: все 285 тем по программе 1–9 классов, все уровни сложности, боссы, статистика прогресса и шпаргалки.</div>
+    <div class="pwrow">
+      <a class="pwopt" id="pwMonth" href="#"><span class="pwp">149 ₽</span><span class="pwt">в месяц</span></a>
+      <a class="pwopt" id="pwQuarter" href="#"><span class="pwp">339 ₽</span><span class="pwt">на 3 месяца · ≈113 ₽/мес</span></a>
+      <a class="pwopt" id="pwHalf" href="#"><span class="pwp">699 ₽</span><span class="pwt">на 6 месяцев · ≈117 ₽/мес</span></a>
+      <a class="pwopt best" id="pwYear" href="#"><span class="pwtag">Выгоднее</span><span class="pwp" id="pwYearPrice">1249 ₽</span><span class="pwt" id="pwYearTerm">на год · ≈104 ₽/мес · −30%</span></a>
+    </div>
+    <div class="pwsummer" id="pwSummer" hidden></div>
+    <div class="pwhint">Оплата картой или по СБП. Доступ открывается сразу после подтверждения платежа.</div>
+  </div>
+</div>
 <script>
 // ---------- утилиты ----------
 const R = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
@@ -6798,6 +6835,62 @@ function gHyper9(L) {
 
 
 
+// ===== Подписка: тарифы, ознакомительный лимит, paywall =====
+const PAY_URL = 'https://t.me/Kuknor'; // TODO: заменить на платёжную ссылку Prodamus
+const PRICING = { month: 149, quarter: 339, half: 699, year: 1249, summerYear: 690, summerMonths: [5, 6, 7] };
+
+function isSummer() {
+  const m = new Date().getMonth();
+  return PRICING.summerMonths.indexOf(m) >= 0;
+}
+function yearPrice() {
+  return isSummer() ? PRICING.summerYear : PRICING.year;
+}
+function isPremium() {
+  if (user && user.id !== 'guest') {
+    if (user.premiumUntil && new Date(user.premiumUntil) > new Date()) return true;
+    return true;
+  }
+  return false;
+}
+function trialDone() {
+  try { return localStorage.getItem('mwa_trial_done') === '1'; } catch (e) { return false; }
+}
+function markTrialDone() {
+  try { localStorage.setItem('mwa_trial_done', '1'); } catch (e) {}
+}
+function canStartFree() {
+  return isPremium() || !trialDone();
+}
+function showPaywall() {
+  const y = yearPrice(), mm = PRICING.month;
+  const save = Math.round((1 - y / (mm * 12)) * 100);
+  document.getElementById('pwYearPrice').textContent = y + ' ₽';
+  document.getElementById('pwYearTerm').textContent = 'на год · ≈ ' + Math.round(y / 12) + ' ₽/мес · −' + save + '%';
+  const summ = document.getElementById('pwSummer');
+  if (isSummer()) {
+    summ.hidden = false;
+    summ.textContent = 'Летняя акция: год за ' + y + ' ₽ вместо ' + PRICING.year + ' ₽ — запас на весь учебный год.';
+  } else {
+    summ.hidden = true;
+  }
+  document.getElementById('paywall').hidden = false;
+}
+function closePaywall() {
+  document.getElementById('paywall').hidden = true;
+}
+function openPay(plan, amount) {
+  let url = PAY_URL;
+  if (PAY_URL.indexOf('t.me') < 0) url += (PAY_URL.indexOf('?') >= 0 ? '&' : '?') + 'plan=' + plan + '&amount=' + amount;
+  try { window.open(url, '_blank'); } catch (e) {}
+}
+document.getElementById('pwClose').onclick = closePaywall;
+document.getElementById('paywall').addEventListener('click', function (e) { if (e.target === e.currentTarget) closePaywall(); });
+document.getElementById('pwMonth').addEventListener('click', function (e) { e.preventDefault(); openPay('month', PRICING.month); });
+document.getElementById('pwYear').addEventListener('click', function (e) { e.preventDefault(); openPay('year', yearPrice()); });
+document.getElementById('pwQuarter').addEventListener('click', function (e) { e.preventDefault(); openPay('quarter', PRICING.quarter); });
+document.getElementById('pwHalf').addEventListener('click', function (e) { e.preventDefault(); openPay('half', PRICING.half); });
+
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -6990,6 +7083,7 @@ function renderTopics() {
 }
 
 function startSession(t, L) {
+  if (!canStartFree()) { showPaywall(); return; }
   topic = t; level = L || 1; isBoss = false; qNum = 0; okCount = 0; streak = 0;
   document.body.classList.remove('bossfight');
   sessionLog = [];
@@ -7004,6 +7098,7 @@ function startSession(t, L) {
 }
 
 function startBoss() {
+  if (!canStartFree()) { showPaywall(); return; }
   const best = loadBest();
   let pool = TOPICS.filter(t => t.g === grade && [1,2,3].some(i => (best[t.id+'__L'+i] || 0) >= 1));
   if (pool.length < 3) pool = TOPICS.filter(t => t.g === grade);
@@ -7163,6 +7258,7 @@ function finish() {
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
   if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g, details: sessionLog.slice(0, 10) }); } catch (e) {} }
+  if (user.id === 'guest') markTrialDone();
   if (!isBoss) {
     const best = loadBest();
     const key = topic.id + '__L' + level;
@@ -8239,7 +8335,7 @@ window.addEventListener('error', e => {
 </script>
 <footer class="footer">
   <div class="fcopy">© 2026 «Математика от Алексеевича». Все права защищены.</div>
-  <div class="fdev">Разработчик — Мельников Кирилл Алексеевич</div>
+  <div class="fdev">Разработчик — Мельников Кирилл Алексеевич · ИНН 780530633312</div>
   <div class="fcontacts">Вопросы и предложения:
     <a class="socbtn vk" href="https://vk.ru/kuknor" target="_blank" rel="noopener" aria-label="ВКонтакте Кирилла Алексеевича" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a><a class="socbtn tg" href="https://t.me/Kuknor" target="_blank" rel="noopener" aria-label="Telegram Кирилла Алексеевича" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
     <a href="mailto:kirillmelnikov842@gmail.com">kirillmelnikov842@gmail.com</a>
