@@ -363,15 +363,15 @@
   .footer .socbtn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 36px; height: 36px; margin: 0 4px; vertical-align: middle;
-    border-radius: 11px; color: #fff;
+    border-radius: 11px; color: #55524a; background: rgba(43,42,38,.07); border: 1.5px solid rgba(43,42,38,.12);
     transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
   }
-  .footer .socbtn:hover { transform: translateY(-2px); text-decoration: none; filter: brightness(1.08); box-shadow: 0 4px 10px rgba(30,60,180,.45); }
+  .footer .socbtn:hover { transform: translateY(-2px); text-decoration: none; background: rgba(43,42,38,.12); }
   .footer .socbtn svg { width: 20px; height: 20px; display: block; }
-  .footer .socbtn.vk { background: #0077ff; box-shadow: 0 2px 6px rgba(0,119,255,.4); }
-  .footer .socbtn.tg { background: #2aabee; box-shadow: 0 2px 6px rgba(42,171,238,.4); }
-  body.dark .footer .socbtn.vk { box-shadow: 0 2px 8px rgba(0,119,255,.5); }
-  body.dark .footer .socbtn.tg { box-shadow: 0 2px 8px rgba(42,171,238,.5); }
+
+
+  
+  body.dark .footer .socbtn { color: #c8c4ba; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
   .paywall { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20,20,25,.55); backdrop-filter: blur(4px); }
   .paywall[hidden] { display: none; }
   .pwc { position: relative; max-width: 460px; width: 100%; padding: 26px 22px 20px; text-align: center; background: #fffdf6; color: #2b2a26; border: 2px solid #ffd54d; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
@@ -586,6 +586,9 @@
   body.dark footer a { color:#7da2ff; }
   body.dark .timer { background:#31363f; }
   body.dark .dot { background:#3a4050; }
+  body.dark .dot.ok { background:#3f8f72; }
+  body.dark .dot.bad { background:#a85844; }
+  body.dark .dot.cur { background:#e2c268; box-shadow: 0 0 0 4px rgba(255,201,60,.15); }
   body.dark .statart img { box-shadow:0 4px 14px rgba(0,0,0,.4); }
   body.dark .welcomeart { box-shadow:0 8px 22px rgba(0,0,0,.5); }
   body.dark .goalring .grbg { stroke:#3a4050; }
