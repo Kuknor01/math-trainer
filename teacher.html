@@ -100,7 +100,7 @@
   .chip.danger:hover { background:#ffe9e9; border-color:var(--bad); filter:none; transform:translateY(-1px); }
   #authCard { max-width:480px; margin:0 auto; background:linear-gradient(180deg,#fffdf3,#ffffff); }
   #authCard h2 { margin-top:2px; }
-  #userCard { background:linear-gradient(180deg,#fffdf3,#ffffff); border-color:#e8dfc9; }
+  #userCard { background:rgba(28,46,36,.72); border-color:rgba(246,243,232,.45); box-shadow:none; }
   .who { font-weight:600; color:var(--accent); }
   #matrix { border-collapse:collapse; width:100%; font-size:14px; background:#fffdf8; }
   #matrix th { position:sticky; top:0; background:#fff6df; border-bottom:2px solid var(--sun2); padding:7px 9px; text-align:left; white-space:nowrap; z-index:1; }
@@ -262,7 +262,7 @@
   #paneRes h2 { border-bottom: none; }
   #authCard h2 { font-family: 'Caveat', cursive; font-size: 27px; letter-spacing: .5px; }
   #authCard h2::after { display: none; }
-  .who { color: var(--accent-ink); }
+  #userCard .who { color: #fffdf5; font-weight: 700; }
   .emptyCode b { color: var(--accent-ink); }
   footer.sitefoot {
     font-size: 13px; color: #7a766c; text-align: center; padding: 18px 0 10px;
@@ -270,6 +270,10 @@
   }
   footer.sitefoot a { color: #3b6ef5; text-decoration: underline; }
   footer.sitefoot a:hover { text-decoration: none; }
+  .sitefoot .fcap { font-size: 13px; color: #7a766c; }
+  .sitefoot .socbtn { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 0 4px; vertical-align: middle; border-radius: 11px; color: #55524a; background: rgba(43,42,38,.07); border: 1.5px solid rgba(43,42,38,.12); transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+  .sitefoot .socbtn:hover { transform: translateY(-2px); text-decoration: none; background: rgba(43,42,38,.12); }
+  .sitefoot .socbtn svg { width: 20px; height: 20px; display: block; }
   footer.sitefoot .sponge { display: block; margin: 0 auto 4px; }
   footer.sitefoot div + div { margin-top: 3px; }
   .exsvg { margin: 8px 0 2px; }
@@ -1553,6 +1557,7 @@ function svgWas(c) {
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="shortcut icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/favicon.png">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAABgFBMVEX/77z/7Lr67cL86rr+7LL86LL447L746L14rH14K/326b52oz41JL31X702p3o16j30pf40Xz4ynv3yl73x1j3yFD3x1D4xlD3xlD2xk/00IHzyn70zXf0yGXuzITYy6T1wnv1wlf2xVH1wVH2xFD2xU/2wk71wU31v0z0u1fzt1j0u0/0uFDys1rysFvztFPyslLvw3vwwm3uvXftvGzttG/wslvxsFTou3/otWvnsnDosF/UwpfYtYDCtpPxrVvxq1vxrVXwq1TxqVvwpl3xp1XxpVXxpFXwo1bwpFTwolXvoFTvoFLvn1XunVPumlLullPorGnnrFrkpWHsnVTtmlLsl1LqmFHWqHe2qo3dm1zImmyspYmjopGhmoLuk1LukVLukFHuj1LtjlHtjVLskFDZkFbtjFLsilHsiVHsh1HshlHthVHriFHrhlHbiFG+hFqbjHmPjXuJfm53gW9efWZydmxTdV2AbFdoa2VTaWBBaFVSWFU6UFs1SFsnPFM2njtVAAAGaElEQVR42l2UiVvayhrGh4sQoSSAp1VMIlA3sK0eCUFkMW4VRESBqIWYBhCJ26FIQGQR+dfvN0Hv7en7TAjw/N5vy2TQJ13Tn1yuaZdrHrS4oOvrytcVXV/+xgqH19a2t3d2dhDQM2CYBnwG8/ML/zbo/OpqeHXM7yM9/PTM9Ft84N9SrKz8YVjb3tnXDXp0WLpjcWF+wef3+7/qAn5s+Hs1/P8MszMzrtk3fn5h2e/7ODfHgubmPn/7pjewGn5rYX9/H03PgKZn33if/yPrZPlIJBaLRPgAw66sr2PD6urG9rthesaFZ+RaWppf9H90MsDyHMeyHB+J5SMBsOgt7IJhDxughVldS4s+H8vE8pyTBLEsDWJ4UQyw65BgDRuAP0CYd7mAn/d9Jvk8RzpZp5Om8xGajkVokuSlKP0FOtiFlnXDJ1zO7OLSvP8vOrZBkpwaJC8LTpZhmFyELFySTExk+F1sAH4/gT65lgBfWvb9RUP4wCYrRpwM/QE0JQXJggI/IhLD741bTiQRPIBFMPg/Y55UFFKUPhB2WZEVgbAxTmd+m6F5idnYg4oOEskUGGYh/vIyCTwHxTsDFEE1W81mp2cltC3uscGFGMixd7B/cJBMHqJ5F8b9LL9B5ht5kv1AEESz1ep2uy/FCTtBxGJO3kuLoje1A3wyieYXl5dg/kzeSeYf8+QHqxC3touO+NZmqxUHbRVAgYAa3MAJIMPiOEEMGmCnCu6JeJsiWrISF5TWy7u6QW9I8qYSycPkEVpe9uH9AMVwLHkpT3hkwtNSik2l2OoMnp+fn56fBt1AMKBGt1PJ5FEaDDhBhCNjMZalNApasDcFqKl42XluPw2en7Tn7lThMifxx8nD9BHyAe9n87Dl8myEKioTjigRFxyFLUcX4KfnwQAyRB+jQTWUODpKp5HP5/v6OQAVRWAcDmuLIhwUEd+Kx5uDAZQ0eHpqP3eDBe+UmtvJpI+xYcE/x8fIGE+yNgomiosSWpfNIeafsGPQDU49FkRp7eT4+AT54fWdA1rkaJaiKLmjTFC90c+fQn80xCXB1YcMl4GcGjpNn5ygFXgTYaisk47UYhC72bO3R6O+5+fo9VV3wOoGH6PeKBhOwAD8NzbGchEy/diActqvL8PX0fA/ugHaGPT7uCRvMPS7Ic8xDO09C5qKdgHA0XDUHsL9tQc7pAvbJJD7EQLD+cnJ6buBjvDMlI3QhAll1O+86vhw1CQcDpvNHfSqj2e64fQUfQNxMZ6WpCkuSMShqDih4XJeh51Rm7CBvDkvZMipuezp2LA+B88gEKTdNqvJPDk5YbJ7dMHNArI63IFA0CtJ3y9OT7MIHz0rvGijLGaj0Wg2mSwW86QBIYPBAD9M+D9YVsqmimDIZhGcU+vrnGgxTiIZ3jJF0TpaW5HlYlFTepqgKVpcEwxmo0XNnWez2RLCPBjcRgvShkO53xEUrSUPh0qnL2jysNd7sQ81ZDFuNnIl4EtoHesLL0IGTdN6nY4mKx0NosM3BXJ02p1OD8pVxUwJeMiADWFOchvNHoPBY7LbLRbBY0CeyUloedJun4wb7RaDuxGqZEvlShmF1+GkDa/yktls8CiyZih64MgoFovwCT3JcrxoN5jNkKBcKpcrVYTx3fAeJ0aNBrmlycaXttZv93o/tXan3e/3tc6LbDAW1FytVC6Vqjdg2MXa86qbyC7D5IViXJCFeFGX4DELQhxtNkIQvly5ublGu2N+b8OrupHBaDQZ/i2zwYD57NVV+erm5uYWYXgProO1oLppNFvMlj9lgome1SD+NfB19M4fHG8HVdFqtv4hi1UCvlquQPzr23odAQ90IplIHB9worpJWSnK8S7K6og21FC2enV1fXt7c3d/X0cHWAk4ZVPJ4zRsejXq/h/vcOcajdz36m98HaUSKbxSqWM4Q84PQzlJVaXoJigqqQ1VzGVrV5Vq9eb29v7h/tevXyiZTB0d4SPtOJOBF+oikwuJ4MGSxNz3LISvViH+HcR/eADDYfIQn09poLHOLy5+nH0fK5Ot1aqV6jXwd7d14P/55wEMR8BnMukxruviovamSqVW1ePDeN4NEDujRz8F9Mf5D1gXoBLWFWTA1d/VH6BdbICSMmP+9ORcd+i0jtdKUHwVntUd8A/399CxbsDBzwD9Ddf5cq1Srenh7+r1uj4gXf8FLo0wlM1SV+8AAAAASUVORK5CYII=">
 </head>
 <body>
 <div class="wrap">
@@ -1716,7 +1721,9 @@ function svgWas(c) {
     <circle cx="25" cy="16" r="1" fill="#c9a56a"/><path d="M4 17 q4 -2 8 0" stroke="#8a5a2b" stroke-width="1.2" fill="none" opacity=".45"/>
   </svg>
   <div>&copy; 2026 &laquo;Математика от Алексеевича&raquo;. Все права защищены. Разработчик &mdash; Мельников Кирилл Алексеевич</div>
-  <div>Вопросы и предложения: <a href="https://vk.ru/kuknor" target="_blank" rel="noopener">VK</a> &middot; <a href="https://t.me/Kuknor" target="_blank" rel="noopener">Telegram @Kuknor</a> &middot; <a href="mailto:kirillmelnikov842@gmail.com">kirillmelnikov842@gmail.com</a></div>
+  <div class="fcontacts"><span class="fcap">Вопросы и предложения:</span>
+    <a class="socbtn vk" href="https://vk.ru/kuknor" target="_blank" rel="noopener" aria-label="ВКонтакте Кирилла Алексеевича" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a><a class="socbtn tg" href="https://t.me/Kuknor" target="_blank" rel="noopener" aria-label="Telegram Кирилла Алексеевича" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="socbtn mail" href="mailto:kirillmelnikov842@gmail.com" aria-label="Электронная почта Кирилла Алексеевича" title="Написать на почту: kirillmelnikov842@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+  </div>
 </footer>
 </div>
 <script>
