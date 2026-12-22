@@ -255,30 +255,28 @@ h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height:
   .footer .fcap { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: .02em; opacity: .9; }
   .footer .flinks { font-size: 12px; opacity: .78; margin-top: 4px; }
   .footer .flinks a { color: inherit; text-decoration: underline; }
-@media (prefers-color-scheme: dark) {
-  :root { --card:#2b2a27; --cardshadow:0 10px 34px rgba(0,0,0,.4); --faint:#a09b8d; --muted:#b9b4a6; --ink:#e8e4da;
+html.tdark { --card:#2b2a27; --cardshadow:0 10px 34px rgba(0,0,0,.4); --faint:#a09b8d; --muted:#b9b4a6; --ink:#e8e4da;
     --cell: rgba(140,170,230,.07); --paper1:#232220; --rline:rgba(255,255,255,.07); }
-  body { background-color: #232220; }
-  .topbar { background: rgba(35,34,32,.85); border-bottom-color: rgba(255,255,255,.07); }
-  .topbar-in a.plain { color: #d9d5c9; }
-  .author blockquote { background: #33312c; color: #cfca7f; color: #cfcaa6; }
-  .buyrow input { background: #2b2a27; border-color: rgba(255,255,255,.2); }
-  .buyerr { color: #ffb39a; }
-  .paynote { background: linear-gradient(135deg, rgba(46,180,136,.14), rgba(46,180,136,.05)); }
-  .wchip { background: rgba(59,110,245,.18); color: #9db4f0; }
-  .vk-offer { background: rgba(0,119,255,.12); }
-  h2 .hl::after { background: linear-gradient(90deg, rgba(255,217,92,.5), rgba(255,174,28,.3)); }
-  .stat .num { color: #ffd95c; }
-  .feat.c1 .ico { color: #ffd95c; }
-  .feat.c2 .ico { color: #9db4f0; }
-  .feat.c3 .ico { color: #7fe0c3; }
-  .devsign { background: #33312c; color: #ffd95c; border-color: rgba(255,217,92,.45); }
-  .footer { border-top-color: rgba(255,255,255,.09) !important; color: #9b968a; }
-  .footer .fdev { color: #c8c4ba; }
-  .footer a { color: #8fa7f0; }
-  .footer .socbtn { color: #c8c4ba; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
-  .footer .flinks a { color: inherit; }
-}
+html.tdark body { background-color: #232220; }
+html.tdark .topbar { background: rgba(35,34,32,.85); border-bottom-color: rgba(255,255,255,.07); }
+html.tdark .topbar-in a.plain { color: #d9d5c9; }
+html.tdark .author blockquote { background: #33312c; color: #cfca7f; color: #cfcaa6; }
+html.tdark .buyrow input { background: #2b2a27; border-color: rgba(255,255,255,.2); }
+html.tdark .buyerr { color: #ffb39a; }
+html.tdark .paynote { background: linear-gradient(135deg, rgba(46,180,136,.14), rgba(46,180,136,.05)); }
+html.tdark .wchip { background: rgba(59,110,245,.18); color: #9db4f0; }
+html.tdark .vk-offer { background: rgba(0,119,255,.12); }
+html.tdark h2 .hl::after { background: linear-gradient(90deg, rgba(255,217,92,.5), rgba(255,174,28,.3)); }
+html.tdark .stat .num { color: #ffd95c; }
+html.tdark .feat.c1 .ico { color: #ffd95c; }
+html.tdark .feat.c2 .ico { color: #9db4f0; }
+html.tdark .feat.c3 .ico { color: #7fe0c3; }
+html.tdark .devsign { background: #33312c; color: #ffd95c; border-color: rgba(255,217,92,.45); }
+html.tdark .footer { border-top-color: rgba(255,255,255,.09) !important; color: #9b968a; }
+html.tdark .footer .fdev { color: #c8c4ba; }
+html.tdark .footer a { color: #8fa7f0; }
+html.tdark .footer .socbtn { color: #c8c4ba; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
+html.tdark .footer .flinks a { color: inherit; }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -292,6 +290,7 @@ h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height:
     ym(115260513, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <noscript><div><img src="https://mc.yandex.ru/watch/115260513" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<script>(function(){try{var h=new Date().getHours();if(h>=20||h<8)document.documentElement.classList.add('tdark');}catch(e){}})();</script>
 </head>
 <body>
 <div class="topbar">
@@ -473,6 +472,12 @@ h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height:
     }
   }, { threshold: 0.3 });
   nums.forEach(function (el) { nio.observe(el); });
+  setInterval(function () {
+    var h = new Date().getHours();
+    var want = h >= 20 || h < 8;
+    var has = document.documentElement.classList.contains('tdark');
+    if (want !== has) document.documentElement.classList.toggle('tdark', want);
+  }, 60000);
 })();
 </script>
 <script>

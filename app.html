@@ -8427,11 +8427,23 @@ function applyTheme() {
   document.body.classList.toggle('dark', darkMode);
   const b = $('btnTheme');
   if (b) b.innerHTML = darkMode ? ic('sun', 15) : ic('moon', 15);
-  try { localStorage.setItem('mt_theme', darkMode ? 'dark' : 'light'); } catch(e) {}
 }
-$('btnTheme').onclick = () => { darkMode = !darkMode; applyTheme(); };
-darkMode = (function () { try { return localStorage.getItem('mt_theme') === 'dark'; } catch(e) { return false; } })();
+$('btnTheme').onclick = () => { darkMode = !darkMode; applyTheme(); try { localStorage.setItem('mt_theme', darkMode ? 'dark' : 'light'); } catch(e) {} };
+darkMode = (function () {
+  try {
+    var saved = localStorage.getItem('mt_theme');
+    if (saved === 'dark' || saved === 'light') return saved === 'dark';
+  } catch(e) {}
+  var h = new Date().getHours();
+  return h >= 20 || h < 8;
+})();
 applyTheme();
+setInterval(function () {
+  try { if (localStorage.getItem('mt_theme')) return; } catch (e) {}
+  var h = new Date().getHours();
+  var want = h >= 20 || h < 8;
+  if (want !== darkMode) { darkMode = want; applyTheme(); }
+}, 60000);
 updateGoalRing();
 
 // ---------- новогодний режим ----------
