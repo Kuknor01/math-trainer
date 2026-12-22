@@ -887,16 +887,6 @@
   body.dark .devtag { color: #6fd69a; border-color: #2e6b4e; background: rgba(29,122,70,.18); }
   body.dark .devun { color: #ff9d8a; border-color: rgba(224,90,58,.45); }
   body.dark .devun:hover { background: rgba(224,90,58,.15); }
-
-  .pwactsub { font-size: 13px; color: #6d6a61; margin: -2px 0 10px; }
-  body.dark .pwactsub { color: #a7a49a; }
-  .paywall .pwactivate .pwinput { padding: 12px 14px; font-size: 15.5px; }
-  .paywall .pwactivate .pwacttitle { font-size: 15.5px; opacity: 1; margin-bottom: 4px; }
-  .paywall .pwresend { line-height: 1.45; }
-  .paywall .pwresendbtn { margin-top: 6px; }
-  .paywall.pwactiveOnly .pwtitle, .paywall.pwactiveOnly .pwsub, .paywall.pwactiveOnly .pwsubs, .paywall.pwactiveOnly > .pwc > .pwrow, .paywall.pwactiveOnly .pwhint, .paywall.pwactiveOnly .pwsummer, .paywall.pwactiveOnly .pwemail, .paywall.pwactiveOnly .pwactivate, .paywall.pwactiveOnly .pwresend, .paywall.pwactiveOnly .pwresendbtn, .paywall.pwactiveOnly .pwDone { display: none; }
-  .paywall.pwactiveOnly .pwok { font-size: 16.5px; padding: 14px 16px; border: 2px solid rgba(29,122,70,.35); border-radius: 14px; margin: 4px 0 10px; }
-  body.dark .paywall.pwactiveOnly .pwok { border-color: rgba(111,214,154,.35); }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1145,6 +1135,7 @@
       <button class="pwactbtn" id="btnActivate" type="button">Активировать подписку</button>
       <div class="pwresend">Письмо не пришло? Проверьте папку «Спам». Код одноразовый и живёт 24 часа — если активировали его на другом устройстве, нажмите кнопку: пришлём новый код для этого.</div>
       <button class="devref pwresendbtn" id="btnResend" type="button">Выслать код ещё раз</button>
+      <button class="devref pwresendbtn" id="pwShowPlans" type="button">Тарифы и цены</button>
     </div>
   </div>
 </div>
@@ -7670,10 +7661,10 @@ function showPaywall() {
   pwEl.classList.remove('pwactivateMode');
   pwEl.classList.remove('pwdoneMode');
   pwEl.classList.remove('pwactiveOnly');
+  const savedEm = (function () { try { return String(localStorage.getItem('mwa_pay_email') || '').trim(); } catch (eSE) { return ''; } })();
   try {
-    const saved = String(localStorage.getItem('mwa_pay_email') || '').trim();
     const ae = document.getElementById('actEmail');
-    if (saved && ae && !ae.value) ae.value = saved;
+    if (savedEm && ae && !ae.value) ae.value = savedEm;
   } catch (eSA) {}
   const tt = document.getElementById('pwActTitle');
   if (tt) tt.textContent = 'Уже оплатили? Активируйте подписку';
@@ -7682,6 +7673,12 @@ function showPaywall() {
   if (mwaPaidActive()) {
     pwEl.classList.add('pwactiveOnly');
     if (ob) ob.hidden = false;
+  } else if (savedEm) {
+    pwEl.classList.add('pwactivateMode');
+    if (tt) tt.textContent = 'Вход по подписке';
+    const dn0 = document.getElementById('pwDone'); if (dn0) dn0.hidden = true;
+    const embox0 = pwEl.querySelector('.pwc > .pwemail'); if (embox0) embox0.hidden = true;
+    const ce = document.getElementById('actCode'); if (ce) { try { ce.focus(); } catch (eFC) {} }
   }
   pwEl.hidden = false;
 }
@@ -7864,7 +7861,10 @@ async function mwaMagic() {
     const res = await fetch(MWA_API + '/api/sub', { headers: { 'Authorization': 'Bearer ' + tok } });
     if (res.status === 401) { try { localStorage.removeItem(MWA_JWT_KEY); } catch (e6) {} return; }
     const d = await res.json().catch(function () { return {}; });
-    if (d && d.premium) mwaSub = { premiumUntil: d.until || d.premium_until || null, plan: d.plan || null };
+    if (d && d.premium) {
+      mwaSub = { premiumUntil: d.until || d.premium_until || null, plan: d.plan || null };
+      if (d.token) { try { localStorage.setItem(MWA_JWT_KEY, d.token); } catch (e6b) {} }
+    }
   } catch (e7) {}
 }
 function updatePwActive() {
@@ -7909,6 +7909,12 @@ function mwaReturnFromPay() {
 }
 document.getElementById('pwClose').onclick = closePaywall;
   document.getElementById('pwOkBtn').onclick = closePaywall;
+  document.getElementById('pwShowPlans').onclick = function () {
+    const pw = document.getElementById('paywall');
+    pw.classList.remove('pwactivateMode');
+    const embox = pw.querySelector('.pwc > .pwemail'); if (embox) embox.hidden = false;
+    const tt = document.getElementById('pwActTitle'); if (tt) tt.textContent = 'Уже оплатили? Активируйте подписку';
+  };
 document.getElementById('paywall').addEventListener('click', function (e) { if (e.target === e.currentTarget) closePaywall(); });
 document.getElementById('pwMonth').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('month'); });
 document.getElementById('pwYear').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('year'); });
@@ -7930,7 +7936,7 @@ async function mwaResend() {
       } else if (d && d.error === 'rate') {
         if (actErr) { actErr.hidden = false; actErr.textContent = 'Код на этот email высылали недавно. Подождите 10 минут.'; }
       } else if (d && d.error === 'no_subscription') {
-        if (actErr) { actErr.hidden = false; actErr.textContent = 'По этому email не найдено оплаты за последние 24 часа. Проверьте адрес или оформите подписку.'; }
+        if (actErr) { actErr.hidden = false; actErr.textContent = 'По этому email не найдено оплаты за последние 24 часа. Проверьте адрес или нажмите «Тарифы и цены» ниже — возможно, срок подписки закончился.'; }
       } else {
         if (actErr) { actErr.hidden = false; actErr.textContent = 'Сервис недоступен. Попробуйте позже.'; }
       }
