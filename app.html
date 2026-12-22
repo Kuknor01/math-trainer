@@ -17,11 +17,14 @@
 <meta property="og:url" content="https://mathwithalekseevich.ru/">
 <meta property="og:site_name" content="Математика от Алексеевича">
 <meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   [hidden] { display: none !important; }
   body {
-    font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: 'Manrope', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     color: #2b2a26; min-height: 100vh;
     background:
       radial-gradient(640px 320px at 6% -4%, rgba(255,204,0,.22), transparent 62%),
@@ -530,10 +533,7 @@
   ::-webkit-scrollbar { width:10px; }
   ::-webkit-scrollbar-thumb { background:#d8d2c2; border-radius:8px; }
   ::-webkit-scrollbar-track { background:transparent; }
-  body { background:
-    radial-gradient(1200px 520px at 8% -8%, #fff8e1 0%, rgba(255,248,225,0) 60%),
-    radial-gradient(1000px 480px at 108% -4%, #fdefd2 0%, rgba(253,239,210,0) 55%),
-    #f6f3ea; }
+  body { background-image: linear-gradient(rgba(93,131,229,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(93,131,229,.09) 1px, transparent 1px); background-color: #fbfaf4; background-size: 30px 30px, 30px 30px, auto; background-attachment: fixed; }
   header { background: linear-gradient(135deg, #fffdf7, #fff6df); border:1.5px solid #f0e6cc; border-radius:20px; padding:14px 16px; box-shadow:0 10px 26px rgba(120,90,20,.10); }
   header .logo { border-radius:16px; box-shadow:0 0 0 3px #fff, 0 4px 12px rgba(120,90,20,.22); }
   @supports ((-webkit-background-clip:text) or (background-clip:text)) {
@@ -613,7 +613,7 @@
   @keyframes bosspulse { 0%,100% { box-shadow:0 4px 14px rgba(140,80,220,.4); } 50% { box-shadow:0 4px 14px rgba(140,80,220,.4), 0 0 0 9px rgba(140,80,220,.14); } }
   @keyframes bossin { from { transform:scale(.92); opacity:0; } }
   /* ---------- тёмная тема ---------- */
-  body.dark { background:#1b1e24; color:#e8e5dc; }
+  body.dark { background-color:#1b1e24; background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size:30px 30px; color:#e8e5dc; }
   body.dark::before { opacity:.3; }
   body.dark header { background:linear-gradient(135deg,#262a33,#22252d); border-color:#3a4050; box-shadow:0 10px 26px rgba(0,0,0,.45); }
   body.dark .sub, body.dark .whoami { color:#9aa0ae; }
@@ -786,6 +786,77 @@
   body.dark .reflab { color:#e8e5dc; }
   body.dark .refcnt { color:#ffd54d; }
   body.dark .refbar { background:#2e4a7a; }
+
+  /* ===== фирменный стиль: доска/мел (перенос из кабинета учителя) ===== */
+  header.wide, body.dark header.wide {
+    position: relative;
+    border: 6px solid transparent;
+    border-radius: 22px;
+    padding: 16px 20px;
+    background-image:
+      linear-gradient(160deg, #b5854f, #8a5a2b 60%, #6f4520),
+      radial-gradient(120% 150% at 18% 0%, rgba(255,255,255,.10), transparent 55%),
+      linear-gradient(160deg, #3a5a49, #2c4437 55%, #243a2e);
+    background-color: #2c4437;
+    background-clip: border-box, padding-box, padding-box;
+    box-shadow: 0 18px 44px rgba(60,45,10,.26), inset 0 0 46px rgba(0,0,0,.30);
+  }
+  h1.brand, body.dark h1.brand {
+    background: none;
+    background-clip: border-box;
+    -webkit-text-fill-color: #f6f3e8;
+    color: #f6f3e8;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-shadow: 0 0 8px rgba(246,243,232,.35);
+    transform: rotate(-.6deg);
+    animation: none;
+  }
+  header.wide .sub { color: rgba(246,243,232,.82); }
+  header.wide .whoami, body.dark header.wide .whoami { color: #f6f3e8; }
+  header.wide .themebtn, body.dark header.wide .themebtn {
+    background: rgba(246,243,232,.12);
+    border-color: rgba(246,243,232,.65);
+  }
+  header.wide .nybtn, body.dark header.wide .nybtn { border-color: rgba(246,243,232,.65); }
+  header.wide .nybtn.on { border-color: #7bd8c4; box-shadow: 0 0 0 2px rgba(123,216,196,.30); }
+  header.wide .btn-ghost, body.dark header.wide .btn-ghost {
+    background: rgba(246,243,232,.12);
+    border-color: rgba(246,243,232,.65);
+    color: #f6f3e8;
+  }
+  header.wide .btn-ghost:hover, body.dark header.wide .btn-ghost:hover {
+    background: rgba(246,243,232,.24);
+    color: #fffef8;
+  }
+  header.wide .headart span, body.dark header.wide .headart span { color: rgba(246,243,232,.9); }
+  .btn-primary {
+    background: linear-gradient(135deg, #ffd95c, #ffae1c);
+    color: #3a2c00;
+    box-shadow: 0 4px 14px rgba(255,174,28,.40);
+  }
+  .btn-primary:hover { box-shadow: 0 7px 18px rgba(255,174,28,.50); }
+  body.dark .btn-primary {
+    background: linear-gradient(135deg, #ffd95c, #ffae1c);
+    color: #3a2c00;
+    box-shadow: 0 5px 14px rgba(255,174,28,.28);
+  }
+  .btn-ghost:hover { border-color: #b9741a; color: #b9741a; }
+
+  /* ===== активация подписки: понятный флоу ===== */
+  .pwdone { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px; border-radius: 14px; background: linear-gradient(180deg, #eaf7ee, #d8f1e2); border: 1.5px solid #bfe4cf; margin-bottom: 12px; }
+  .pwdone-t { font-weight: 900; font-size: 16px; color: #1d7a46; }
+  .pwdone-s { font-size: 13px; color: #256a43; }
+  body.dark .pwdone { background: linear-gradient(180deg, #1d2b24, #213229); border-color: #2e6b4e; }
+  body.dark .pwdone-t { color: #7fe0a8; }
+  body.dark .pwdone-s { color: #bfe8cf; }
+  .paywall.pwactivateMode .pwtitle, .paywall.pwactivateMode .pwsub, .paywall.pwactivateMode .pwsubs, .paywall.pwactivateMode > .pwc > .pwrow, .paywall.pwactivateMode > .pwc > .pwhint, .paywall.pwactivateMode .pwsummer { display: none; }
+  .paywall.pwactivateMode .pwactivate { border-top: none; margin-top: 0; padding: 14px; border: 2px solid rgba(43,42,38,.14); border-radius: 16px; background: #fff; }
+  body.dark .paywall.pwactivateMode .pwactivate { background: #2b2f39; border-color: #3a4050; }
+  .pwacttitle { font-weight: 800; font-size: 14.5px; margin-bottom: 8px; }
+  .pwinput { transition: border-color .15s ease, box-shadow .15s ease; }
+  .pwinput:focus { outline: none; border-color: #ffb300; box-shadow: 0 0 0 3px rgba(255,179,0,.18); }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1009,11 +1080,16 @@
       <div class="pwerr" id="pwErr"></div>
     </div>
     <div class="pwhint">Оплата картой или по СБП. Доступ открывается сразу после подтверждения платежа.</div>
+    <div class="pwdone" id="pwDone" hidden>
+      <div class="pwdone-t">Оплата прошла!</div>
+      <div class="pwdone-s">Код активации отправлен на почту из счёта. Введите его ниже — подписка включится на этом устройстве.</div>
+    </div>
     <div class="pwactivate" id="pwActivate">
       <div class="pwacttitle">Уже оплатили? Активируйте подписку</div>
+      <input class="pwinput" id="actName" placeholder="Имя ученика (псевдоним)" maxlength="24" autocomplete="off" style="margin-bottom:10px">
       <div class="pwrow" style="margin-bottom:0">
         <input class="pwinput" id="actEmail" type="email" placeholder="Email из счёта" autocomplete="email">
-        <input class="pwinput" id="actCode" placeholder="Код активации" maxlength="8" style="text-transform:uppercase" autocomplete="off">
+        <input class="pwinput" id="actCode" placeholder="Код из письма" maxlength="8" style="text-transform:uppercase" autocomplete="off">
       </div>
       <div class="pwerr" id="actErr"></div>
       <div class="pwok" id="actOk" hidden></div>
@@ -7601,10 +7677,13 @@ async function mwaActivate() {
       return;
     }
     try { localStorage.setItem(MWA_JWT_KEY, d.token || ''); } catch (e5) {}
+    try { const nm = String((document.getElementById('actName') || {}).value || '').trim(); if (nm) localStorage.setItem('mwa_pay_name', nm); } catch (e5c) {}
     await mwaRefreshSub();
     const act = document.getElementById('pwActivate');
     if (act) act.remove();
     updatePwActive();
+    updateWhoamiPayer();
+    setTimeout(function () { try { closePaywall(); } catch (e7b) {} }, 2400);
   } catch (e) {
     pwErr('actErr', 'Сеть недоступна. Попробуйте позже.');
   } finally {
@@ -7628,11 +7707,29 @@ function updatePwActive() {
   else el.hidden = true;
 }
 function mwaPaidActive() { return !!(mwaSub.premiumUntil && new Date(mwaSub.premiumUntil) > new Date()); }
+  function updateWhoamiPayer() {
+    try {
+      if (user && user.id === 'guest' && mwaPaidActive()) {
+        const n = String(localStorage.getItem('mwa_pay_name') || '').trim();
+        if (n) document.getElementById('whoami').textContent = 'Ученик: ' + n;
+      }
+    } catch (e11) {}
+  }
 function mwaReturnFromPay() {
   try {
     if (/[?&]pay=ok/.test(location.search)) {
       const pw = document.getElementById('paywall');
-      if (pw) pw.hidden = true;
+      if (pw) {
+        if (mwaPaidActive()) { pw.hidden = true; return; }
+        pw.hidden = false;
+        const dn = document.getElementById('pwDone');
+        if (dn) dn.hidden = false;
+        pw.classList.add('pwactivateMode');
+        Array.prototype.forEach.call(pw.querySelectorAll('.pwc > .pwrow'), function (r) { if (r.querySelector('.pwopt')) r.hidden = true; });
+        const hint = pw.querySelector('.pwc > .pwhint'); if (hint) hint.hidden = true;
+        const summer = document.getElementById('pwSummer'); if (summer) summer.hidden = true;
+        try { history.replaceState(null, '', location.pathname + location.hash); } catch (e8b) {}
+      }
     }
   } catch (e8) {}
 }
@@ -7644,7 +7741,7 @@ document.getElementById('pwQuarter').addEventListener('click', function (e) { e.
 document.getElementById('pwHalf').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('half'); });
 document.getElementById('btnActivate').addEventListener('click', function (e) { e.preventDefault(); mwaActivate(); });
 try { const savedEmail = localStorage.getItem('mwa_pay_email') || ''; if (savedEmail) document.getElementById('actEmail').value = savedEmail; } catch (e10) {}
-mwaRefreshSub().then(function () { updatePwActive(); mwaReturnFromPay(); });
+mwaRefreshSub().then(function () { updatePwActive(); updateWhoamiPayer(); mwaReturnFromPay(); });
 
 function rndKeep(intPart, fracDigits, keep) {
   const ds = String(fracDigits);
@@ -7768,6 +7865,7 @@ function enterAs(u) {
   $('whoami').textContent = 'Ученик: ' + u.name;
   fitBrand();
   $('btnLogout').hidden = false;
+  try { if (typeof updateWhoamiPayer === 'function') updateWhoamiPayer(); } catch (eWho) {}
   try { tamaInit(); } catch (e) {}
   try { renderGrades(); renderTopics(); }
   catch (e) {
