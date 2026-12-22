@@ -131,6 +131,18 @@
     border: 1px solid #f0df9a; font-size: 14px; line-height: 1.55; white-space: pre-line;
     box-shadow: 0 2px 8px rgba(185,143,0,.08);
   }
+  .exbox {
+    margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #eef4ff, #e3edff);
+    border: 1px solid #c9d8f0; font-size: 14px; line-height: 1.6;
+    box-shadow: 0 2px 8px rgba(59,110,245,.08);
+  }
+  .exbox .exhead { font-weight: 800; font-size: 13px; letter-spacing: .2px; color: #2a4d9c; margin-bottom: 6px; }
+  .exbox .exq { font-weight: 700; margin-bottom: 4px; white-space: pre-line; }
+  .exbox { counter-reset: exstep; }
+  .exbox .exstep { position: relative; padding: 3px 0 3px 28px; white-space: pre-line; }
+  .exbox .exstep::before { counter-increment: exstep; content: counter(exstep) ")"; position: absolute; left: 2px; color: #3b6ef5; font-weight: 800; }
+  .exbox .exstep.exfinal::before { content: "\2713"; color: #2eb488; }
+  .exbox .exfinal { font-weight: 800; color: #1e7a5a; }
   .solution {
     margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #f2faf2, #e6f4e6);
     border: 1px solid #cde3cd; font-size: 14px; line-height: 1.6; white-space: pre-line;
@@ -640,6 +652,12 @@
   body.dark .hintbox { background:#332c18; border-color:#5a4d22; color:#e8ddba; }
   body.dark .solution { background:#20302a; border-color:#2e5240; color:#d8efe2; }
   body.dark .solution .solhead { color:#8fe3b4; }
+  body.dark .exbox { background:#232a3d; border-color:#3a4a75; color:#dfe6f5; }
+  body.dark .exbox .exhead { color:#9db9ff; }
+  body.dark .exbox .exq { color:#f0f2f7; }
+  body.dark .exbox .exstep::before { color:#7aa2ff; }
+  body.dark .exbox .exstep.exfinal::before { color:#5ed4a3; }
+  body.dark .exbox .exfinal { color:#5ed4a3; }
   body.dark #summary { background:#262a33; }
   body.dark .summary .big { background:linear-gradient(90deg,#ffd54d,#e0766e); -webkit-background-clip:text; background-clip:text; color:transparent; }
   body.dark .mbubble { background:#2e3340; border-color:#4a5163; color:#e8e5dc; }
@@ -946,12 +964,14 @@
       <div class="anshint" id="anshint" hidden></div>
       <div class="feedback" id="feedback"></div>
       <div class="hintbox" id="hintbox" hidden></div>
+      <div class="exbox" id="exbox" hidden></div>
       <div class="solution" id="solution" hidden>
         <div class="solhead">Разбор решения</div>
         <div id="solutionText"></div>
       </div>
       <div class="actions">
         <button class="btn btn-ghost" id="btnHint">Подсказка</button>
+        <button class="btn btn-ghost" id="btnExample">Разбор примера</button>
         <button class="btn btn-ghost" id="btnSkip">Пропустить</button>
         <button class="btn btn-primary" id="btnNext" hidden>Дальше</button>
       </div>
@@ -2333,7 +2353,7 @@ function gWAdd1(L) {
   if (l === 1) {
     const a = R(2,7), b = R(1,9);
     if (Math.random() < 0.5) return { q: `В корзине было ${a} яблок. Туда положили ещё ${b}. Сколько яблок стало?`, a: a+b, hint: `Было ${a}, добавили ${b}.`, sol: `${a} + ${b} = ${a+b}` };
-    return { q: `На тарелке было ${a+b} конфет, ${b} конфет съели. Сколько конфет осталось?`, a: a, hint: `Съели ${b} — отнимаем.`, sol: `${a+b} − ${b} = ${a}` };
+    return { q: `На тарелке было ${a+b} конфет, ${b} конфет съели. Сколько конфет осталось?`, a: a, hint: `Съели ${b} — вычитаем.`, sol: `${a+b} − ${b} = ${a}` };
   }
   if (l === 2) {
     const a = R(5,14), b = R(3,9);
@@ -2913,6 +2933,487 @@ const FRACTAP = {
   }
 };
 
+function exSvg(H, inner, W) {
+  const w = W || 320;
+  return '<svg viewBox="0 0 ' + w + ' ' + H + '" width="' + w + '" height="' + H + '" class="doli-svg">' + inner + '</svg>';
+}
+function exSeg(y, h, x, w, fill, dash) {
+  return '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(w, 6).toFixed(1) + '" height="' + h + '" rx="4" fill="' + fill + '" stroke="#2a2d37" stroke-width="1.5"' + (dash ? ' stroke-dasharray="5 3"' : '') + '/>';
+}
+function exTxt(x, y, t, size, fill, anchor) {
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 11.5) + '" font-weight="600" fill="' + (fill || '#5a6072') + '">' + t + '</text>';
+}
+
+function svgLen(c) {
+  const X0 = 20, BW = 280;
+  let m = c.q.match(/длиной (\d+) см — от неё отрезали (\d+) см/);
+  if (m) {
+    const a = +m[1], b = +m[2];
+    const wB = BW * b / a, wR = BW - wB;
+    let s = exTxt(X0 + BW / 2, 18, 'вся лента: ' + a + ' см');
+    s += exSeg(26, 32, X0, wB, '#e0766e');
+    s += exSeg(26, 32, X0 + wB, wR, '#ffd54d');
+    if (wR > 46) s += exTxt(X0 + wB + wR / 2, 46, '?', 15, '#2a2d37');
+    s += exTxt(X0 + wB / 2, 75, 'отрезали: ' + b + ' см');
+    s += exTxt(X0 + wB + wR / 2, 75, 'осталось: ?');
+    return exSvg(86, s);
+  }
+  m = c.q.match(/Первая лента — (\d+) см, вторая — (\d+) см/);
+  if (m) {
+    const a = +m[1], b = +m[2];
+    const wB = BW * b / a, wQ = BW - wB;
+    let s = exSeg(14, 22, X0, BW, '#3b6ef5');
+    s += exTxt(X0 + BW / 2, 29, String(a), 13, '#ffffff');
+    s += exTxt(X0 + BW / 2, 53, 'первая: ' + a + ' см');
+    s += exSeg(64, 22, X0, wB, '#ffd54d');
+    s += exSeg(64, 22, X0 + wB, wQ, '#e8eaf2', true);
+    if (wQ > 46) s += exTxt(X0 + wB + wQ / 2, 79, '?', 14, '#3b6ef5');
+    s += exTxt(X0 + wB / 2, 103, 'вторая: ' + b + ' см');
+    s += exTxt(X0 + wB + wQ / 2, 103, 'на столько длиннее');
+    return exSvg(114, s);
+  }
+  m = c.q.match(/длиной (\d+) см разрезали на (\d+) равных частей/);
+  if (m) {
+    const a = +m[1], n = +m[2];
+    const cw = BW / n;
+    let s = exTxt(X0 + BW / 2, 18, 'вся лента: ' + a + ' см');
+    for (let i = 0; i < n; i++) {
+      s += exSeg(26, 32, X0 + i * cw, cw - 3, '#e8eaf2');
+      s += exTxt(X0 + (i + 0.5) * cw, 46, '?', 15, '#3b6ef5');
+    }
+    s += exTxt(X0 + BW / 2, 75, (n === 2 || n === 3 || n === 4 ? n + ' равные части' : n + ' равных частей') + ' — каждая по ? см');
+    return exSvg(86, s);
+  }
+  return null;
+}
+
+function svgWas(c) {
+  const X0 = 20, BW = 280;
+  const nums = (c.q.match(/\d+/g) || []).map(Number);
+  const plusWord = /подарила/.test(c.q) ? 'подарили' : 'добавили';
+  const minusWord = /съели/.test(c.q) ? 'съели' : /вышли/.test(c.q) ? 'вышли' : 'увезли';
+  if (nums.length === 2 && /положили|подарила/.test(c.q)) {
+    const a = nums[0], b = nums[1], wA = BW * a / (a + b), wB = BW - wA;
+    let s = exTxt(X0 + BW, 24, 'стало: ?', 13, '#3b6ef5', 'end');
+    s += exSeg(30, 32, X0, wA, '#3b6ef5');
+    s += exSeg(30, 32, X0 + wA, wB, '#2eb48c');
+    if (wA > 34) s += exTxt(X0 + wA / 2, 50, String(a), 13, '#ffffff');
+    if (wB > 34) s += exTxt(X0 + wA + wB / 2, 50, String(b), 13, '#ffffff');
+    s += exTxt(X0 + wA / 2, 79, 'было: ' + a);
+    s += exTxt(X0 + wA + wB / 2, 79, plusWord + ': ' + b);
+    return exSvg(90, s);
+  }
+  if (nums.length === 2) {
+    const N = nums[0], b = nums[1];
+    if (N <= b) return null;
+    const wR = BW * b / N, wL = BW - wR;
+    let s = exTxt(X0 + BW / 2, 22, 'было: ' + N);
+    s += exSeg(28, 32, X0, wL, '#ffd54d');
+    s += exSeg(28, 32, X0 + wL, wR, '#e0766e');
+    if (wL > 46) s += exTxt(X0 + wL / 2, 48, '?', 15, '#2a2d37');
+    s += exTxt(X0 + wL / 2, 77, 'осталось: ?');
+    s += exTxt(X0 + wL + wR / 2, 77, minusWord + ': ' + b);
+    return exSvg(88, s);
+  }
+  if (nums.length === 3) {
+    const a = nums[0], b = nums[1], cc = nums[2];
+    const wA = BW * a / (a + b), wB = BW - wA, wC = BW * cc / (a + b), wL = BW - wC;
+    let s = exTxt(X0 + wA / 2, 16, 'было: ' + a);
+    s += exSeg(22, 28, X0, wA, '#3b6ef5');
+    s += exSeg(22, 28, X0 + wA, wB, '#2eb48c');
+    if (wA > 34) s += exTxt(X0 + wA / 2, 40, String(a), 12, '#ffffff');
+    if (wB > 34) s += exTxt(X0 + wA + wB / 2, 40, String(b), 12, '#ffffff');
+    s += exTxt(X0 + wA + wB / 2, 67, plusWord + ': ' + b);
+    s += exSeg(80, 28, X0, wL, '#ffd54d');
+    s += exSeg(80, 28, X0 + wL, wC, '#e0766e');
+    if (wL > 46) s += exTxt(X0 + wL / 2, 98, '?', 15, '#2a2d37');
+    s += exTxt(X0 + wL / 2, 125, 'стало: ?');
+    s += exTxt(X0 + wL + wC / 2, 125, minusWord + ': ' + cc);
+    return exSvg(134, s);
+  }
+  return null;
+}
+
+function svgCmp(c) {
+  const X0 = 20, BW = 280;
+  const nums = (c.q.match(/\d+/g) || []).map(Number);
+  if (nums.length !== 2) return null;
+  const A = Math.max(nums[0], nums[1]), B = Math.min(nums[0], nums[1]);
+  if (A === B) return null;
+  const wB = BW * B / A, wQ = BW - wB;
+  let s = exSeg(16, 26, X0, BW, '#3b6ef5');
+  s += exTxt(X0 + BW / 2, 33, String(A), 13, '#ffffff');
+  s += exTxt(X0 + BW / 2, 59, 'большее: ' + A);
+  s += exSeg(70, 26, X0, wB, '#ffd54d');
+  s += exSeg(70, 26, X0 + wB, wQ, '#e8eaf2', true);
+  if (wB > 40) s += exTxt(X0 + wB / 2, 87, String(B), 13, '#2a2d37');
+  if (wQ > 46) s += exTxt(X0 + wB + wQ / 2, 87, '?', 14, '#3b6ef5');
+  s += exTxt(X0 + wB / 2, 113, 'меньшее: ' + B);
+  s += exTxt(X0 + wB + wQ / 2, 113, 'разница: ?');
+  return exSvg(124, s);
+}
+
+function svgMul(c) {
+  const m = c.q.match(/(\d+)\s*×\s*(\d+)/);
+  if (!m) return null;
+  const a = +m[1], b = +m[2];
+  const cols = Math.max(a, b), rows = Math.min(a, b);
+  if (a * b <= 100) {
+    const step = 13;
+    const W = cols * step + 20, H = rows * step + 34;
+    let s = exTxt(W / 2, 14, a + ' × ' + b, 12.5, '#2a2d37');
+    for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++)
+      s += '<circle cx="' + (14 + j * step) + '" cy="' + (30 + i * step) + '" r="3.6" fill="#3b6ef5"/>';
+    return exSvg(H, s, W);
+  }
+  if (a * b <= 500) {
+    const cell = Math.min(10, Math.floor(230 / cols), Math.floor(170 / rows));
+    const w = cols * cell, h = rows * cell;
+    let s = exTxt(20 + w / 2, 14, a + ' × ' + b, 12.5, '#2a2d37');
+    s += '<rect x="20" y="24" width="' + w + '" height="' + h + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>';
+    for (let j = 1; j < cols; j++) s += '<line x1="' + (20 + j * cell) + '" y1="24" x2="' + (20 + j * cell) + '" y2="' + (24 + h) + '" stroke="#98a2b8" stroke-width="0.7"/>';
+    for (let i = 1; i < rows; i++) s += '<line x1="20" y1="' + (24 + i * cell) + '" x2="' + (20 + w) + '" y2="' + (24 + i * cell) + '" stroke="#98a2b8" stroke-width="0.7"/>';
+    return exSvg(24 + h + 22, s);
+  }
+  return null;
+}
+
+function svgDiv(c) {
+  const m = c.q.match(/(\d+)\s*:\s*(\d+)/);
+  if (!m) return null;
+  const a = +m[1], b = +m[2];
+  if (a % b !== 0 || a < b) return null;
+  const per = a / b, step = 14;
+  if (per > 20 || b > 10) return null;
+  const W = b * step + 24, H = per * step + 42;
+  let s = exTxt(W / 2, 14, a + ' : ' + b + ' — делим на ' + b + ((b % 10 === 2 || b % 10 === 3 || b % 10 === 4) ? ' группы' : ' групп'), 11.5, '#5a6072');
+  for (let i = 0; i < per; i++) for (let j = 0; j < b; j++)
+    s += '<circle cx="' + (14 + j * step) + '" cy="' + (30 + i * step) + '" r="4" fill="#3b6ef5"/>';
+  s += exTxt(W / 2, H - 6, 'в каждой группе: ?', 11.5, '#3b6ef5');
+  return exSvg(H, s, W);
+}
+
+
+function svgCells(n, y, h, fill, sel, selFill, gap) {
+  const X0 = 20, BW = 280, cw = BW / n, g = gap === undefined ? 2 : gap;
+  let s = '';
+  for (let i = 0; i < n; i++) s += exSeg(y, h, X0 + i * cw, cw - g, i < sel ? selFill : fill);
+  return { s: s, X0: X0, BW: BW, cw: cw };
+}
+
+function svgSplit(c) {
+  const X0 = 20, BW = 280;
+  let m = c.q.match(/по (\d+) каждому/);
+  if (m && /Всего раздали (\d+)/.test(c.q)) {
+    const per = +m[1], total = +c.q.match(/Всего раздали (\d+)/)[1];
+    if (total < 2 || total > 60) return null;
+    const cs = svgCells(total, 26, 30, '#3b6ef5', total, '#3b6ef5');
+    let s = exTxt(cs.X0 + cs.BW / 2, 18, 'всего: ' + total);
+    s += exTxt(cs.X0 + cs.BW / 2, 73, 'раздали по ' + per + ' каждому — детей: ?');
+    return exSvg(84, s);
+  }
+  m = c.q.match(/(\d+) .+? раздали (\d+) .+? поровну, и ещё (\d+)/);
+  if (m) {
+    const total = +m[1], kids = +m[2], rest = +m[3];
+    if (total < 2 || total > 60) return null;
+    const given = total - rest;
+    let s, W = 320, cellW = 280 / total, X = X0;
+    if (total <= 16) {
+      const step = Math.min(22, Math.floor(260 / total));
+      W = total * step + 20;
+      cellW = step;
+      s = '';
+      for (let i = 0; i < total; i++)
+        s += '<circle cx="' + (X + i * step + step / 2).toFixed(1) + '" cy="41" r="5.5" fill="' + (i < given ? '#3b6ef5' : '#ffd54d') + '" stroke="#2a2d37" stroke-width="1.2"/>';
+      if (rest > 0) s += exTxt(X + given * cellW + (cellW * rest) / 2, 24, 'осталось', 10.5, '#5a6072');
+    } else {
+      const cs = svgCells(total, 26, 30, '#3b6ef5', given, '#3b6ef5');
+      s = cs.s;
+      if (rest > 0 && cellW * rest > 40) s += exTxt(X0 + given * cellW + (cellW * rest) / 2, 45, 'осталось', 10.5, '#5a6072');
+    }
+    s += exTxt(X + W / 2, 18, 'всего: ' + total);
+    s += exTxt(X + W / 2, 73, 'детей: ' + kids + ' — по ? каждому');
+    return exSvg(84, s, W);
+  }
+  m = c.q.match(/(\d+) .+? раздали (\d+) .+? поровну/);
+  if (m) {
+    const total = +m[1], kids = +m[2];
+    if (total < 2 || total > 60) return null;
+    let s = '', W = 320, X = X0;
+    if (total <= 16) {
+      const step = Math.min(22, Math.floor(260 / total));
+      W = total * step + 20;
+      s = '';
+      for (let i = 0; i < total; i++)
+        s += '<circle cx="' + (X + i * step + step / 2).toFixed(1) + '" cy="41" r="5.5" fill="#3b6ef5" stroke="#2a2d37" stroke-width="1.2"/>';
+    } else {
+      s = svgCells(total, 26, 30, '#3b6ef5', total, '#3b6ef5').s;
+    }
+    s += exTxt(X + W / 2, 18, 'всего: ' + total);
+    s += exTxt(X + W / 2, 73, 'детей: ' + kids + ' — по ? каждому');
+    return exSvg(84, s, W);
+  }
+  return null;
+}
+
+function svgPack(c) {
+  const nums = (c.q.match(/\d+/g) || []).map(Number);
+  if (nums.length < 2) return null;
+  const X0 = 20;
+  let m = c.q.match(/(\d+) .+? разложили в \S+ по (\d+)/);
+  if (m) {
+    const total = +m[1], per = +m[2];
+    if (per > 10 || per < 2) return null;
+    const step = 15, wBox = per * step + 12;
+    let s = exTxt(X0 + wBox / 2, 16, 'всего: ' + total);
+    s += '<rect x="' + X0 + '" y="26" width="' + wBox + '" height="40" rx="6" fill="#fffdf4" stroke="#2a2d37" stroke-width="1.5"/>';
+    for (let j = 0; j < per; j++) s += '<circle cx="' + (X0 + 8 + j * step + step / 2) + '" cy="46" r="4" fill="#3b6ef5"/>';
+    s += exTxt(X0 + wBox / 2, 82, 'коробка: по ' + per, 10.5, '#5a6072');
+    s += exSeg(26, 40, X0 + wBox + 10, 280 - wBox - 10, '#e8eaf2', true);
+    s += exTxt(X0 + wBox + 10 + (280 - wBox - 10) / 2, 50, '?', 15, '#3b6ef5');
+    s += exTxt(X0 + wBox + 10 + (280 - wBox - 10) / 2, 82, 'остальные коробки: ?', 10.5, '#5a6072');
+    return exSvg(94, s);
+  }
+  m = c.q.match(/по (\d+) \S+? , всего (\d+) \S+/) || c.q.match(/по (\d+) .+?, всего (\d+)/);
+  if (m) {
+    const per = +m[1], boxes = +m[2];
+    if (per > 10 || boxes < 1 || boxes > 10 || per * boxes > 60) return null;
+    const step = 15, wBox = per * step + 12;
+    let s = '';
+    for (let i = 0; i < boxes; i++) {
+      const x = X0 + i * (wBox + 8);
+      s += '<rect x="' + x + '" y="26" width="' + wBox + '" height="40" rx="6" fill="#fffdf4" stroke="#2a2d37" stroke-width="1.5"/>';
+      for (let j = 0; j < per; j++) s += '<circle cx="' + (x + 8 + j * step + step / 2) + '" cy="46" r="4" fill="#3b6ef5"/>';
+    }
+    s += exTxt(X0 + (boxes * (wBox + 8) - 8) / 2, 82, 'всего: ?', 12.5, '#3b6ef5');
+    return exSvg(94, s);
+  }
+  m = c.q.match(/(\d+) .+? разложили в \S+ по (\d+), и ещё (\d+)/);
+  if (m) {
+    const total = +m[1], per = +m[2], rest = +m[3];
+    if (total > 60) return null;
+    const cs = svgCells(total, 26, 30, '#3b6ef5', total - rest, '#3b6ef5');
+    let s = exTxt(cs.X0 + cs.BW / 2, 18, 'всего: ' + total);
+    if (cs.cw * rest > 40) s += exTxt(cs.X0 + (total - rest) * cs.cw + (cs.cw * rest) / 2, 45, 'осталось', 10.5, '#5a6072');
+    s += exTxt(cs.X0 + cs.BW / 2, 73, 'в пакеты по ' + per + ' — полных пакетов: ?');
+    return exSvg(84, s);
+  }
+  return null;
+}
+
+function svgTake(c) {
+  const X0 = 20, BW = 280;
+  const nums = (c.q.match(/\d+/g) || []).map(Number);
+  const took = /взяли/.test(c.q);
+  if (nums.length === 2 && !took) {
+    const N = nums[0], left = nums[1];
+    if (N <= left) return null;
+    const wL = BW * left / N, wT = BW - wL;
+    let s = exTxt(X0 + BW / 2, 18, 'было: ' + N);
+    s += exSeg(26, 32, X0, wL, '#3b6ef5');
+    s += exSeg(26, 32, X0 + wL, wT, '#e8eaf2', true);
+    if (wL > 34) s += exTxt(X0 + wL / 2, 46, String(left), 12, '#ffffff');
+    if (wT > 46) s += exTxt(X0 + wL + wT / 2, 46, '?', 14, '#e0766e');
+    s += exTxt(X0 + wL / 2, 75, 'осталось: ' + left);
+    s += exTxt(X0 + wL + wT / 2, 75, 'взяли: ?');
+    return exSvg(86, s);
+  }
+  if (nums.length === 2 && took) {
+    const tookN = nums[0], left = nums[1], total = tookN + left;
+    const wL = BW * left / total, wT = BW - wL;
+    let s = exTxt(X0 + BW / 2, 18, 'было: ?');
+    s += exSeg(26, 32, X0, wL, '#3b6ef5');
+    s += exSeg(26, 32, X0 + wL, wT, '#e0766e');
+    if (wL > 34) s += exTxt(X0 + wL / 2, 46, String(left), 12, '#ffffff');
+    if (wT > 34) s += exTxt(X0 + wL + wT / 2, 46, String(tookN), 12, '#ffffff');
+    s += exTxt(X0 + wL / 2, 75, 'осталось: ' + left);
+    s += exTxt(X0 + wL + wT / 2, 75, 'взяли: ' + tookN);
+    return exSvg(86, s);
+  }
+  if (nums.length === 3) {
+    const N = nums[0], k1 = nums[1], k2 = nums[2];
+    if (N <= k1 + k2) return null;
+    const wK1 = BW * k1 / N, wK2 = BW * k2 / N, wL = BW - wK1 - wK2;
+    let s = exTxt(X0 + BW / 2, 18, 'было: ' + N);
+    s += exSeg(26, 32, X0, wL, '#ffd54d');
+    s += exSeg(26, 32, X0 + wL, wK1, '#e0766e');
+    s += exSeg(26, 32, X0 + wL + wK1, wK2, '#e0766e');
+    if (wL > 46) s += exTxt(X0 + wL / 2, 46, '?', 15, '#2a2d37');
+    s += exTxt(X0 + wL / 2, 75, 'осталось: ?');
+    s += exTxt(X0 + wL + wK1 / 2, 75, 'взяли: ' + k1);
+    s += exTxt(X0 + wL + wK1 + wK2 / 2, 75, 'ещё: ' + k2);
+    return exSvg(86, s);
+  }
+  return null;
+}
+
+function svgTimes(c) {
+  const r = c.q.match(/в (\d+) раза/);
+  if (!r) return null;
+  const n = +r[1];
+  const nums = (c.q.match(/\d+/g) || []).map(Number);
+  if (nums.length < 2) return null;
+  const a = nums[0];
+  if (n < 2 || n > 8 || a < 1 || a > 12) return null;
+  const X0 = 20, BW = 280, scale = BW / (a * n), wA = a * scale;
+  let s = exSeg(14, 24, X0, wA, '#3b6ef5');
+  if (wA > 30) s += exTxt(X0 + wA / 2, 30, String(a), 12, '#ffffff');
+  s += exTxt(X0 + wA / 2, 54, 'это ' + a);
+  let bars = '';
+  for (let i = 0; i < n; i++) bars += exSeg(64, 24, X0 + i * wA, wA - 2, i % 2 ? '#f7cf3c' : '#ffd54d');
+  s += bars;
+  if (wA > 30) s += exTxt(X0 + wA / 2, 80, String(a), 12, '#2a2d37');
+  s += exTxt(X0 + BW / 2, 105, 'в ' + n + ' раза больше — это ' + n + ' по ' + a + ': ?', 11.5, '#3b6ef5');
+  let under = '';
+  if (/вместе/.test(c.q)) under = 'вместе: ?';
+  else if (/старше|больше\b/.test(c.q)) under = '';
+  if (under) s += exTxt(X0 + BW / 2, 122, under, 12, '#2a2d37');
+  return exSvg(under ? 134 : 116, s);
+}
+
+function svgHalf(c) {
+  const X0 = 20, BW = 280;
+  let m = c.q.match(/половину числа (\d+)\./) || c.q.match(/Половину числа (\d+)\./);
+  if (!m) m = c.q.match(/половину числа (\d+)/);
+  if (m) {
+    const N = +m[1];
+    if (N <= 60) {
+      const cs = svgCells(N, 26, 30, '#e8eaf2', Math.floor(N / 2), '#ffd54d');
+      let s = exTxt(cs.X0 + cs.BW / 2, 18, 'число: ' + N);
+      s += exTxt(cs.X0 + cs.cw * Math.floor(N / 2) / 2, 45, 'половина: ?', 11.5, '#3b6ef5');
+      s += exTxt(cs.X0 + cs.BW / 2, 73, 'половина — это ?');
+      return exSvg(84, s);
+    }
+    let s = exSeg(26, 32, X0, BW / 2, '#ffd54d') + exSeg(26, 32, X0 + BW / 2, BW / 2, '#e8eaf2');
+    s += exTxt(X0 + BW / 4, 46, '?', 15, '#3b6ef5');
+    s += exTxt(X0 + 3 * BW / 4, 46, '?', 15, '#5a6072');
+    s += exTxt(X0 + BW / 2, 75, 'число: ' + N + ' — половина: ?');
+    return exSvg(86, s);
+  }
+  m = c.q.match(/четверть числа (\d+)/);
+  if (m) {
+    const N = +m[1];
+    let s = '';
+    for (let i = 0; i < 4; i++) {
+      s += exSeg(26, 32, X0 + i * BW / 4, BW / 4 - 3, i === 0 ? '#ffd54d' : '#e8eaf2');
+      s += exTxt(X0 + (i + 0.5) * BW / 4, 46, i === 0 ? 'четверть: ?' : '?', 11, i === 0 ? '#3b6ef5' : '#5a6072');
+    }
+    s += exTxt(X0 + BW / 2, 75, 'число: ' + N + ' — делим на 4 части');
+    return exSvg(86, s);
+  }
+  m = c.q.match(/Половина числа равна (\d+)\./);
+  if (!m) m = c.q.match(/Половина числа равна (\d+)/);
+  if (m) {
+    const k = +m[1];
+    if (k > 30) return null;
+    const step = Math.min(15, Math.floor(260 / (2 * k)));
+    const wK = k * step;
+    let s = exSeg(26, 32, X0, wK, '#ffd54d');
+    s += exSeg(26, 32, X0 + wK, wK, '#e8eaf2', true);
+    for (let j = 0; j < k; j++) s += '<circle cx="' + (X0 + j * step + step / 2).toFixed(1) + '" cy="42" r="3.4" fill="#3b6ef5"/>';
+    s += exTxt(X0 + wK / 2, 75, 'половина: ' + k);
+    s += exTxt(X0 + wK + wK / 2, 75, '? — вторая половина');
+    return exSvg(86, s);
+  }
+  return null;
+}
+
+function svgUnits(c) {
+  const X0 = 20, BW = 280;
+  let m = c.q.match(/в (\d+) дециметрах/);
+  if (m) {
+    const n = +m[1];
+    if (n < 1 || n > 9) return null;
+    const cw = BW / n;
+    let s = exTxt(X0 + BW / 2, 18, n + ' дм');
+    for (let i = 0; i < n; i++) {
+      s += '<rect x="' + (X0 + i * cw) + '" y="26" width="' + (cw - 3) + '" height="30" rx="4" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.2"/>';
+      for (let j = 1; j < 10; j++) s += '<line x1="' + (X0 + i * cw + j * (cw - 3) / 10).toFixed(1) + '" y1="26" x2="' + (X0 + i * cw + j * (cw - 3) / 10).toFixed(1) + '" y2="56" stroke="#98a2b8" stroke-width="0.6"/>';
+      s += exTxt(X0 + (i + 0.5) * cw, 73, 'дм');
+    }
+    s += exTxt(X0 + BW / 2, 92, 'это ? см', 12, '#3b6ef5');
+    return exSvg(102, s);
+  }
+  m = c.q.match(/(\d+) см или (\d+) дм/);
+  if (m) {
+    const a = +m[1], b = +m[2], maxLen = Math.max(a, b * 10);
+    const wA = BW * a / maxLen, wB = BW * (b * 10) / maxLen;
+    let s = exSeg(16, 26, X0, wA, '#3b6ef5');
+    s += exTxt(X0 + wA / 2, 59, a + ' см');
+    s += exSeg(70, 26, X0, wB, '#ffd54d');
+    s += exTxt(X0 + wB / 2, 113, b + ' дм = ? см');
+    return exSvg(124, s);
+  }
+  m = c.q.match(/(\d+) дм (\d+) см/);
+  if (m) {
+    const d = +m[1], k = +m[2];
+    if (d < 1 || d > 8) return null;
+    const cw = BW / d;
+    let s = exTxt(X0 + BW / 2, 18, d + ' дм ' + k + ' см');
+    for (let i = 0; i < d; i++) {
+      s += '<rect x="' + (X0 + i * cw) + '" y="26" width="' + (cw - 3) + '" height="30" rx="4" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.2"/>';
+      for (let j = 1; j < 10; j++) s += '<line x1="' + (X0 + i * cw + j * (cw - 3) / 10).toFixed(1) + '" y1="26" x2="' + (X0 + i * cw + j * (cw - 3) / 10).toFixed(1) + '" y2="56" stroke="#98a2b8" stroke-width="0.6"/>';
+      s += exTxt(X0 + (i + 0.5) * cw, 73, 'дм');
+    }
+    s += exTxt(X0 + d * cw - 3, 73, k + ' см', 11.5, '#e0766e');
+    s += exTxt(X0 + BW / 2, 92, 'всего ? см', 12, '#3b6ef5');
+    return exSvg(102, s);
+  }
+  return null;
+}
+
+function svgPoly(c) {
+  let lens = null, total = 0;
+  let m = c.q.match(/состоит из трёх звеньев: (\d+) см, (\d+) см и (\d+) см/);
+  if (m) lens = [+m[1], +m[2], +m[3]];
+  if (!lens && (m = c.q.match(/равна (\d+) см\. Два звена имеют длину (\d+) см и (\d+) см/))) {
+    lens = [+m[2], +m[3], -1]; total = +m[1];
+  }
+  if (!lens && (m = c.q.match(/состоит из (\d+) одинаковых звеньев по (\d+) см/))) {
+    lens = [];
+    for (let i = 0; i < +m[1]; i++) lens.push(+m[2]);
+  }
+  if (!lens && (m = c.q.match(/из 5 звеньев: два звена по (\d+) см и три по (\d+) см/))) {
+    lens = [+m[1], +m[1], +m[2], +m[2], +m[2]];
+  }
+  if (!lens) return null;
+  const known = lens.filter(v => v > 0);
+  const sumKnown = known.reduce((a, b) => a + b, 0);
+  if (sumKnown <= 0) return null;
+  const ang = 0.61;
+  const avgLen = sumKnown / known.length;
+  let k = 250 / (sumKnown * Math.cos(ang));
+  const px = L => (L < 0 ? avgLen : L) * k;
+  let width = lens.reduce((acc, L) => acc + px(L) * Math.cos(ang), 0) + 30;
+  if (width > 292) k = k * (292 - 30) / (width - 30);
+  const X0 = 22;
+  const pts = [[X0, 0]];
+  let x = X0, y = 0;
+  lens.forEach((L, i) => {
+    const dx = px(L) * Math.cos(ang), dy = px(L) * Math.sin(ang) * (i % 2 ? -1 : 1);
+    x += dx; y += dy;
+    pts.push([x, y]);
+  });
+  const ys = pts.map(p => p[1]);
+  const minY = Math.min(...ys), maxY = Math.max(...ys);
+  const H = Math.ceil(maxY - minY) + 44;
+  const yShift = 22 - minY;
+  let s = '';
+  for (let i = 0; i < lens.length; i++) {
+    const [x1, y1] = pts[i], [x2, y2] = pts[i + 1];
+    const isQ = lens[i] < 0;
+    const yy1 = y1 + yShift, yy2 = y2 + yShift;
+    s += '<line x1="' + x1.toFixed(1) + '" y1="' + yy1.toFixed(1) + '" x2="' + x2.toFixed(1) + '" y2="' + yy2.toFixed(1) + '" stroke="' + (isQ ? '#e0766e' : '#3b6ef5') + '" stroke-width="3" stroke-linecap="round"/>';
+    s += '<circle cx="' + x1.toFixed(1) + '" cy="' + yy1.toFixed(1) + '" r="3" fill="#2a2d37"/>';
+    if (i === lens.length - 1) s += '<circle cx="' + x2.toFixed(1) + '" cy="' + yy2.toFixed(1) + '" r="3" fill="#2a2d37"/>';
+    const lbl = isQ ? '?' : String(lens[i]);
+    const above = yy2 < yy1;
+    s += exTxt((x1 + x2) / 2, ((yy1 + yy2) / 2) + (above ? -9 : 17), lbl, 13, isQ ? '#3b6ef5' : '#2a2d37');
+  }
+  if (total > 0) s += exTxt(160, 16, 'вся ломаная: ' + total + ' см');
+  return exSvg(H, s);
+}
+
 const SVGFUN = {
   wclock2: c => {
     const m = c.q.match(/\u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 (\d+):(\d+)/) || c.q.match(/\u043d\u0430\u0447\u0430\u043b\u0441\u044f \u0432 (\d+):(\d+)/);
@@ -3031,7 +3532,20 @@ const SVGFUN = {
   coldiv3: c => colDivSvg(c.aCol, c.bCol),
   coldivrem3: c => colDivSvg(c.aCol, c.bCol),
   coldiv4: c => colDivSvg(c.aCol, c.bCol),
-  coldivrem4: c => colDivSvg(c.aCol, c.bCol)
+  coldivrem4: c => colDivSvg(c.aCol, c.bCol),
+  wlen1: c => svgLen(c),
+  wadd1: c => svgWas(c),
+  wcmp1: c => svgCmp(c),
+  diff1: c => svgCmp(c),
+  mul2: c => svgMul(c),
+  div3: c => svgDiv(c),
+  wsplit1: c => svgSplit(c),
+  wpack2: c => svgPack(c),
+  wtake1: c => svgTake(c),
+  wtimes2: c => svgTimes(c),
+  half2: c => svgHalf(c),
+  units1: c => svgUnits(c),
+  polylen2: c => svgPoly(c)
 };
 
 function pieSvg(k, n, label) {
@@ -7477,7 +7991,7 @@ function nextQuestion() {
     mcb.hidden = false;
   } else mcb.hidden = true;
   $('feedback').textContent = ''; $('feedback').className = 'feedback';
-  $('hintbox').hidden = true; $('solution').hidden = true;
+  $('hintbox').hidden = true; $('solution').hidden = true; $('exbox').hidden = true;
   $('btnCheck').hidden = false; $('btnNext').hidden = true; $('btnSkip').hidden = false; $('btnHint').hidden = false;
   $('btnNext').textContent = 'Дальше';
   paintStreak(); $('stOk').textContent = okCount; popEl($('stOk')); $('stTotal').textContent = 10;
@@ -8714,6 +9228,45 @@ $('btnSkip').onclick = () => {
 $('btnHint').onclick = () => {
   $('hintbox').innerHTML = ic('bulb', 16) + ' ' + escTxt(ruDec(ruFixNumWords(cur.hint || '')));
   $('hintbox').hidden = false;
+};
+function exOpLabel(s) {
+  const m = s.match(/^(.+?)\s*([+\u2212\u00d7\u00b7:\u00f7])\s*(.+?)\s*=\s*(.+)$/);
+  if (!m) return s;
+  if (s.indexOf('\u0001') >= 0 || s.indexOf('<') >= 0 || s.indexOf('&') >= 0) return s;
+  if (!/^[\d\s,.\u2212\-\/]+$/.test(m[1].trim()) || !/^[\d\s,.\u2212\-\/]+$/.test(m[3].trim())) return s;
+  const op = m[2];
+  let label;
+  if (op === '+') label = 'Складываем: ';
+  else if (op === '\u2212') label = 'Вычитаем: ';
+  else if (op === '\u00d7' || op === '\u00b7') label = 'Умножаем: ';
+  else label = 'Делим: ';
+  if (/[+\u2212\u00d7\u00b7:\u00f7]/.test(m[3].trim())) return 'Вычисляем по порядку: ' + s;
+  return label + s;
+}
+$('btnExample').onclick = () => {
+  const ex = $('exbox');
+  if (!ex.hidden) { ex.hidden = true; return; }
+  let cand = null, exTopic = topic, exLv = level;
+  for (let i = 0; i < 40 && cur; i++) {
+    exTopic = isBoss ? P(window.bossPool) : topic;
+    exLv = isBoss ? R(1, 2) : level;
+    const c = exTopic.gen(exLv);
+    if (c.q !== cur.q) { cand = c; break; }
+  }
+  if (!cand) return;
+  let steps = '';
+  if (cand.hint) steps += '<div class="exstep exidea"><b>Идея решения.</b> ' + escTxt(ruDec(ruFixNumWords(cand.hint))) + '</div>';
+  const refKey = Object.keys(REF_MAP).find(k => REF_MAP[k][0] === exTopic.id);
+  const fcard = (refKey && FORMULAS.find(f => f.t === refKey)) || FORMULAS.find(f => f.t === exTopic.n);
+  if (fcard) steps += '<div class="exstep exrule"><b>Правило.</b> ' + escTxt(ruDec(ruFixNumWords(fcard.d))) + '</div>';
+  String(cand.sol || '').split('\n').forEach(s => {
+    const s2 = s.trim().replace(/^\d+[).]\s*/, '');
+    if (s2) steps += '<div class="exstep">' + ruDec(fracify(ruFixNumWords(exOpLabel(s2)))) + '</div>';
+  });
+  steps += '<div class="exstep exfinal">Ответ: ' + numRu(cand.a) + '</div>';
+  ex.innerHTML = '<div class="exhead">' + ic('book', 16) + ' Разбор похожего примера</div>'
+    + '<div class="exq">' + ruDec(fracify(ruFixNumWords(cand.q))) + '</div>' + steps;
+  ex.hidden = false;
 };
 $('btnAgain').onclick = () => {
   $('qcard').hidden = false;
