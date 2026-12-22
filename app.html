@@ -887,6 +887,16 @@
   body.dark .devtag { color: #6fd69a; border-color: #2e6b4e; background: rgba(29,122,70,.18); }
   body.dark .devun { color: #ff9d8a; border-color: rgba(224,90,58,.45); }
   body.dark .devun:hover { background: rgba(224,90,58,.15); }
+
+  .pwactsub { font-size: 13px; color: #6d6a61; margin: -2px 0 10px; }
+  body.dark .pwactsub { color: #a7a49a; }
+  .paywall .pwactivate .pwinput { padding: 12px 14px; font-size: 15.5px; }
+  .paywall .pwactivate .pwacttitle { font-size: 15.5px; opacity: 1; margin-bottom: 4px; }
+  .paywall .pwresend { line-height: 1.45; }
+  .paywall .pwresendbtn { margin-top: 6px; }
+  .paywall.pwactiveOnly .pwtitle, .paywall.pwactiveOnly .pwsub, .paywall.pwactiveOnly .pwsubs, .paywall.pwactiveOnly > .pwc > .pwrow, .paywall.pwactiveOnly .pwhint, .paywall.pwactiveOnly .pwsummer, .paywall.pwactiveOnly .pwemail, .paywall.pwactiveOnly .pwactivate, .paywall.pwactiveOnly .pwresend, .paywall.pwactiveOnly .pwresendbtn, .paywall.pwactiveOnly .pwDone { display: none; }
+  .paywall.pwactiveOnly .pwok { font-size: 16.5px; padding: 14px 16px; border: 2px solid rgba(29,122,70,.35); border-radius: 14px; margin: 4px 0 10px; }
+  body.dark .paywall.pwactiveOnly .pwok { border-color: rgba(111,214,154,.35); }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1112,6 +1122,7 @@
     </div>
     <div class="pwsummer" id="pwSummer" hidden></div>
     <div class="pwok" id="pwActive" hidden></div>
+      <button class="pwactbtn" id="pwOkBtn" type="button" hidden>К занятиям</button>
     <div class="pwemail">
       <input class="pwinput" id="pwEmail" type="email" placeholder="Ваш email — на него придёт код активации" autocomplete="email">
       <div class="pwerr" id="pwErr"></div>
@@ -1122,8 +1133,9 @@
       <div class="pwdone-s">Код активации отправлен на почту из счёта. Введите его ниже — подписка включится на этом устройстве.</div>
     </div>
     <div class="pwactivate" id="pwActivate">
-      <div class="pwacttitle">Уже оплатили? Активируйте подписку</div>
-      <input class="pwinput" id="actName" placeholder="Имя ученика (псевдоним)" maxlength="24" autocomplete="off" style="margin-bottom:10px">
+      <div class="pwacttitle" id="pwActTitle">Уже оплатили? Активируйте подписку</div>
+      <div class="pwactsub">Email из счёта подставится сам, если платили с этого устройства. Код приходит письмом.</div>
+      <input class="pwinput" id="actName" placeholder="Как подписать ученика? (необязательно)" maxlength="24" autocomplete="off" style="margin-bottom:10px">
       <div class="pwrow" style="margin-bottom:0">
         <input class="pwinput" id="actEmail" type="email" placeholder="Email из счёта" autocomplete="email">
         <input class="pwinput" id="actCode" placeholder="Код из письма" maxlength="8" style="text-transform:uppercase" autocomplete="off">
@@ -1131,7 +1143,8 @@
       <div class="pwerr" id="actErr"></div>
       <div class="pwok" id="actOk" hidden></div>
       <button class="pwactbtn" id="btnActivate" type="button">Активировать подписку</button>
-      <div class="pwresend">Код живёт 24 часа и одноразовый. Уже активировали подписку на этом email на другом устройстве или потеряли письмо? <button class="devref" id="btnResend" type="button">Выслать код ещё раз</button></div>
+      <div class="pwresend">Письмо не пришло? Проверьте папку «Спам». Код одноразовый и живёт 24 часа — если активировали его на другом устройстве, нажмите кнопку: пришлём новый код для этого.</div>
+      <button class="devref pwresendbtn" id="btnResend" type="button">Выслать код ещё раз</button>
     </div>
   </div>
 </div>
@@ -7656,6 +7669,20 @@ function showPaywall() {
   const pwEl = document.getElementById('paywall');
   pwEl.classList.remove('pwactivateMode');
   pwEl.classList.remove('pwdoneMode');
+  pwEl.classList.remove('pwactiveOnly');
+  try {
+    const saved = String(localStorage.getItem('mwa_pay_email') || '').trim();
+    const ae = document.getElementById('actEmail');
+    if (saved && ae && !ae.value) ae.value = saved;
+  } catch (eSA) {}
+  const tt = document.getElementById('pwActTitle');
+  if (tt) tt.textContent = 'Уже оплатили? Активируйте подписку';
+  const ob = document.getElementById('pwOkBtn');
+  if (ob) ob.hidden = true;
+  if (mwaPaidActive()) {
+    pwEl.classList.add('pwactiveOnly');
+    if (ob) ob.hidden = false;
+  }
   pwEl.hidden = false;
 }
 function closePaywall() {
@@ -7720,11 +7747,22 @@ async function mwaActivate() {
     try { localStorage.setItem(MWA_JWT_KEY, d.token || ''); } catch (e5) {}
     try { const nm = String((document.getElementById('actName') || {}).value || '').trim(); if (nm) localStorage.setItem('mwa_pay_name', nm); } catch (e5c) {}
     await mwaRefreshSub();
-    const act = document.getElementById('pwActivate');
-    if (act) act.remove();
     updatePwActive();
     updateWhoamiPayer();
     try { if (typeof devLoad === 'function') devLoad(); } catch (eDev2) {}
+    const pwEl2 = document.getElementById('paywall');
+    const dnEl = document.getElementById('pwDone');
+    if (pwEl2 && dnEl) {
+      const t1 = dnEl.querySelector('.pwdone-t'); if (t1) t1.textContent = 'Готово!';
+      const t2 = dnEl.querySelector('.pwdone-s'); if (t2) t2.textContent = 'Подписка активна на этом устройстве. Можно заниматься!';
+      pwEl2.classList.remove('pwactivateMode');
+      pwEl2.classList.add('pwdoneMode');
+      dnEl.hidden = false;
+      pwEl2.hidden = false;
+    } else {
+      const act = document.getElementById('pwActivate');
+      if (act) act.remove();
+    }
     setTimeout(function () { try { closePaywall(); } catch (e7b) {} }, 2400);
   } catch (e) {
     pwErr('actErr', 'Сеть недоступна. Попробуйте позже.');
@@ -7857,12 +7895,20 @@ function mwaReturnFromPay() {
         Array.prototype.forEach.call(pw.querySelectorAll('.pwc > .pwrow'), function (r) { if (r.querySelector('.pwopt')) r.hidden = true; });
         const hint = pw.querySelector('.pwc > .pwhint'); if (hint) hint.hidden = true;
         const summer = document.getElementById('pwSummer'); if (summer) summer.hidden = true;
+        const embox = pw.querySelector('.pwc > .pwemail'); if (embox) embox.hidden = true;
+        const tt = document.getElementById('pwActTitle'); if (tt) tt.textContent = 'Оплата прошла! Один шаг — и вы внутри';
+        try {
+          const se = String(localStorage.getItem('mwa_pay_email') || '').trim();
+          const ae = document.getElementById('actEmail');
+          if (se && ae && !ae.value) ae.value = se;
+        } catch (e8c) {}
         try { history.replaceState(null, '', location.pathname + location.hash); } catch (e8b) {}
       }
     }
   } catch (e8) {}
 }
 document.getElementById('pwClose').onclick = closePaywall;
+  document.getElementById('pwOkBtn').onclick = closePaywall;
 document.getElementById('paywall').addEventListener('click', function (e) { if (e.target === e.currentTarget) closePaywall(); });
 document.getElementById('pwMonth').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('month'); });
 document.getElementById('pwYear').addEventListener('click', function (e) { e.preventDefault(); mwaOrder('year'); });
