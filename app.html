@@ -853,6 +853,8 @@
   body.dark .pwdone-s { color: #bfe8cf; }
   .paywall.pwactivateMode .pwtitle, .paywall.pwactivateMode .pwsub, .paywall.pwactivateMode .pwsubs, .paywall.pwactivateMode > .pwc > .pwrow, .paywall.pwactivateMode > .pwc > .pwhint, .paywall.pwactivateMode .pwsummer { display: none; }
   .paywall.pwactivateMode .pwactivate { border-top: none; margin-top: 0; padding: 14px; border: 2px solid rgba(43,42,38,.14); border-radius: 16px; background: #fff; }
+  .paywall.pwdoneMode .pwtitle, .paywall.pwdoneMode .pwsub, .paywall.pwdoneMode .pwsubs, .paywall.pwdoneMode > .pwc > .pwrow, .paywall.pwdoneMode > .pwc > .pwhint, .paywall.pwdoneMode .pwsummer, .paywall.pwdoneMode .pwactivate, .paywall.pwdoneMode .pwresend, .paywall.pwdoneMode .pwok { display: none; }
+  .paywall.pwdoneMode .pwdone { margin-bottom: 0; }
   body.dark .paywall.pwactivateMode .pwactivate { background: #2b2f39; border-color: #3a4050; }
   .pwacttitle { font-weight: 800; font-size: 14.5px; margin-bottom: 8px; }
   .pwinput { transition: border-color .15s ease, box-shadow .15s ease; }
@@ -7651,7 +7653,10 @@ function showPaywall() {
   } else {
     summ.hidden = true;
   }
-  document.getElementById('paywall').hidden = false;
+  const pwEl = document.getElementById('paywall');
+  pwEl.classList.remove('pwactivateMode');
+  pwEl.classList.remove('pwdoneMode');
+  pwEl.hidden = false;
 }
 function closePaywall() {
   document.getElementById('paywall').hidden = true;
@@ -7727,7 +7732,38 @@ async function mwaActivate() {
     if (btn) { btn.disabled = false; btn.textContent = 'Активировать подписку'; }
   }
 }
-async function devLoad() {
+async function mwaMagic() {
+    try {
+      const m = /[?&]magic=([^&]+)/.exec(location.search);
+      if (!m) return;
+      const token = decodeURIComponent(m[1]);
+      try { history.replaceState(null, '', location.pathname + location.hash); } catch (eM1) {}
+      const pw = document.getElementById('paywall');
+      const actErr = document.getElementById('actErr');
+      const res = await fetch(MWA_API + '/api/magic', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token, device_id: mwaDeviceId() }) });
+      let d = {}; try { d = await res.json(); } catch (eM2) {}
+      if (res.ok && d && d.token) {
+        try { localStorage.setItem(MWA_JWT_KEY, d.token); } catch (eM3) {}
+        if (d.email) { try { localStorage.setItem('mwa_pay_email', d.email); } catch (eM4) {} }
+        await mwaRefreshSub();
+        updatePwActive();
+        updateWhoamiPayer();
+        try { if (typeof devLoad === 'function') devLoad(); } catch (eM5) {}
+        if (pw) {
+          const dt = document.getElementById('pwDone');
+          if (dt) { const t1 = dt.querySelector('.pwdone-t'); if (t1) t1.textContent = 'Готово!'; const t2 = dt.querySelector('.pwdone-s'); if (t2) t2.textContent = 'Подписка активна на этом устройстве. Можно заниматься!'; }
+          pw.classList.add('pwdoneMode');
+          pw.hidden = false;
+          setTimeout(function () { try { closePaywall(); } catch (eM6) {} }, 2400);
+        }
+      } else {
+        const msg = d && d.error === 'bad_link' ? 'Ссылка не действует: она одноразовая и живёт 24 часа. Откройте тренажёр и нажмите «Выслать код ещё раз».' : d && d.error === 'device_limit' ? 'Превышен лимит устройств (3). Отвяжите лишнее в «Моей статистике» и повторите.' : 'Не удалось активировать по ссылке. Попробуйте код из письма.';
+        if (actErr) { actErr.hidden = false; actErr.textContent = msg; }
+        if (pw) { pw.classList.remove('pwdoneMode'); pw.classList.add('pwactivateMode'); pw.hidden = false; }
+      }
+    } catch (eM7) {}
+  }
+  async function devLoad() {
     const tok = localStorage.getItem(MWA_JWT_KEY) || '';
     const card = document.getElementById('subDevCard');
     if (!card) return;
@@ -7862,6 +7898,7 @@ async function mwaResend() {
   document.getElementById('btnActivate').addEventListener('click', function (e) { e.preventDefault(); mwaActivate(); });
 try { const savedEmail = localStorage.getItem('mwa_pay_email') || ''; if (savedEmail) document.getElementById('actEmail').value = savedEmail; } catch (e10) {}
 mwaRefreshSub().then(function () { updatePwActive(); updateWhoamiPayer(); mwaReturnFromPay(); });
+  mwaMagic();
 
 function rndKeep(intPart, fracDigits, keep) {
   const ds = String(fracDigits);
