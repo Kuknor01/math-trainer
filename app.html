@@ -173,12 +173,12 @@
   .ainput { width: 100%; font-size: 16px; padding: 11px 13px; border-radius: 10px; border: 1.5px solid #d9d4c8; background: #faf9f5; outline: none; margin-bottom: 10px; font-family: inherit; }
   .ainput:focus { border-color: #b98f00; }
   .authcol { display: flex; flex-direction: column; gap: 8px; }
-  .wrow2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 4px; }
+  .wrow2 { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 10px; margin: 2px 0 4px; }
   .wcard { display: flex; flex-direction: column; gap: 7px; align-items: center; text-align: center; padding: 16px 12px 14px; border: 1.5px solid #e5e0d4; border-radius: 16px; background: #faf9f5; }
   .wcard .wico { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,174,28,.14); color: #b9741a; }
   .wcard .wico svg { width: 22px; height: 22px; }
-  .wcard b { font-size: 16px; }
-  .wcard span { font-size: 12.5px; line-height: 1.45; color: #7a766c; min-height: 36px; }
+  .wcard b { font-size: 16px; min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  .wcard span { font-size: 12.5px; line-height: 1.45; color: #7a766c; min-height: 54px; }
   .wcard .btn { width: 100%; margin-top: auto; }
   @media (max-width: 560px) { .wrow2 { grid-template-columns: 1fr; } .wcard span { min-height: 0; } }
   body.dark .wcard { border-color: rgba(255,255,255,.09); background: #1f2026; }
@@ -965,20 +965,19 @@
           <div class="wico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v3"/><path d="M8 21l4-3 4 3"/><path d="M7 8h6"/><path d="M7 11h4"/></svg></div>
           <b>Вас пригласил учитель</b>
           <span>Занимаетесь по классу: код группы даёт учитель</span>
-          <button class="btn btn-primary" id="btnShowRegister">Зарегистрироваться</button>
+          <button class="btn btn-primary" id="btnShowRegister">Регистрация</button>
           <button class="btn btn-ghost" id="btnShowEnterGroup">Войти</button>
         </div>
         <div class="wcard">
           <div class="wico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 2 3.5 5 3.5 8L12 14l-3.5-3c0-3 1-6 3.5-8z"/><path d="M8.5 11l-2 5 3-1.5"/><path d="M15.5 11l2 5-3-1.5"/><circle cx="12" cy="9" r="1.2"/></svg></div>
           <b>Занимаюсь сам</b>
           <span>Свой темп: профиль привязан к почте — вход с любого устройства</span>
-          <button class="btn btn-primary" id="btnShowRegisterSolo">Создать профиль</button>
+          <button class="btn btn-primary" id="btnShowRegisterSolo">Регистрация</button>
           <button class="btn btn-ghost" id="btnShowEnterSolo">Войти</button>
         </div>
       </div>
       <div class="authcol">
         <button class="btn btn-ghost" id="btnGuest">Продолжить без регистрации</button>
-        <a class="authfoot" href="teacher.html">Кабинет учителя</a>
       </div>
     </div>
     <div class="authcard" id="authRegister" hidden>
@@ -1017,7 +1016,6 @@
         <button class="btn btn-primary" id="btnLogin">Войти</button>
         <button class="btn btn-ghost" id="btnToRegister">Зарегистрировать нового ученика</button>
         <button class="btn btn-ghost" id="btnGuest2">Гость</button>
-        <a class="authfoot" href="teacher.html">Кабинет учителя</a>
       </div>
     </div>
     <div class="authcard" id="authEnter" hidden>
