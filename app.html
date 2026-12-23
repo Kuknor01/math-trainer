@@ -147,6 +147,18 @@
   .exbox .exstep.exfinal::before { content: "\2713"; color: #2eb488; }
   .exbox .exfinal { font-weight: 800; color: #1e7a5a; }
   .doli-svg { max-width: 100%; height: auto; }
+  [hidden] { display: none !important; }
+  .namelist { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; align-items: center; }
+  .namelist .nlcap { font-size: 13px; font-weight: 700; color: #55524a; }
+  .namelist .nloading { font-size: 13px; color: #7a766c; }
+  .namelist .nchip { border: 1px solid #c9d8f0; background: #ffffff; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 600; color: #2a4d9c; cursor: pointer; }
+  .namelist .nchip:hover { background: #eef4ff; }
+  .namelist .nchip-new { border-style: dashed; color: #7a766c; background: transparent; }
+  #forgotBox { margin-top: 12px; }
+  #forgotBox .ainput { margin-bottom: 8px; }
+  body.dark .namelist .nchip { background: rgba(255,255,255,.05); border-color: #3a4a75; color: #9db9ff; }
+  body.dark .namelist .nchip:hover { background: rgba(255,255,255,.09); }
+  body.dark .namelist .nlcap, body.dark .namelist .nloading { color: #c8c4ba; }
   .solution {
     margin-top: 12px; padding: 12px 16px; border-radius: 14px; background: linear-gradient(135deg, #f2faf2, #e6f4e6);
     border: 1px solid #cde3cd; font-size: 14px; line-height: 1.6; white-space: pre-line;
@@ -1035,12 +1047,13 @@
       <p class="authnote">Код группы, имя и PIN-код — те же, что при регистрации.</p>
       <input class="ainput" id="enterGroup" placeholder="Код группы, например XK3JMY" maxlength="24" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="enterName" placeholder="Имя (псевдоним) из регистрации" autocomplete="off">
+      <div id="grpNames" class="namelist" hidden></div>
       <input class="ainput" id="enterPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код профиля (4 цифры)">
       <div class="autherr" id="enterGroupErr"></div>
       <div class="authcol">
         <button class="btn btn-primary" id="btnEnterGroup">Войти</button>
         <button class="btn btn-ghost" id="btnBackToWelcome3">Назад</button>
-        <a class="authfoot" id="btnToEnterCode" href="#">Войти по личному коду</a>
+        <a class="authfoot" id="btnToEnterCode" href="#">Проблемы со входом?</a>
       </div>
     </div>
     <div class="authcard" id="authEnterSolo" hidden>
@@ -1052,14 +1065,25 @@
       <div class="authcol">
         <button class="btn btn-primary" id="btnEnterSolo">Войти</button>
         <button class="btn btn-ghost" id="btnBackToWelcome4">Назад</button>
-        <a class="authfoot" id="btnToEnterCode2" href="#">Войти по личному коду</a>
+        <a class="authfoot" id="btnForgotPin" href="#">Забыли PIN?</a>
+      </div>
+      <div id="forgotBox" hidden>
+        <div class="authnote" id="forgotNote">Пришлём на почту одноразовый код — зададите новый PIN.</div>
+        <input class="ainput" id="forgotEmail" type="email" placeholder="Email профиля" autocomplete="off">
+        <input class="ainput" id="forgotCode" placeholder="Код из письма" maxlength="16" autocomplete="off" hidden>
+        <input class="ainput" id="forgotPin" type="password" inputmode="numeric" maxlength="4" placeholder="Новый PIN (4 цифры)" hidden>
+        <input class="ainput" id="forgotPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Повторите PIN" hidden>
+        <div class="autherr" id="forgotErr"></div>
+        <button class="btn btn-primary" id="btnForgotSend" style="width:100%">Выслать код</button>
+        <button class="btn btn-primary" id="btnForgotReset" hidden style="width:100%">Сменить PIN и войти</button>
       </div>
     </div>
     <div class="authcard" id="authCoded" hidden>
       <h2>Профиль готов!</h2>
-      <p class="authnote">Запишите личный код — по нему и PIN-коду ученик войдёт с любого устройства, и прогресс не задвоится.</p>
+      <p class="authnote">Код восстановления — по нему ученик войдёт с любого устройства, даже если забудет PIN. Прогресс не задвоится.</p>
       <div class="scode" id="scodeBig">—</div>
       <div class="authcol">
+        <button class="btn btn-ghost" id="btnCopyCode">Скопировать код</button>
         <button class="btn btn-primary" id="btnCodedGo">Понятно, начнём</button>
       </div>
     </div>
@@ -8246,9 +8270,25 @@ function applyStartMode() {
   try {
     const mm = /[?&]m=(grp|solo)\b/.exec(location.search);
     if (!mm) return;
-    resetReg(mm[1] === 'grp' ? 'grp' : 'solo');
-    showAuth('authRegister');
-    try { $(mm[1] === 'grp' ? 'regCode' : 'regName').focus(); } catch (e2) {}
+    let gcode = '';
+    try { gcode = ((/[?&]gcode=([A-Z0-9]{3,12})/i.exec(location.search) || [])[1] || '').toUpperCase(); } catch (e0) {}
+    let uname = '';
+    try { uname = decodeURIComponent(((/[?&]name=([^&]{1,60})/.exec(location.search) || [])[1] || '')); } catch (e0b) {}
+    const actEnter = /[?&]act=enter\b/.test(location.search);
+    if (actEnter) {
+      if (mm[1] === 'grp') {
+        showAuth('authEnterGroup');
+        if (gcode) { $('enterGroup').value = gcode; }
+        if (uname) { $('enterName').value = uname; }
+        try { if (gcode) loadGroupNames(gcode); } catch (e6) {}
+      } else { showAuth('authEnterSolo'); }
+    } else {
+      resetReg(mm[1] === 'grp' ? 'grp' : 'solo');
+      if (gcode) { const rc = $('regCode'); if (rc) rc.value = gcode; }
+      if (uname) { const rn = $('regName'); if (rn) rn.value = uname; }
+      showAuth('authRegister');
+      try { $(mm[1] === 'grp' ? 'regCode' : 'regName').focus(); } catch (e2) {}
+    }
     try { history.replaceState(null, '', location.pathname + location.hash); } catch (e3) {}
   } catch (e4) {}
 }
@@ -8282,6 +8322,7 @@ function showAuth(sec) {
     try { $('enterGroup').value = localStorage.getItem('mt_group_code') || ''; } catch (eG) {}
     $('enterName').value = ''; $('enterPin').value = ''; $('enterGroupErr').textContent = '';
     try { ($('enterGroup').value ? $('enterName') : $('enterGroup')).focus(); } catch (eG2) {}
+    try { if ($('enterGroup').value) loadGroupNames($('enterGroup').value); } catch (eG3) {}
   }
   if (sec === 'authEnterSolo') {
     try { $('enterEmail').value = localStorage.getItem('mtSoloEmail') || ''; } catch (eE) {}
@@ -8374,8 +8415,120 @@ $('btnRegister').onclick = () => {
 $('btnBackToWelcome2').onclick = () => showAuth('authWelcome');
 $('btnBackToWelcome3').onclick = () => showAuth('authWelcome');
 $('btnBackToWelcome4').onclick = () => showAuth('authWelcome');
+
+/* ---------- Вход: подсказка имён класса ---------- */
+const SYNC_BASE = 'https://api.mathwithalekseevich.ru';
+var grpNamesTimer = null;
+function loadGroupNames(gc) {
+  gc = String(gc || '').trim().toUpperCase();
+  const box = $('grpNames');
+  if (!box) return;
+  if (!/^[A-Z0-9]{3,12}$/.test(gc)) { box.hidden = true; box.textContent = ''; return; }
+  if (box.dataset.gc === gc) return;
+  box.dataset.gc = gc;
+  box.hidden = false;
+  box.textContent = '';
+  const cap = document.createElement('span'); cap.className = 'nlcap'; cap.textContent = 'Выбери себя:'; box.appendChild(cap);
+  const load = document.createElement('span'); load.className = 'nloading'; load.textContent = 'Загружаем…'; box.appendChild(load);
+  clearTimeout(grpNamesTimer);
+  grpNamesTimer = setTimeout(async function () {
+    try {
+      const res = await fetch(SYNC_BASE + '/api/sync/names?group=' + encodeURIComponent(gc));
+      const d = await res.json().catch(() => null);
+      if (!d || !d.ok || !Array.isArray(d.names) || !d.names.length || String((d.group || '').toUpperCase()) !== gc) { box.hidden = true; box.textContent = ''; return; }
+      box.textContent = '';
+      const cap2 = document.createElement('span'); cap2.className = 'nlcap'; cap2.textContent = 'Выбери себя:'; box.appendChild(cap2);
+      d.names.forEach(function (n) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'nchip'; b.textContent = n;
+        b.onclick = function () { $('enterName').value = n; try { $('enterPin').focus(); } catch (e) {} };
+        box.appendChild(b);
+      });
+      const bn = document.createElement('button'); bn.type = 'button'; bn.className = 'nchip nchip-new'; bn.textContent = 'Я новенький';
+      bn.onclick = function () { $('enterName').value = ''; try { $('enterName').focus(); } catch (e) {} };
+      box.appendChild(bn);
+    } catch (e) { box.hidden = true; box.textContent = ''; }
+  }, 250);
+}
+try { $('enterGroup').addEventListener('input', function () { const b = $('grpNames'); if (b) b.dataset.gc = ''; loadGroupNames($('enterGroup').value); }); } catch (eIG) {}
+
+/* ---------- Забыли PIN? (самостоятельные профили) ---------- */
+$('btnForgotPin').onclick = (e) => {
+  e.preventDefault();
+  const fb = $('forgotBox');
+  const show = fb.hidden;
+  fb.hidden = !show;
+  if (show) {
+    $('forgotNote').textContent = 'Пришлём на почту одноразовый код — зададите новый PIN.';
+    $('forgotEmail').value = $('enterEmail').value || '';
+    $('forgotEmail').style.display = ''; $('forgotCode').style.display = 'none';
+    $('forgotPin').style.display = 'none'; $('forgotPin2').style.display = 'none';
+    $('btnForgotSend').style.display = ''; $('btnForgotReset').hidden = true;
+    $('forgotErr').textContent = ''; $('forgotCode').value = ''; $('forgotPin').value = ''; $('forgotPin2').value = '';
+    try { $('forgotEmail').focus(); } catch (eF) {}
+  }
+};
+$('btnForgotSend').onclick = async () => {
+  const em = ($('forgotEmail').value || '').trim().toLowerCase();
+  $('forgotErr').textContent = '';
+  if (!/^[^\s@]{1,64}@[^\s@]{1,200}\.[A-Za-z]{2,12}$/.test(em)) { $('forgotErr').textContent = 'Введите почту профиля.'; return; }
+  const b = $('btnForgotSend');
+  b.disabled = true; b.textContent = 'Отправляем…';
+  try {
+    const res = await fetch(SYNC_BASE + '/api/sync/forgot', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em }) });
+    const d = await res.json().catch(() => null);
+    if (res.ok && d && d.ok) {
+      $('forgotNote').textContent = 'Письмо с кодом отправлено на ' + em + '. Проверьте «Входящие» и папку «Спам».';
+      $('forgotEmail').style.display = 'none';
+      $('forgotCode').style.display = ''; $('forgotPin').style.display = ''; $('forgotPin2').style.display = '';
+      $('btnForgotSend').style.display = 'none';
+      $('btnForgotReset').hidden = false;
+      try { $('forgotCode').focus(); } catch (eF2) {}
+    } else if (d && d.error === 'no_profile') { $('forgotErr').textContent = 'Профиль с такой почтой не найден.'; }
+    else if (d && d.error === 'rate') { $('forgotErr').textContent = 'Код уже высылали — подождите минуту.'; }
+    else if (d && d.error === 'bad_input') { $('forgotErr').textContent = 'Проверьте почту.'; }
+    else { $('forgotErr').textContent = 'Не получилось. Попробуйте позже.'; }
+  } catch (e) { $('forgotErr').textContent = 'Функция заработает после обновления сервера — пока войдите по личному коду («Проблемы со входом?» в классе).'; }
+  finally { b.disabled = false; b.textContent = 'Выслать код'; }
+};
+$('btnForgotReset').onclick = async () => {
+  const em = ($('forgotEmail').value || '').trim().toLowerCase();
+  const code = ($('forgotCode').value || '').trim();
+  const p1 = $('forgotPin').value.trim(), p2 = $('forgotPin2').value.trim();
+  $('forgotErr').textContent = '';
+  if (!code) { $('forgotErr').textContent = 'Введите код из письма.'; return; }
+  if (!/^\d{4}$/.test(p1) || p1 !== p2) { $('forgotErr').textContent = 'PIN-код — 4 цифры, обе строки должны совпадать.'; return; }
+  const b = $('btnForgotReset');
+  b.disabled = true;
+  try {
+    const res = await fetch(SYNC_BASE + '/api/sync/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: em, code: code, pin: p1 }) });
+    const d = await res.json().catch(() => null);
+    if (res.ok && d && d.ok) {
+      try { localStorage.setItem('mtSoloEmail', em); } catch (eL) {}
+      $('forgotBox').hidden = true;
+      $('enterEmail').value = em;
+      $('enterPin2').value = p1;
+      $('btnEnterSolo').click();
+      return;
+    }
+    $('forgotErr').textContent = d && d.error === 'bad_code' ? 'Код неверный или устарел — запросите новый.' : 'Не получилось. Попробуйте позже.';
+  } catch (e) { $('forgotErr').textContent = 'Функция заработает после обновления сервера.'; }
+  finally { b.disabled = false; }
+};
+
+/* ---------- Скопировать код восстановления ---------- */
+$('btnCopyCode').onclick = async () => {
+  const t = $('scodeBig').textContent || '';
+  const done = () => { $('btnCopyCode').textContent = 'Скопировано ✓'; setTimeout(() => { $('btnCopyCode').textContent = 'Скопировать код'; }, 1800); };
+  try { await navigator.clipboard.writeText(t); done(); }
+  catch (e) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove(); done();
+    } catch (e2) {}
+  }
+};
+
 $('btnToEnterCode').onclick = (e) => { e.preventDefault(); showAuth('authEnter'); };
-$('btnToEnterCode2').onclick = (e) => { e.preventDefault(); showAuth('authEnter'); };
 $('btnEnterGroup').onclick = async () => {
   const gc = ($('enterGroup').value || '').trim().toUpperCase();
   const nm = ($('enterName').value || '').trim();
