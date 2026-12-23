@@ -9268,7 +9268,7 @@ function tamaFeed(ok, stars, boss) {
   const note = $('tamaFedNote');
   if (note) {
     note.hidden = false;
-    note.innerHTML = ic('heart', 18) + ' Печеньки для «' + (t.name || 'питомца') + '»: <b>+' + feed + '</b>';
+    note.innerHTML = ic('heart', 18) + ' Печеньки для «' + escTxt(t.name || 'питомца') + '»: <b>+' + feed + '</b>';
     const pet = $('tamaPet'); if (pet) { pet.classList.remove('joy'); void pet.offsetWidth; pet.classList.add('joy'); }
   }
   const after = tamaStageOf(t.xp);
