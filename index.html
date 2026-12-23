@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
+<!DOCTYPE html><html lang="ru" class="tdark"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="/favicon.png">
@@ -19,8 +17,8 @@
 <meta property="og:site_name" content="Математика от Алексеевича">
 <meta property="og:locale" content="ru_RU">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 :root { --ink:#2b2a26; --muted:#55524a; --faint:#7a766c; --accent:#ffae1c; --accent2:#3b6ef5; --green:#2eb488;
   --card:#ffffff; --cardshadow:0 10px 34px rgba(60,45,10,.09); --board:#2c4437; --chalk:#f6f3e8;
@@ -54,6 +52,36 @@ section { margin: 46px 0; }
 .navlinks a.cta { padding: 9px 18px; border-radius: 999px; text-decoration: none; font-weight: 800; font-size: 13.5px;
   background: linear-gradient(135deg,#ffd95c,#ffae1c); color: #2b2a26; box-shadow: 0 4px 14px rgba(255,174,28,.4); transition: transform .15s; }
 .navlinks a.cta:hover { transform: translateY(-2px); }
+
+/* ---------- Модалка «Как начнём?» ---------- */
+.startmask { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 18px;
+  background: rgba(43,42,38,.45); backdrop-filter: blur(3px); }
+.startcard { position: relative; width: 100%; max-width: 540px; background: var(--card); border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(20,15,0,.35); padding: 30px 30px 22px; animation: startpop .22s ease; }
+@keyframes startpop { from { transform: translateY(14px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+.startx { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: none;
+  background: rgba(43,42,38,.06); color: var(--muted); font-size: 19px; font-weight: 800; cursor: pointer; line-height: 1; }
+.startx:hover { background: rgba(43,42,38,.12); }
+.startcard h2 { font-size: 22px; margin: 0 0 4px; }
+.startsub { color: var(--faint); font-size: 13.5px; margin: 0 0 18px; }
+.startopts { display: grid; gap: 12px; }
+.startopt { display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 16px 18px; border-radius: 16px;
+  border: 1.5px solid rgba(43,42,38,.10); background: var(--paper1); cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; font-family: inherit; width: 100%; }
+.startopt:hover { transform: translateY(-2px); border-color: rgba(255,174,28,.7); box-shadow: 0 10px 26px rgba(60,45,10,.12); }
+.startopt .ico2 { flex: none; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  background: rgba(255,174,28,.14); color: #b9741a; }
+.startopt svg { width: 24px; height: 24px; }
+.startopt b { display: block; font-size: 15.5px; margin: 2px 0 3px; }
+.startopt span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
+.startfoot { margin: 16px 0 0; font-size: 13px; color: var(--faint); text-align: center; }
+.startfoot a { color: var(--accent2); font-weight: 700; }
+html.tdark .startcard { background: #26241f; }
+html.tdark .startopt { background: #1d1c18; border-color: rgba(255,255,255,.09); }
+html.tdark .startopt:hover { border-color: rgba(255,217,92,.55); box-shadow: 0 10px 26px rgba(0,0,0,.4); }
+html.tdark .startx { background: rgba(255,255,255,.08); color: #c8c4ba; }
+html.tdark .startopt .ico2 { background: rgba(255,217,92,.12); color: #ffd95c; }
+html.tdark .startfoot a { color: #9db4f0; }
+@media (prefers-reduced-motion: reduce) { .startcard { animation: none; } }
 
 /* ---------- Доска (hero) ---------- */
 .boardwrap { padding: 10px; border-radius: 30px; background: linear-gradient(160deg, #b5854f, #8a5a2b 60%, #6f4520);
@@ -279,7 +307,7 @@ html.tdark .footer .socbtn { color: #c8c4ba; background: rgba(255,255,255,.07); 
 html.tdark .footer .flinks a { color: inherit; }
 </style>
 <!-- Yandex.Metrika counter -->
-<script type="text/javascript">
+<script async="" src="https://mc.yandex.ru/metrika/tag.js?id=115260513"></script><script type="text/javascript">
     (function(m,e,t,r,i,k,a){
         m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
         m[i].l=1*new Date();
@@ -302,16 +330,17 @@ html.tdark .footer .flinks a { color: inherit; }
     <nav class="navlinks">
       <a class="plain" href="#author">Об авторе</a>
       <a class="plain" href="#pricing">Тарифы</a>
-      <a class="cta" href="/app.html">Тренажёр</a>
+      <a class="plain" href="/teacher.html">Учителям</a>
+      <a class="cta" id="navTrainer" href="#">Тренажёр</a>
     </nav>
   </div>
 </div>
 
 <div class="land">
-  <div class="paynote card" id="paynote" hidden>
+  <div class="paynote card" id="paynote" hidden="">
     <b id="paynoteTitle"></b>
     <p id="paynoteText"></p>
-    <a class="btn primary" href="/app.html">Открыть тренажёр</a>
+    <a class="btn primary" data-direct href="/app.html">Открыть тренажёр</a>
   </div>
   <section class="boardwrap" style="margin-top: 26px;">
     <div class="board">
@@ -335,16 +364,16 @@ html.tdark .footer .flinks a { color: inherit; }
     </div>
   </section>
 
-  <section class="reveal" id="why">
+  <section class="reveal in" id="why">
     <h2>Почему работают <span class="hl">регулярные тренировки</span></h2>
     <p class="secsub">Мозг запоминает тем, что повторяет. Десять минут в день дают больше, чем редкий марафон перед контрольной.</p>
     <div class="grid">
-      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></div><b>Не забывать пройденное</b><p>Короткие повторения через день-два удерживают материал в памяти. Без повторения знания выветриваются за пару недель — здесь они возвращаются сами.</p></div>
-      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><b>Считать быстрее</b><p>Скорость растёт прямо от практики: однотипные действия становятся автоматическими, и на контрольной остаётся время на проверку.</p></div>
-      <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><b>Видеть пробелы</b><p>Статистика по каждой теме честно показывает, что освоено, а что стоит повторить. Не угадываешь — знаешь, над чем работать.</p></div>
-      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="m8 11.5 2 2 3.5-4"/></svg></div><b>Разбор каждой ошибки</b><p>Ошибка — не «минус балл», а подсказка: разбор показывает шаги решения, правило и правильный ответ.</p></div>
-      <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="10.6" r="1.7"/><circle cx="10.1" cy="7.9" r="1.7"/><circle cx="13.9" cy="7.9" r="1.7"/><circle cx="16.8" cy="10.6" r="1.7"/><path d="M12 11.2c-2.6 0-4.6 1.9-4.6 4 0 1.2.9 2 2 2 .9 0 1.7-.5 2.6-.5s1.7.5 2.6.5c1.1 0 2-.8 2-2 0-2.1-2-4-4.6-4z"/></svg></div><b>Мотивация, а не обязаловка</b><p>Звёзды, серии правильных ответов, боссы за уровнем и питомец, которого нужно кормить за решённые задания.</p></div>
-      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l2.5 2.5"/></svg></div><b>Дозированная нагрузка</b><p>10–15 минут в день работают лучше редких марафонов. Тренажёр рассчитан на короткие ежедневные сессии.</p></div>
+      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg></div><b>Не забывать пройденное</b><p>Короткие повторения через день-два удерживают материал в памяти. Без повторения знания выветриваются за пару недель — здесь они возвращаются сами.</p></div>
+      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg></div><b>Считать быстрее</b><p>Скорость растёт прямо от практики: однотипные действия становятся автоматическими, и на контрольной остаётся время на проверку.</p></div>
+      <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="4"></circle><circle cx="12" cy="12" r="1" fill="currentColor"></circle></svg></div><b>Видеть пробелы</b><p>Статистика по каждой теме честно показывает, что освоено, а что стоит повторить. Не угадываешь — знаешь, над чем работать.</p></div>
+      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path><path d="m8 11.5 2 2 3.5-4"></path></svg></div><b>Разбор каждой ошибки</b><p>Ошибка — не «минус балл», а подсказка: разбор показывает шаги решения, правило и правильный ответ.</p></div>
+      <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.2" cy="10.6" r="1.7"></circle><circle cx="10.1" cy="7.9" r="1.7"></circle><circle cx="13.9" cy="7.9" r="1.7"></circle><circle cx="16.8" cy="10.6" r="1.7"></circle><path d="M12 11.2c-2.6 0-4.6 1.9-4.6 4 0 1.2.9 2 2 2 .9 0 1.7-.5 2.6-.5s1.7.5 2.6.5c1.1 0 2-.8 2-2 0-2.1-2-4-4.6-4z"></path></svg></div><b>Мотивация, а не обязаловка</b><p>Звёзды, серии правильных ответов, боссы за уровнем и питомец, которого нужно кормить за решённые задания.</p></div>
+      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l2.5 2.5"></path></svg></div><b>Дозированная нагрузка</b><p>10–15 минут в день работают лучше редких марафонов. Тренажёр рассчитан на короткие ежедневные сессии.</p></div>
     </div>
   </section>
 
@@ -382,7 +411,7 @@ html.tdark .footer .flinks a { color: inherit; }
         <p style="margin-top:10px; font-size:13.5px; color:var(--faint);">Знаю и использую эти УМК и другие — задания тренажёра соответствуют школьной программе.</p>
         <div class="vk-offer">
           <p><b>Хотите позаниматься со мной лично?</b><br>Напишите во ВКонтакте — обсудим детали занятий.</p>
-          <a class="btn vkbtn" href="https://vk.ru/kuknor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg>Позаниматься со мной</a>
+          <a class="btn vkbtn" href="https://vk.ru/kuknor" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"></path></svg>Позаниматься со мной</a>
         </div>
       </div>
     </div>
@@ -395,15 +424,15 @@ html.tdark .footer .flinks a { color: inherit; }
       <label for="buyEmail">Email для кода активации:</label>
       <input id="buyEmail" type="email" inputmode="email" autocomplete="email" placeholder="почта@пример.ru">
     </div>
-    <div class="buyerr" id="buyErr" hidden></div>
+    <div class="buyerr" id="buyErr" hidden=""></div>
     <div class="pgrid">
       <div class="pricecard"><span class="badge">Дешевле стакана кофе</span><span class="pname">Месяц</span><span class="pval">149 ₽</span><span class="pper">в месяц</span><button class="buybtn" type="button" onclick="lwBuy('month')">Купить</button></div>
       <div class="pricecard"><span class="badge">113 ₽ в месяц</span><span class="pname">3 месяца</span><span class="pval">339 ₽</span><span class="pper">за 3 месяца</span><button class="buybtn" type="button" onclick="lwBuy('quarter')">Купить</button></div>
       <div class="pricecard"><span class="badge">117 ₽ в месяц</span><span class="pname">Полгода</span><span class="pval">699 ₽</span><span class="pper">за 6 месяцев</span><button class="buybtn" type="button" onclick="lwBuy('half')">Купить</button></div>
       <div class="pricecard best"><span class="badge">Дешевле часа с репетитором</span><span class="pname">Год</span><span class="pval">1249 ₽</span><span class="pper">≈ 104 ₽ в месяц</span><button class="buybtn" type="button" onclick="lwBuy('year')">Купить</button></div>
-      <div class="pricecard"><span class="badge">На все каникулы</span><span class="pname">Лето</span><span class="pval">690 ₽</span><span class="pper">12 месяцев · летняя цена</span><button class="buybtn" id="buySummer" type="button" onclick="lwBuy('summer')" hidden>Купить</button><span class="buylater" id="summerLater" hidden>Появится 1 июня</span></div>
+      <div class="pricecard"><span class="badge">На все каникулы</span><span class="pname">Лето</span><span class="pval">690 ₽</span><span class="pper">12 месяцев · летняя цена</span><button class="buybtn" id="buySummer" type="button" onclick="lwBuy('summer')" hidden="">Купить</button><span class="buylater" id="summerLater">Появится 1 июня</span></div>
     </div>
-    <p class="note">Подписка привязывается к почте и работает на 3 устройствах. Есть ознакомительный доступ: одна тема и один тренировочный круг. Ученики групп учителя получают доступ без отдельной оплаты. Уже оплатили? Код из письма активируется в тренажёре — <a href="/app.html">открыть тренажёр</a>.</p>
+    <p class="note">Подписка привязывается к почте и работает на 3 устройствах. Есть ознакомительный доступ: одна тема и один тренировочный круг. Ученики групп учителя получают доступ без отдельной оплаты. Уже оплатили? Код из письма активируется в тренажёре — <a data-direct href="/app.html">открыть тренажёр</a>.</p>
   </section>
 
   <section class="reveal" id="how">
@@ -431,7 +460,7 @@ html.tdark .footer .flinks a { color: inherit; }
   <div class="fdev">Разработчик — Мельников Кирилл Алексеевич · ИНН 780530633312</div>
   <div class="flinks"><a href="/offer.html">Публичная оферта</a> · <a href="/privacy.html">Политика конфиденциальности</a></div>
   <div class="fcontacts"><span class="fcap">Вопросы и предложения:</span>
-    <a class="socbtn vk" href="https://vk.ru/kuknor" target="_blank" rel="noopener" aria-label="ВКонтакте Кирилла Алексеевича" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"/></svg></a><a class="socbtn tg" href="https://t.me/Kuknor" target="_blank" rel="noopener" aria-label="Telegram Кирилла Алексеевича" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a class="socbtn mail" href="mailto:kirillmelnikov842@gmail.com" aria-label="Электронная почта Кирилла Алексеевича" title="Написать на почту: kirillmelnikov842@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+    <a class="socbtn vk" href="https://vk.ru/kuknor" target="_blank" rel="noopener" aria-label="ВКонтакте Кирилла Алексеевича" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.122h-1.744c-.66 0-.864-.525-2.049-1.726-1.033-1-1.49-1.135-1.744-1.135-.356 0-.459.102-.459.594v1.575c0 .424-.135.679-1.253.679-1.846 0-3.896-1.118-5.335-3.202C4.624 10.857 4.03 8.57 4.03 8.096c0-.254.102-.491.594-.491h1.744c.441 0 .61.203.78.678.863 2.49 2.329 4.675 2.934 4.675.22 0 .322-.102.322-.66V9.721c-.068-1.186-.695-1.287-.695-1.71 0-.203.17-.407.44-.407h2.744c.373 0 .508.203.508.643v3.473c0 .372.17.508.271.508.22 0 .407-.136.813-.542 1.254-1.406 2.151-3.574 2.151-3.574.119-.254.322-.491.763-.491h1.744c.525 0 .644.27.525.644-.22 1.017-2.354 4.031-2.354 4.031-.186.305-.254.44 0 .78.186.254.796.778 1.203 1.253.745.847 1.32 1.558 1.473 2.05.17.49-.085.744-.576.744z"></path></svg></a><a class="socbtn tg" href="https://t.me/Kuknor" target="_blank" rel="noopener" aria-label="Telegram Кирилла Алексеевича" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg></a><a class="socbtn mail" href="mailto:kirillmelnikov842@gmail.com" aria-label="Электронная почта Кирилла Алексеевича" title="Написать на почту: kirillmelnikov842@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path></svg></a>
   </div>
 </footer>
 </div>
@@ -546,5 +575,45 @@ function lwBuy(plan) {
   }
 })();
 </script>
-</body>
-</html>
+
+<div class="startmask" id="startMask" hidden>
+  <div class="startcard" role="dialog" aria-modal="true" aria-labelledby="startTitle">
+    <button class="startx" id="startClose" aria-label="Закрыть">&times;</button>
+    <h2 id="startTitle">Как начнём?</h2>
+    <p class="startsub">Выберите, как вы занимаетесь</p>
+    <div class="startopts">
+      <button class="startopt" data-go="/app.html?m=grp">
+        <span class="ico2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v3"/><path d="M8 21l4-3 4 3"/><path d="M7 8h6"/><path d="M7 11h4"/></svg></span>
+        <span class="txt"><b>Вас пригласил учитель</b><span>Введите код группы от учителя — статистика пойдёт в ваш класс</span></span>
+      </button>
+      <button class="startopt" data-go="/app.html?m=solo">
+        <span class="ico2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 2 3.5 5 3.5 8L12 14l-3.5-3c0-3 1-6 3.5-8z"/><path d="M8.5 11l-2 5 3-1.5"/><path d="M15.5 11l2 5-3-1.5"/><circle cx="12" cy="9" r="1.2"/></svg></span>
+        <span class="txt"><b>Занимаюсь сам</b><span>Без кода группы: выберите свой класс и тренируйтесь в удобном темпе</span></span>
+      </button>
+    </div>
+    <p class="startfoot">Вы учитель? <a href="/teacher.html">Откройте кабинет учителя</a></p>
+  </div>
+</div>
+<script>
+(function () {
+  var mask = document.getElementById('startMask');
+  if (!mask) return;
+  function open() { mask.hidden = false; document.body.style.overflow = 'hidden'; }
+  function close() { mask.hidden = true; document.body.style.overflow = ''; }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var nt = t.closest('#navTrainer');
+    if (nt) { e.preventDefault(); open(); return; }
+    var a = t.closest('a[href="/app.html"]');
+    if (a && !a.hasAttribute('data-direct')) { e.preventDefault(); open(); return; }
+    if (t.closest('#startClose') || t === mask) { close(); return; }
+    var o = t.closest('.startopt');
+    if (o) location.href = o.getAttribute('data-go');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mask.hidden) close(); });
+})();
+</script>
+
+
+</body></html>

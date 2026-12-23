@@ -887,6 +887,19 @@
   body.dark .devtag { color: #6fd69a; border-color: #2e6b4e; background: rgba(29,122,70,.18); }
   body.dark .devun { color: #ff9d8a; border-color: rgba(224,90,58,.45); }
   body.dark .devun:hover { background: rgba(224,90,58,.15); }
+
+  .authfoot { display:block; text-align:center; font-size:12.5px; color:#8a867c; margin-top:8px; text-decoration:none; }
+  .authfoot:hover { color:#b9741a; }
+  body.dark .authfoot { color:#9aa0ae; }
+  body.dark .authfoot:hover { color:#ffd95c; }
+  .scode { font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #b9741a; text-align: center; margin: 10px 0 4px; }
+  body.dark .scode { color: #ffd95c; }
+  .scodewrap { margin: 10px 0 2px; padding: 12px 14px; border: 1px solid rgba(185,116,26,.35); border-radius: 12px; background: rgba(185,116,26,.07); }
+  body.dark .scodewrap { border-color: rgba(255,217,92,.3); background: rgba(255,217,92,.06); }
+  .scodetitle { font-weight: 800; font-size: 13.5px; color: #b9741a; }
+  body.dark .scodetitle { color: #ffd95c; }
+  .scodetext { font-size: 12.5px; color: #6d6a61; margin-top: 3px; }
+  body.dark .scodetext { color: #a7a49a; }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -937,10 +950,11 @@
       <h2 id="greetTitle">Добро пожаловать!</h2>
       <p class="authnote" id="greetNote">Создайте профиль ученика — прогресс, звёзды и статистика будут храниться отдельно для каждого ученика.</p>
       <div class="authcol">
-        <button class="btn btn-primary" id="btnShowRegister">Зарегистрироваться</button>
+        <button class="btn btn-primary" id="btnShowRegister">Создать профиль</button>
+        <button class="btn btn-ghost" id="btnShowEnter">Войти по личному коду</button>
         <button class="btn btn-ghost" id="btnShowLogin">Войти по PIN-коду</button>
         <button class="btn btn-ghost" id="btnGuest">Продолжить без регистрации</button>
-        <a class="btn btn-ghost" href="teacher.html" style="display:block;text-align:center;text-decoration:none">Кабинет учителя</a>
+        <a class="authfoot" href="teacher.html">Кабинет учителя</a>
       </div>
     </div>
     <div class="authcard" id="authRegister" hidden>
@@ -977,7 +991,26 @@
         <button class="btn btn-primary" id="btnLogin">Войти</button>
         <button class="btn btn-ghost" id="btnToRegister">Зарегистрировать нового ученика</button>
         <button class="btn btn-ghost" id="btnGuest2">Гость</button>
-        <a class="btn btn-ghost" href="teacher.html" style="display:block;text-align:center;text-decoration:none">Кабинет учителя</a>
+        <a class="authfoot" href="teacher.html">Кабинет учителя</a>
+      </div>
+    </div>
+    <div class="authcard" id="authEnter" hidden>
+      <h2>Вход по личному коду</h2>
+      <p class="authnote">Код выдаётся при создании профиля. Он один и тот же на всех устройствах — так прогресс не задваивается.</p>
+      <input class="ainput" id="enterCode" placeholder="Личный код, например K7PW-2M4C" maxlength="12" autocomplete="off" style="text-transform:uppercase">
+      <input class="ainput" id="enterPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код профиля (4 цифры)">
+      <div class="autherr" id="enterErr"></div>
+      <div class="authcol">
+        <button class="btn btn-primary" id="btnEnter">Войти</button>
+        <button class="btn btn-ghost" id="btnBackToWelcome2">Назад</button>
+      </div>
+    </div>
+    <div class="authcard" id="authCoded" hidden>
+      <h2>Профиль готов!</h2>
+      <p class="authnote">Запишите личный код — по нему и PIN-коду ученик войдёт с любого устройства, и прогресс не задвоится.</p>
+      <div class="scode" id="scodeBig">—</div>
+      <div class="authcol">
+        <button class="btn btn-primary" id="btnCodedGo">Понятно, начнём</button>
       </div>
     </div>
   </div>
@@ -998,6 +1031,11 @@
   <section class="teacher" id="teacherPanel" hidden>
     <h2>📊 Моя статистика <span id="teacherName"></span></h2>
     <div class="tnote">Статистика хранится в этом браузере. Чтобы передать отчёт, покажите экран, сделайте снимок или выгрузите файл.</div>
+    <div class="scodewrap" id="scodeWrap" hidden>
+      <div class="scodetitle">Личный код ученика</div>
+      <div class="scodetext">По нему и PIN-коду ученик войдёт с любого устройства — прогресс не задвоится.</div>
+      <div class="scode" id="scodeSmall"></div>
+    </div>
     <div class="subdev" id="subDevCard" hidden>
       <div class="subdev-h"><span class="subdev-t">Подписка и устройства</span><button class="devref" id="btnDevRefresh" type="button">Обновить</button></div>
       <div class="subdev-plan" id="devPlanLine"></div>
@@ -5825,6 +5863,11 @@ function gWSeq9(L) {
   const LS_DEVICE = 'mtSyncDeviceId';
   var DEVICE = '';
   var GROUP_CODE = '';
+  var STUDENT_CODE = '';
+
+  function setStudentCode(code) {
+    STUDENT_CODE = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
+  }
 
   function deviceId() {
     if (DEVICE) return DEVICE;
@@ -5856,15 +5899,17 @@ function gWSeq9(L) {
     return { ready: true };
   }
 
-  /* Регистрация/переименование ученика: upsert по паре группа+устройство. */
+  /* Регистрация/переименование ученика: upsert по паре группа+устройство.
+     При наличии личного кода join не создаёт дубль — ученик уже один в базе. */
   async function joinAs(name) {
+    if (STUDENT_CODE) return DEVICE;
     if (typeof fetch === 'undefined') return null;
     try {
       const res = await fetch(SYNC_API + '/api/sync/join', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: GROUP_CODE || 'XK3JMY',
+          code: GROUP_CODE || 'SOLO',
           device_id: deviceId(),
           name: String(name || 'Ученик').slice(0, 40)
         })
@@ -5881,14 +5926,15 @@ function gWSeq9(L) {
     if (typeof fetch === 'undefined' || !r) return false;
     try {
       const row = {
-        code: GROUP_CODE || 'XK3JMY',
+        code: GROUP_CODE || 'SOLO',
         device_id: deviceId(),
         topic_id: String(r.topicId || '').slice(0, 40),
         topic_name: String(r.topicName || '').slice(0, 120),
         grade: r.grade | 0,
         level: r.level | 0,
         ok: r.ok | 0,
-        total: r.total | 0
+        total: r.total | 0,
+        student_code: STUDENT_CODE || ''
       };
       if (Array.isArray(r.details)) {
         row.details = r.details.slice(0, 10).map(d => ({
@@ -5909,11 +5955,43 @@ function gWSeq9(L) {
     }
   }
 
-  window.TrainerSync = { init, setGroup, setDevice, joinAs, pushResult, deviceId };
+  /* Выдача/привязка личного кода на этом устройстве (PIN как пароль). */
+  async function syncRegister(name, groupCode, pin, grade) {
+    if (typeof fetch === 'undefined') return null;
+    try {
+      const res = await fetch(SYNC_API + '/api/sync/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code: groupCode || GROUP_CODE || 'SOLO', device_id: deviceId(), name: String(name || 'Ученик').slice(0, 40), pin: String(pin || ''), grade: Number(grade) || 0 })
+      });
+      const d = await res.json().catch(function () { return null; });
+      if (!res.ok || !d || !d.ok) return null;
+      setStudentCode(d.student_code || '');
+      return d.student_code || null;
+    } catch (eSR) { return null; }
+  }
+
+  /* Вход по личному коду + PIN на новом устройстве. */
+  async function enterByCode(code, pin, devId) {
+    if (typeof fetch === 'undefined') return { error: 'net' };
+    try {
+      const res = await fetch(SYNC_API + '/api/sync/enter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ student_code: code, pin: String(pin || ''), device_id: devId || deviceId() })
+      });
+      const d = await res.json().catch(function () { return null; });
+      if (!res.ok || !d || !d.ok) return { error: d && d.error ? d.error : 'fail' };
+      setStudentCode(d.student_code || code);
+      return d;
+    } catch (eEB) { return { error: 'net' }; }
+  }
+
+  window.TrainerSync = { init, setGroup, setDevice, setStudentCode, register: syncRegister, enterByCode, joinAs, pushResult, deviceId };
   if (typeof globalThis !== 'undefined') globalThis.TrainerSync = window.TrainerSync;
 })();
 
-try { TrainerSync.init(null, null, localStorage.getItem('mtSyncCode') || 'XK3JMY'); } catch (e) {}
+try { TrainerSync.init(null, null, localStorage.getItem('mtSyncCode') || 'SOLO'); } catch (e) {}
 var sessionLog = [];
 /* ---------- SVG-иконки ---------- */
 const ICO = {
@@ -8046,7 +8124,7 @@ function updateGreet() {
     const gn = document.getElementById('greetNote');
     if (mwaPaidActive()) {
       gt.textContent = 'Подписка активна!';
-      if (gn) gn.textContent = 'Весь тренажёр открыт — все темы и уровни. Осталось подписать ученика: создайте профиль — прогресс, звёзды и статистика будут храниться отдельно.';
+      if (gn) gn.textContent = 'Весь тренажёр открыт — все темы и уровни. Осталось подписать ученика: создайте профиль — прогресс и звёзды сохранятся на сервере, а вход с любого устройства будет по личному коду.';
     } else {
       gt.textContent = 'Добро пожаловать!';
       if (gn) gn.textContent = 'Создайте профиль ученика — прогресс, звёзды и статистика будут храниться отдельно для каждого ученика.';
@@ -8054,8 +8132,51 @@ function updateGreet() {
     try { delete gt.dataset.plain; } catch (eUGd) { gt.dataset.plain = ''; }
   } catch (eUG) {}
 }
+function updateScode() {
+  try {
+    const w = document.getElementById('scodeWrap');
+    if (!w) return;
+    const s = user && user.studentCode ? String(user.studentCode).replace(/[^A-Z0-9]/g, '') : '';
+    if (!s) { w.hidden = true; return; }
+    w.hidden = false;
+    document.getElementById('scodeSmall').textContent = s.replace(/^(.{4})(.{4})$/, '$1-$2');
+  } catch (eUS) {}
+}
+function issueCodeFor(u, name, gcode, pin, grade, showCard) {
+  try {
+    if (!(window.TrainerSync && typeof TrainerSync.register === 'function')) return;
+    TrainerSync.register(name, gcode, pin, grade).then(function (sc) {
+      if (!sc) return;
+      const us = Array.isArray(loadUsers()) ? loadUsers() : [];
+      const rec = us.find(x => x.id === u.id);
+      if (rec) { rec.studentCode = sc; saveUsers(us); }
+      try { if (typeof updateScode === 'function') updateScode(); } catch (eSC2) {}
+      if (showCard) {
+        const big = $('scodeBig'); if (big) big.textContent = sc;
+        showAuth('authCoded');
+      }
+    });
+  } catch (eSC) {}
+}
+function applyStartMode() {
+  try {
+    const mm = /[?&]m=(grp|solo)\b/.exec(location.search);
+    if (!mm) return;
+    if (mm[1] === 'grp') {
+      window.__soloStart = false;
+      showAuth('authRegister');
+      try { $('regCode').focus(); } catch (e2) {}
+    } else {
+      window.__soloStart = true;
+      showAuth('authRegister');
+      const rc = $('regCode'); if (rc) rc.style.display = 'none';
+      try { $('regName').focus(); } catch (e3) {}
+    }
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e4) {}
+  } catch (e5) {}
+}
 function showAuth(sec) {
-  ['authWelcome','authRegister','authLogin'].forEach(id => $(id).hidden = id !== sec);
+  ['authWelcome','authRegister','authLogin','authEnter','authCoded'].forEach(id => $(id).hidden = id !== sec);
   $('auth').hidden = false;
   if (sec === 'authWelcome') { updateGreet(); greetFx(); }
   if (sec === 'authLogin') {
@@ -8068,7 +8189,7 @@ function enterAs(u) {
   user = u; grade = u.grade || 1; qTab = 0;
   if (window.TrainerSync && u.id !== 'guest') {
     try {
-      TrainerSync.setGroup(u.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY');
+      TrainerSync.setGroup(u.syncCode || localStorage.getItem('mtSyncCode') || 'SOLO');
       if (typeof TrainerSync.setDevice === 'function') {
         const users = Array.isArray(loadUsers()) ? loadUsers() : [];
         const rec = users.find(x => x.id === u.id);
@@ -8082,6 +8203,9 @@ function enterAs(u) {
             saveUsers(users);
           }
           TrainerSync.setDevice(rec.syncDevice);
+          if (typeof TrainerSync.setStudentCode === 'function') TrainerSync.setStudentCode(rec.studentCode || '');
+        } else if (u.studentCode && typeof TrainerSync.setStudentCode === 'function') {
+          TrainerSync.setStudentCode(u.studentCode);
         }
       }
       TrainerSync.joinAs(u.name);
@@ -8108,18 +8232,19 @@ function refreshLoginList() {
   });
   if (sel.options && sel.options.length) sel.value = sel.options[sel.options.length - 1].value;
 }
-$('btnShowRegister').onclick = () => { $('regName').value=''; $('regPin').value=''; $('regPin2').value=''; $('regErr').textContent=''; showAuth('authRegister'); };
+$('btnShowRegister').onclick = () => { $('regName').value=''; $('regPin').value=''; $('regPin2').value=''; $('regErr').textContent=''; const rcB=$('regCode'); if (rcB) rcB.style.display=''; window.__soloStart=false; showAuth('authRegister'); };
 $('btnShowLogin').onclick = () => { refreshLoginList(); $('loginPin').value=''; $('loginErr').textContent = loadUsers().length ? '' : 'Пока нет сохранённых учеников — зарегистрируйте нового.'; showAuth('authLogin'); };
 $('btnGuest').onclick = () => enterAs({ id:'guest', name:'Гость', grade:grade });
 $('btnGuest2').onclick = () => enterAs({ id:'guest', name:'Гость', grade:grade });
-$('btnToRegister').onclick = () => { $('regName').value=''; $('regPin').value=''; $('regPin2').value=''; $('regErr').textContent=''; showAuth('authRegister'); };
+$('btnToRegister').onclick = () => { $('regName').value=''; $('regPin').value=''; $('regPin2').value=''; $('regErr').textContent=''; const rcC=$('regCode'); if (rcC) rcC.style.display=''; window.__soloStart=false; showAuth('authRegister'); };
 $('btnBackToWelcome').onclick = () => showAuth('authWelcome');
 $('btnRegister').onclick = () => {
   const name = $('regName').value.trim();
   const pin = $('regPin').value.trim(), pin2 = $('regPin2').value.trim();
   const gr = Number($('regGrade').value);
-  const gcode = ($('regCode').value || '').trim().toUpperCase();
-  if (!gcode) { $('regErr').textContent = 'Введите код группы (спросите у учителя).'; return; }
+  let gcode = ($('regCode').value || '').trim().toUpperCase();
+  if (window.__soloStart) { gcode = 'SOLO'; }
+  else if (!gcode) { $('regErr').textContent = 'Введите код группы (спросите у учителя).'; return; }
   try { localStorage.setItem('mtSyncCode', gcode); } catch (e) {}
   $('regErr').textContent = '';
   if (!name) { $('regErr').textContent = 'Введите имя ученика.'; return; }
@@ -8132,16 +8257,52 @@ $('btnRegister').onclick = () => {
     const u = { id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,4), name, grade: gr, pin: hpin(pin), created: new Date().toLocaleString('ru-RU'), syncCode: gcode };
     users.push(u); saveUsers(users);
     enterAs(u);
+    issueCodeFor(u, name, gcode, pin, gr, true);
   } catch (e) {
     $('regErr').textContent = 'Не удалось сохранить профиль: ' + (e && e.message ? e.message : e);
+  }
+};
+$('btnShowEnter').onclick = () => { $('enterCode').value = ''; $('enterPin').value = ''; $('enterErr').textContent = ''; showAuth('authEnter'); };
+$('btnBackToWelcome2').onclick = () => showAuth('authWelcome');
+$('btnCodedGo').onclick = () => { $('auth').hidden = true; };
+$('btnEnter').onclick = async () => {
+  const sc = ($('enterCode').value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const pin = $('enterPin').value.trim();
+  if (!/^[A-Z0-9]{8}$/.test(sc)) { $('enterErr').textContent = 'Код состоит из 8 символов, например K7PW-2M4C.'; return; }
+  if (!/^\d{4}$/.test(pin)) { $('enterErr').textContent = 'Введите PIN-код профиля (4 цифры).'; return; }
+  $('enterErr').textContent = '';
+  const btn = $('btnEnter');
+  btn.disabled = true; btn.textContent = 'Проверяем…';
+  try {
+    const dev = (window.TrainerSync && TrainerSync.deviceId) ? TrainerSync.deviceId() : '';
+    const d = (window.TrainerSync && TrainerSync.enterByCode) ? await TrainerSync.enterByCode(sc, pin, dev) : { error: 'net' };
+    if (!d || d.error) {
+      $('enterErr').textContent = d && d.error === 'bad_code' ? 'Код не найден. Проверьте написание.' :
+        d && d.error === 'bad_pin' ? 'PIN-код не совпадает с профилем.' :
+        d && d.error === 'pin_locked' ? 'Слишком много попыток — подождите 5 минут.' :
+        'Сервис недоступен. Попробуйте позже.';
+      return;
+    }
+    try { localStorage.setItem('mtSyncCode', d.group_code || ''); } catch (eSC3) {}
+    const users = Array.isArray(loadUsers()) ? loadUsers() : [];
+    let u = users.find(x => String(x.studentCode || '').replace(/[^A-Z0-9]/g, '') === sc);
+    if (!u) {
+      u = { id: 's' + sc, name: d.name || 'Ученик', grade: Number(d.grade) || 1, pin: hpin(pin), created: new Date().toLocaleString('ru-RU'), syncCode: d.group_code || '', studentCode: sc };
+      users.push(u); saveUsers(users);
+    }
+    enterAs(u);
+  } finally {
+    btn.disabled = false; btn.textContent = 'Войти';
   }
 };
 $('btnLogin').onclick = () => {
   const users = loadUsers();
   const u = users.find(x => x.id === $('loginUser').value);
   if (!u) { $('loginErr').textContent = 'Выберите ученика из списка.'; return; }
-  if (hpin($('loginPin').value.trim()) !== u.pin) { $('loginErr').textContent = 'Неверный PIN-код.'; return; }
+  const pinRaw = $('loginPin').value.trim();
+  if (hpin(pinRaw) !== u.pin) { $('loginErr').textContent = 'Неверный PIN-код.'; return; }
   enterAs(u);
+  if (!u.studentCode && u.syncCode) issueCodeFor(u, u.name, u.syncCode, pinRaw, u.grade, false);
 };
 $('btnLogout').onclick = () => {
   user = null;
@@ -8403,7 +8564,7 @@ function showNext() {
 function finish() {
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
-  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'XK3JMY'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g, details: sessionLog.slice(0, 10) }); } catch (e) {} }
+  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'SOLO'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g, details: sessionLog.slice(0, 10) }); } catch (e) {} }
   if (user.id === 'guest') markTrialDone();
   if (!isBoss) {
     const best = loadBest();
@@ -8947,7 +9108,7 @@ $('btnTeacher').onclick = () => {
     renderTopics();
     return;
   }
-  renderTeacher(); renderRefTop();
+  renderTeacher(); renderRefTop(); updateScode();
   p.hidden = false;
   $('play').hidden = true;
   try { if (typeof devLoad === 'function') devLoad(); } catch (eDev) {}
@@ -9682,6 +9843,7 @@ $('btnNextLvl').onclick = () => { $('qcard').hidden = false; startSession(topic,
 renderGrades();
 renderTopics();
 showAuth(loadUsers().length ? 'authLogin' : 'authWelcome');
+applyStartMode();
 
 window.addEventListener('error', e => {
   const auth = document.getElementById('auth');
