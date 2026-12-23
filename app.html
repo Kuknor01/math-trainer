@@ -413,6 +413,14 @@
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } }
 
 
+  /* ---------- маскот Бит ---------- */
+  .bitmascot { position: fixed; right: 14px; bottom: 14px; width: 104px; height: 104px; z-index: 60;
+    opacity: 0; transform: translateY(14px) scale(.88); transition: opacity .28s ease, transform .28s ease;
+    pointer-events: none; border-radius: 26px; overflow: hidden; box-shadow: 0 10px 28px rgba(40,30,10,.28); }
+  .bitmascot.show { opacity: 1; transform: none; }
+  .bitmascot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @media (max-width: 560px) { .bitmascot { width: 84px; height: 84px; right: 10px; bottom: 10px; } }
+
   /* ---------- тамагочи-питомец ---------- */
   .tamacard { display: flex; align-items: center; gap: 14px; margin: 12px 0 14px; padding: 14px 16px;
     background: #fff; border: 1.5px solid #eee6d4; border-radius: 20px; box-shadow: 0 4px 16px rgba(60,45,10,.05); }
@@ -8362,6 +8370,7 @@ function enterAs(u) {
   $('btnLogout').hidden = false;
   try { if (typeof updateWhoamiPayer === 'function') updateWhoamiPayer(); } catch (eWho) {}
   try { tamaInit(); } catch (e) {}
+  try { bitInit(); } catch (eBit) {}
   try { renderGrades(); renderTopics(); }
   catch (e) {
     $('auth').hidden = false; showAuth('authRegister');
@@ -9085,6 +9094,7 @@ function bumpDaily(ok) {
   if (hit) fxBurst(Math.round(window.innerWidth / 2) || 300, Math.round(window.innerHeight / 3) || 150, 90);
   updateGoalRing();
   try { tamaTick(ok); } catch (e) {}
+  try { bitShow(ok ? "happy" : "reset", ok ? 1900 : 2700); } catch (eBit) {}
 }
 
 // ---------- тамагочи-питомец ----------
@@ -9209,6 +9219,15 @@ function tamaWake() {
   if (t.xp > 0) setTimeout(() => toastInfo(ic('heart', 26), t.name || 'Питомец ждёт', 'Заходи каждый день — решай задания и корми питомца!'), 900);
 }
 function tamaInit() { try { tamaWake(); tamaRender(); } catch (e) {} }
+function bitShow(mode, ms) {
+  const b = $("bitMascot"); if (!b) return;
+  const img = $("bitImg");
+  if (img) img.src = "/bit-" + (mode || "happy") + ".webp";
+  b.classList.add("show");
+  clearTimeout(b._t);
+  b._t = setTimeout(function () { b.classList.remove("show"); }, ms || 1900);
+}
+function bitInit() { if (isSleepHour()) bitShow("sleep", 3400); }
 function tamaTick(ok) {
   if (!ok) return;
   const t = loadTama();
@@ -10201,5 +10220,6 @@ window.addEventListener('error', e => {
     <span class="bico" id="badgeIcon"></span>
     <div><div class="bname" id="badgeName"></div><div class="bdesc" id="badgeDesc"></div></div>
   </div>
+<div id="bitMascot" class="bitmascot" aria-hidden="true"><img id="bitImg" src="/bit-happy.webp" alt="" width="104" height="104"></div>
 </body>
 </html>
