@@ -919,6 +919,8 @@
   .devrow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 2px; border-bottom: 1px dashed rgba(43,42,38,.12); font-size: 13.5px; }
   .devrow:last-child { border-bottom: none; }
   .devrow.dim { color: #7a766c; }
+  .devrow.cur { background: rgba(59,110,245,.07); border-radius: 10px; }
+  .devrow.cur .devname { font-weight: 800; }
   .devtag { flex: none; font-size: 12px; font-weight: 800; color: #1d7a46; border: 1.5px solid #bfe4cf; background: #eaf7ee; border-radius: 999px; padding: 3px 10px; }
   .devun { flex: none; border: 1.5px solid rgba(224,49,49,.35); background: transparent; color: #b03a25; border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
   .devun:hover { background: #fdecec; }
@@ -934,6 +936,7 @@
   body.dark .subdev-plan { color: #6fd69a; }
   body.dark .devrow { border-bottom-color: rgba(255,255,255,.10); }
   body.dark .devrow.dim, body.dark .devnote { color: #9aa0ae; }
+  body.dark .devrow.cur { background: rgba(120,150,255,.10); }
   body.dark .devtag { color: #6fd69a; border-color: #2e6b4e; background: rgba(29,122,70,.18); }
   body.dark .devun { color: #ff9d8a; border-color: rgba(224,90,58,.45); }
   body.dark .devun:hover { background: rgba(224,90,58,.15); }
@@ -8029,15 +8032,27 @@ async function mwaMagic() {
       const res = await fetch(MWA_API + '/api/devices', { headers: { Authorization: 'Bearer ' + tok } });
       const d = await res.json().catch(function () { return {}; });
       if (!res.ok || !d || !Array.isArray(d.devices)) { list.innerHTML = '<div class="devrow dim">Не удалось загрузить список устройств.</div>'; return; }
-      const cur = mwaDeviceId();
+      let cur = '';
+      try { cur = localStorage.getItem('mwa_pay_device') || ''; } catch (eC10) {}
+      let cur2 = '';
+      try { cur2 = (window.TrainerSync && window.TrainerSync.deviceId) ? window.TrainerSync.deviceId() : ''; } catch (eC11) {}
+      let cur3 = '';
+      try {
+        const tp = String(localStorage.getItem(MWA_JWT_KEY) || '').split('.');
+        if (tp.length > 1) { const pj = JSON.parse(atob(tp[1].replace(/-/g, '+').replace(/_/g, '/'))); cur3 = String(pj.device || ''); }
+      } catch (eJ10) {}
       list.innerHTML = '';
       d.devices.forEach(function (row) {
         const el = document.createElement('div');
         el.className = 'devrow';
         let ds = '';
         try { if (row.added_at) ds = new Date(row.added_at).toLocaleDateString('ru-RU'); } catch (eD) {}
-        const mine = row.device_id === cur;
-        el.innerHTML = '<span class="devname">' + (mine ? 'Это устройство' : 'Устройство') + (ds ? ' · привязано ' + ds : '') + '</span>' +
+        let nm = '';
+        try { nm = String(row.device_name || '').slice(0, 40).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); } catch (eN10) {}
+        if (!nm) nm = 'Устройство';
+        const mine = (cur && row.device_id === cur) || (cur2 && row.device_id === cur2) || (cur3 && row.device_id === cur3);
+        if (mine) el.className = 'devrow cur';
+        el.innerHTML = '<span class="devname">' + nm + (mine ? ' — это устройство' : '') + (ds ? ' · привязано ' + ds : '') + '</span>' +
           (mine ? '<span class="devtag">активно</span>' : '<button class="devun" type="button">Отвязать</button>');
         if (!mine) {
           const b = el.querySelector('.devun');
