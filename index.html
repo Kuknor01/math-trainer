@@ -53,36 +53,6 @@ section { margin: 46px 0; }
   background: linear-gradient(135deg,#ffd95c,#ffae1c); color: #2b2a26; box-shadow: 0 4px 14px rgba(255,174,28,.4); transition: transform .15s; }
 .navlinks a.cta:hover { transform: translateY(-2px); }
 
-/* ---------- Модалка «Как начнём?» ---------- */
-.startmask { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 18px;
-  background: rgba(43,42,38,.45); backdrop-filter: blur(3px); }
-.startcard { position: relative; width: 100%; max-width: 540px; background: var(--card); border-radius: 22px;
-  box-shadow: 0 30px 80px rgba(20,15,0,.35); padding: 30px 30px 22px; animation: startpop .22s ease; }
-@keyframes startpop { from { transform: translateY(14px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
-.startx { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: none;
-  background: rgba(43,42,38,.06); color: var(--muted); font-size: 19px; font-weight: 800; cursor: pointer; line-height: 1; }
-.startx:hover { background: rgba(43,42,38,.12); }
-.startcard h2 { font-size: 22px; margin: 0 0 4px; }
-.startsub { color: var(--faint); font-size: 13.5px; margin: 0 0 18px; }
-.startopts { display: grid; gap: 12px; }
-.startopt { display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 16px 18px; border-radius: 16px;
-  border: 1.5px solid rgba(43,42,38,.10); background: var(--paper1); cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; font-family: inherit; width: 100%; }
-.startopt:hover { transform: translateY(-2px); border-color: rgba(255,174,28,.7); box-shadow: 0 10px 26px rgba(60,45,10,.12); }
-.startopt .ico2 { flex: none; width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-  background: rgba(255,174,28,.14); color: #b9741a; }
-.startopt svg { width: 24px; height: 24px; }
-.startopt b { display: block; font-size: 15.5px; margin: 2px 0 3px; }
-.startopt span { display: block; font-size: 13px; color: var(--muted); line-height: 1.45; }
-.startfoot { margin: 16px 0 0; font-size: 13px; color: var(--faint); text-align: center; }
-.startfoot a { color: var(--accent2); font-weight: 700; }
-html.tdark .startcard { background: #26241f; }
-html.tdark .startopt { background: #1d1c18; border-color: rgba(255,255,255,.09); }
-html.tdark .startopt:hover { border-color: rgba(255,217,92,.55); box-shadow: 0 10px 26px rgba(0,0,0,.4); }
-html.tdark .startx { background: rgba(255,255,255,.08); color: #c8c4ba; }
-html.tdark .startopt .ico2 { background: rgba(255,217,92,.12); color: #ffd95c; }
-html.tdark .startfoot a { color: #9db4f0; }
-@media (prefers-reduced-motion: reduce) { .startcard { animation: none; } }
-
 /* ---------- Доска (hero) ---------- */
 .boardwrap { padding: 10px; border-radius: 30px; background: linear-gradient(160deg, #b5854f, #8a5a2b 60%, #6f4520);
   box-shadow: 0 24px 60px rgba(60,45,10,.28); }
@@ -331,7 +301,7 @@ html.tdark .footer .flinks a { color: inherit; }
       <a class="plain" href="#author">Об авторе</a>
       <a class="plain" href="#pricing">Тарифы</a>
       <a class="plain" href="/teacher.html">Учителям</a>
-      <a class="cta" id="navTrainer" href="#">Тренажёр</a>
+      <a class="cta" href="/app.html">Тренажёр</a>
     </nav>
   </div>
 </div>
@@ -340,7 +310,7 @@ html.tdark .footer .flinks a { color: inherit; }
   <div class="paynote card" id="paynote" hidden="">
     <b id="paynoteTitle"></b>
     <p id="paynoteText"></p>
-    <a class="btn primary" data-direct href="/app.html">Открыть тренажёр</a>
+    <a class="btn primary" href="/app.html">Открыть тренажёр</a>
   </div>
   <section class="boardwrap" style="margin-top: 26px;">
     <div class="board">
@@ -432,7 +402,7 @@ html.tdark .footer .flinks a { color: inherit; }
       <div class="pricecard best"><span class="badge">Дешевле часа с репетитором</span><span class="pname">Год</span><span class="pval">1249 ₽</span><span class="pper">≈ 104 ₽ в месяц</span><button class="buybtn" type="button" onclick="lwBuy('year')">Купить</button></div>
       <div class="pricecard"><span class="badge">На все каникулы</span><span class="pname">Лето</span><span class="pval">690 ₽</span><span class="pper">12 месяцев · летняя цена</span><button class="buybtn" id="buySummer" type="button" onclick="lwBuy('summer')" hidden="">Купить</button><span class="buylater" id="summerLater">Появится 1 июня</span></div>
     </div>
-    <p class="note">Подписка привязывается к почте и работает на 3 устройствах. Есть ознакомительный доступ: одна тема и один тренировочный круг. Ученики групп учителя получают доступ без отдельной оплаты. Уже оплатили? Код из письма активируется в тренажёре — <a data-direct href="/app.html">открыть тренажёр</a>.</p>
+    <p class="note">Подписка привязывается к почте и работает на 3 устройствах. Есть ознакомительный доступ: одна тема и один тренировочный круг. Ученики групп учителя получают доступ без отдельной оплаты. Уже оплатили? Код из письма активируется в тренажёре — <a href="/app.html">открыть тренажёр</a>.</p>
   </section>
 
   <section class="reveal" id="how">
@@ -573,45 +543,6 @@ function lwBuy(plan) {
     note.classList.add('warn');
     note.hidden = false;
   }
-})();
-</script>
-
-<div class="startmask" id="startMask" hidden>
-  <div class="startcard" role="dialog" aria-modal="true" aria-labelledby="startTitle">
-    <button class="startx" id="startClose" aria-label="Закрыть">&times;</button>
-    <h2 id="startTitle">Как начнём?</h2>
-    <p class="startsub">Выберите, как вы занимаетесь</p>
-    <div class="startopts">
-      <button class="startopt" data-go="/app.html?m=grp">
-        <span class="ico2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v3"/><path d="M8 21l4-3 4 3"/><path d="M7 8h6"/><path d="M7 11h4"/></svg></span>
-        <span class="txt"><b>Вас пригласил учитель</b><span>Введите код группы от учителя — статистика пойдёт в ваш класс</span></span>
-      </button>
-      <button class="startopt" data-go="/app.html?m=solo">
-        <span class="ico2" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c2.5 2 3.5 5 3.5 8L12 14l-3.5-3c0-3 1-6 3.5-8z"/><path d="M8.5 11l-2 5 3-1.5"/><path d="M15.5 11l2 5-3-1.5"/><circle cx="12" cy="9" r="1.2"/></svg></span>
-        <span class="txt"><b>Занимаюсь сам</b><span>Без кода группы: выберите свой класс и тренируйтесь в удобном темпе</span></span>
-      </button>
-    </div>
-    <p class="startfoot">Вы учитель? <a href="/teacher.html">Откройте кабинет учителя</a></p>
-  </div>
-</div>
-<script>
-(function () {
-  var mask = document.getElementById('startMask');
-  if (!mask) return;
-  function open() { mask.hidden = false; document.body.style.overflow = 'hidden'; }
-  function close() { mask.hidden = true; document.body.style.overflow = ''; }
-  document.addEventListener('click', function (e) {
-    var t = e.target;
-    if (!t || !t.closest) return;
-    var nt = t.closest('#navTrainer');
-    if (nt) { e.preventDefault(); open(); return; }
-    var a = t.closest('a[href="/app.html"]');
-    if (a && !a.hasAttribute('data-direct')) { e.preventDefault(); open(); return; }
-    if (t.closest('#startClose') || t === mask) { close(); return; }
-    var o = t.closest('.startopt');
-    if (o) location.href = o.getAttribute('data-go');
-  });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mask.hidden) close(); });
 })();
 </script>
 
