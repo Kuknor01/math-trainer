@@ -8476,8 +8476,8 @@ $('btnForgotPin').onclick = (e) => {
   if (show) {
     $('forgotNote').textContent = 'Пришлём на почту одноразовый код — зададите новый PIN.';
     $('forgotEmail').value = $('enterEmail').value || '';
-    $('forgotEmail').style.display = ''; $('forgotCode').style.display = 'none';
-    $('forgotPin').style.display = 'none'; $('forgotPin2').style.display = 'none';
+    $('forgotEmail').style.display = ''; $('forgotCode').style.display = 'none'; $('forgotCode').hidden = true;
+    $('forgotPin').style.display = 'none'; $('forgotPin2').style.display = 'none'; $('forgotPin').hidden = true; $('forgotPin2').hidden = true;
     $('btnForgotSend').style.display = ''; $('btnForgotReset').hidden = true;
     $('forgotErr').textContent = ''; $('forgotCode').value = ''; $('forgotPin').value = ''; $('forgotPin2').value = '';
     try { $('forgotEmail').focus(); } catch (eF) {}
@@ -8495,7 +8495,7 @@ $('btnForgotSend').onclick = async () => {
     if (res.ok && d && d.ok) {
       $('forgotNote').textContent = 'Письмо с кодом отправлено на ' + em + '. Проверьте «Входящие» и папку «Спам».';
       $('forgotEmail').style.display = 'none';
-      $('forgotCode').style.display = ''; $('forgotPin').style.display = ''; $('forgotPin2').style.display = '';
+      $('forgotCode').hidden = false; $('forgotPin').hidden = false; $('forgotPin2').hidden = false; $('forgotCode').style.display = ''; $('forgotPin').style.display = ''; $('forgotPin2').style.display = '';
       $('btnForgotSend').style.display = 'none';
       $('btnForgotReset').hidden = false;
       try { $('forgotCode').focus(); } catch (eF2) {}
