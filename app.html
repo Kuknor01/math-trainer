@@ -146,6 +146,8 @@
   .exbox .exstep::before { counter-increment: exstep; content: counter(exstep) ")"; position: absolute; left: 2px; color: #3b6ef5; font-weight: 800; }
   .exbox .exstep.exfinal::before { content: "\2713"; color: #2eb488; }
   .exbox .exfinal { font-weight: 800; color: #1e7a5a; }
+  .bitsay { display:flex; align-items:flex-start; gap:9px; margin:0 0 10px; padding:9px 11px; background:rgba(255,255,255,.8); border:1px dashed #b9d3ee; border-radius:12px; font-size:13.5px; color:#39485f; line-height:1.5; }
+  .bitsay img { width:30px; height:30px; border-radius:50%; object-fit:cover; flex:none; border:2px solid #9ec9ec; }
   .doli-svg { max-width: 100%; height: auto; }
   [hidden] { display: none !important; }
   .namelist { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; align-items: center; }
@@ -691,6 +693,7 @@
   body.dark .exbox { background:#232a3d; border-color:#3a4a75; color:#dfe6f5; }
   body.dark .exbox .exhead { color:#9db9ff; }
   body.dark .exbox .exq { color:#f0f2f7; }
+  body.dark .bitsay { background:rgba(255,255,255,.05); border-color:#3a4a75; color:#cdd6e6; }
   body.dark .exbox .exstep::before { color:#7aa2ff; }
   body.dark .exbox .exstep.exfinal::before { color:#5ed4a3; }
   body.dark .exbox .exfinal { color:#5ed4a3; }
@@ -9399,9 +9402,23 @@ const MASCOT_AWW = '/bit-sad.webp';
 const MASCOT_SAY = {
   3: ['Блестяще! Это высший пилотаж. Готовься к боссу!','Пять с плюсом! Кирилл Алексеевич гордится тобой.','Настоящий математик! Так держать!'],
   2: ['Отличная работа! Ещё чуть-чуть до идеала.','Молодец! Совсем чуть-чуть до трёх звёзд.','Здорово! Вторая звезда в кармане.'],
-  1: ['Уже прогресс! Ещё немного — и больше звёзд.','Хороший старт! Разборы помогут дожать.','Первая звезда добыта — дальше легче!'],
-  0: ['Ничего страшного! Разборы всё исправят.','Не унывай — математика любит упорных!','Ошибки — это ступеньки к мастерству.']
+  1: ['Уже прогресс! Ещё немного — и больше звёзд.','Хороший старт! Разборы помогут дожать.','Первая звезда добыта — дальше легче!','Я тоже на этом спотыкался. Потом разобрался — и ты разберёшься!'],
+  0: ['Ничего страшного! Разборы всё исправят.','Не унывай — математика любит упорных!','Ошибки — это ступеньки к мастерству.','Знаешь, я тоже так сначала ошибся. Исправился — и ты исправишься!']
 };
+const BIT_CONFIDE = [
+  'Ой, я вот тоже так сначала считал — потом перепроверил и исправился. Ничего страшного!',
+  'У счётчиков тоже не всё выходит с первого раза. Зато разобрались — уже навсегда!',
+  'Я поначалу спешил и ошибся ровно здесь. Давай не спешить — и всё получится.',
+  'Вчера я перепутал плюс и минус. Поправился — и ты поправишься!',
+  'Ошибаться — нормально. Я ошибаюсь, ты ошибаешься, а потом мы оба становимся сильнее!'
+];
+function bitConfide(box, prob) {
+  if (!box || Math.random() >= (prob || 0.35)) return;
+  const say = document.createElement('div');
+  say.className = 'bitsay';
+  say.innerHTML = '<img src="/bit-reset.webp" alt="" width="30" height="30">' + escTxt(P(BIT_CONFIDE));
+  box.prepend(say);
+}
 function showMascot(stars, isBoss) {
   const img = $('mascotImg'), say = $('mascotSay');
   if (!img || !say) return;
@@ -10164,6 +10181,7 @@ $('btnSkip').onclick = () => {
 };
 $('btnHint').onclick = () => {
   $('hintbox').innerHTML = ic('bulb', 16) + ' ' + escTxt(ruDec(ruFixNumWords(cur.hint || '')));
+  bitConfide($('hintbox'), 0.2);
   $('hintbox').hidden = false;
 };
 function exOpLabel(s) {
@@ -10203,6 +10221,7 @@ $('btnExample').onclick = () => {
   steps += '<div class="exstep exfinal">Ответ: ' + numRu(cand.a) + '</div>';
   ex.innerHTML = '<div class="exhead">' + ic('book', 16) + ' Разбор похожего примера</div>'
     + '<div class="exq">' + ruDec(fracify(ruFixNumWords(cand.q))) + '</div>' + steps;
+  bitConfide(ex, 0.35);
   ex.hidden = false;
 };
 $('btnAgain').onclick = () => {
