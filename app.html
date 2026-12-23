@@ -181,6 +181,9 @@
   /* Профили и вход */
   .whoami { margin-left: auto; font-size: 13px; color: #6b675d; font-weight: 700; }
   #btnLogout { margin-left: 8px; padding: 8px 14px; font-size: 13px; }
+  .daystreak { margin-left: 8px; font-size: 13px; font-weight: 800; color: #e05a3a; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+  .daystreak svg { vertical-align: -2px; }
+  body.dark .daystreak { color: #ff8a5c; }
   .overlay { position: fixed; inset: 0; background: rgba(43,42,38,.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; overflow-y: auto; }
   .authcard { background: #fff; border-radius: 22px; padding: 28px; width: min(430px, 94vw); max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 18px 60px rgba(30,30,50,.28); animation: cardin .25s ease; }
   .authcard h2 { margin-bottom: 8px; }
@@ -243,6 +246,9 @@
 
   .refcard { background: #fff; border: 1px solid #e5e0d3; border-radius: 14px; padding: 12px 16px; margin-bottom: 10px; }
   .reff { font-family: Consolas, Menlo, monospace; background: #f4f2ec; border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 15px; white-space: pre-wrap; }
+  .reff sup { font-size: .68em; vertical-align: super; line-height: 0; }
+  .reff sub { font-size: .68em; vertical-align: sub; line-height: 0; }
+  .reff .frac { font-size: .95em; margin: 0 2px; }
   .refd { color: #55524a; font-size: 14px; }
   .refg { font-size: 11px; color: #b98f00; font-weight: 700; margin-left: 8px; }
   #refGrades { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -433,7 +439,7 @@
   @media (prefers-reduced-motion: reduce) { .art { animation: none; } .mascot img { animation: none; } .bitmascot { transition: none; } }
 
 
-  /* ---------- маскот Бит ---------- */
+  /* ---------- маскот Кот Икс ---------- */
   .bitmascot { position: fixed; right: 14px; bottom: 14px; width: 104px; height: 104px; z-index: 60;
     opacity: 0; transform: translateY(14px) scale(.88); transition: opacity .28s ease, transform .28s ease;
     pointer-events: none; border-radius: 26px; overflow: hidden; box-shadow: 0 10px 28px rgba(40,30,10,.28); }
@@ -788,12 +794,21 @@
   @keyframes aurora { 0% { transform:translate(-2%,-1%) scale(1); } 50% { transform:translate(2.5%,2%) scale(1.06); } 100% { transform:translate(-1.5%,2%) scale(1.02); } }
   .topic { transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
   .topic:hover { transform:translateY(-3px); box-shadow:0 12px 26px rgba(43,42,38,.16); }
-  .qcard.qenter { animation:qenter .4s ease; }
-  @keyframes qenter { from { opacity:.3; transform:translateY(12px) scale(.985); } }
+  .qcard.qenter { animation:qenter .42s cubic-bezier(.2,.9,.35,1.18); }
+  @keyframes qenter { from { opacity:.18; transform:translateY(18px) scale(.965); } }
   #stStreak.hot { color:#e05a3a; animation:scorepop .35s ease; }
+  #stStreak.hot2 { font-size:17px; color:#ff6b3d; }
+  .ansok { animation:ansflash .5s ease; border-color:#3f8f72 !important; }
+  @keyframes ansflash { 0% { box-shadow:0 0 0 4px rgba(124,203,63,.38); } 100% { box-shadow:none; } }
+  .ansbad { animation:shakex .34s ease; border-color:#e05a3a !important; }
+  @keyframes shakex { 0%,100% { transform:none; } 20%,60% { transform:translateX(-5px); } 40%,80% { transform:translateX(5px); } }
   #stStreak.hot svg { vertical-align:-2px; }
   #stOk.pop { animation:scorepop .35s ease; }
   @keyframes scorepop { 50% { transform:scale(1.25); } }
+  .btn { transition: transform .14s ease; }
+  .btn:active { transform: translateY(1px) scale(.96); }
+  .btnpop { animation: btnpop .3s cubic-bezier(.3,1.6,.4,1); }
+  @keyframes btnpop { 0% { transform: scale(.9); } 60% { transform: scale(1.05); } 100% { transform: scale(1); } }
   .btn:active, .tool:active { transform:scale(.96); }
   /* зимние штрихи */
   .mascotwrap { position:relative; flex:0 0 auto; }
@@ -1000,7 +1015,7 @@
     <span class="whoami" id="whoami"></span>
     <button class="themebtn nybtn" id="btnNy" type="button" title="Новогоднее оформление">🎄</button>
     <button class="themebtn" id="btnTheme" type="button" title="Переключить тему">🌙</button>
-    <button class="btn btn-ghost" id="btnLogout" hidden>Выйти</button>
+    <button class="btn btn-ghost" id="btnLogout" hidden>Выйти</button><span class="daystreak" id="dayStreak" hidden></span>
     <div class="headart" id="headart" aria-hidden="true"></div>
   </header>
 
@@ -1246,7 +1261,7 @@
       <div class="timer" id="timerWrap" hidden><div id="timerBar"></div></div>
     </div>
     <div class="qcard summary" id="summary" hidden>
-      <div class="mascotrow"><div class="mascotwrap"><div class="mascot"><img id="mascotImg" alt="Бит"></div></div><div class="mbubble" id="mascotSay"></div></div>
+      <div class="mascotrow"><div class="mascotwrap"><div class="mascot"><img id="mascotImg" alt="Кот Икс"></div></div><div class="mbubble" id="mascotSay"></div></div>
       <div class="stars-big" id="sumStars"></div>
       <div class="big" id="sumScore"></div>
       <p id="sumMsg"></p>
@@ -6325,11 +6340,30 @@ function starsSvg(n, size) {
   return out + '</span>';
 }
 function escTxt(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function loadDays() { try { return JSON.parse(localStorage.getItem('mt_days') || '{"n":0,"last":""}'); } catch (e) { return { n: 0, last: '' }; } }
+function bumpDays() {
+  const d = loadDays();
+  const today = new Date().toISOString().slice(0, 10);
+  if (d.last === today) return d.n;
+  const y = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
+  d.n = (d.last === y) ? (d.n || 0) + 1 : 1;
+  d.last = today;
+  try { localStorage.setItem('mt_days', JSON.stringify(d)); } catch (e) {}
+  return d.n;
+}
+function paintDays() {
+  const el = $('dayStreak');
+  if (!el) return;
+  const n = loadDays().n || 0;
+  if (n >= 2) { el.hidden = false; el.innerHTML = ic('flame', 13) + ' ' + n; el.title = 'Дней подряд: ' + n; }
+  else el.hidden = true;
+}
 function paintStreak() {
   const el = $('stStreak');
   if (!el) return;
+  if (streak >= 7) el.classList.add('hot2'); else el.classList.remove('hot2');
   if (streak >= 3) {
-    el.innerHTML = ic('flame', 13) + ' ' + streak;
+    el.innerHTML = ic('flame', streak >= 7 ? 17 : 13) + ' ' + streak;
     el.classList.remove('hot'); void el.offsetWidth; el.classList.add('hot');
   } else {
     el.textContent = streak;
@@ -9124,8 +9158,8 @@ function loadJSON(k, def) { try { return JSON.parse(localStorage.getItem(k) || d
 
 // ---------- профиль ученика ----------
 let user = null;
-function statsKey() { return 'mt_stats__' + user.id; }
-function bestKey() { return 'mt_best__' + user.id; }
+function statsKey() { return 'mt_stats__' + (user && user.id ? user.id : 'anon'); }
+function bestKey() { return 'mt_best__' + (user && user.id ? user.id : 'anon'); }
 function loadBest() { return user ? loadJSON(bestKey(), '{}') : {}; }
 function saveBest(map) { if (user) { try { localStorage.setItem(bestKey(), JSON.stringify(map)); } catch(e) {} } }
 function loadStats() { return user ? loadJSON(statsKey(), '{}') : {}; }
@@ -9654,6 +9688,7 @@ function renderTopics() {
 
 function startSession(t, L) {
   if (!canStartFree()) { showPaywall(); return; }
+  try { bumpDays(); paintDays(); } catch (eD) {}
   topic = t; level = L || 1; isBoss = false; qNum = 0; okCount = 0; streak = 0;
   document.body.classList.remove('bossfight');
   sessionLog = [];
@@ -9725,12 +9760,16 @@ function nextQuestion() {
     const t = P(window.bossPool);
     const lv = effLvl(t, R(1,2));
     curTid = t.id;
-    for (let i = 0; i < 40; i++) { cur = t.gen(lv); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
+    for (let i = 0; i < 40; i++) { try { cur = t.gen(lv); } catch (eG) { cur = null; } if (cur && cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
+    if (!cur || !cur.q) { for (let i = 0; i < 3; i++) { try { cur = t.gen(lv); } catch (eG) { cur = null; } if (cur && cur.q) break; } }
+    if (!cur || !cur.q) throw new Error('gen-failed');
     $('qtag').hidden = false;
     $('qtag').textContent = 'Тема: ' + (t.g === 10 ? 'ОГЭ · ' : '') + t.n + ' · Уровень: ' + LVL[lv-1];
   } else {
     curTid = topic.id;
-    for (let i = 0; i < 40; i++) { cur = topic.gen(effLvl(topic, level)); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
+    for (let i = 0; i < 40; i++) { try { cur = topic.gen(effLvl(topic, level)); } catch (eG) { cur = null; } if (cur && cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
+    if (!cur || !cur.q) { for (let i = 0; i < 3; i++) { try { cur = topic.gen(effLvl(topic, level)); } catch (eG) { cur = null; } if (cur && cur.q) break; } }
+    if (!cur || !cur.q) throw new Error('gen-failed');
     $('qtag').hidden = true;
   }
   locked = false;
@@ -9772,6 +9811,7 @@ function nextQuestion() {
   if (usedQ.indexOf(cur.q) < 0) usedQ.push(cur.q);
   $('answer').value = '';
   $('answer').disabled = false;
+  try { $('answer').classList.remove('ansok', 'ansbad'); } catch (eA2) {}
   const fracHint = (typeof cur.a === 'string' && cur.a.indexOf('/') >= 0) || cur.q.indexOf('(ответ') >= 0;
   $('anshint').hidden = !fracHint;
   if (fracHint) $('anshint').textContent = (typeof cur.a === 'string' && fracDec(cur.a) !== null)
@@ -9824,14 +9864,16 @@ function showSolution() {
 function showNext() {
   $('btnCheck').hidden = true; $('btnSkip').hidden = true; $('btnNext').hidden = false;
   $('answer').disabled = true;
+  try { const bn = $('btnNext'); bn.classList.remove('btnpop'); void bn.offsetWidth; bn.classList.add('btnpop'); } catch (e) {}
   $('btnNext').focus();
 }
 
 function finish() {
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
-  if (window.TrainerSync && !isBoss && user.id !== 'guest') { try { TrainerSync.setGroup(user.syncCode || localStorage.getItem('mtSyncCode') || 'SOLO'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g, details: sessionLog.slice(0, 10) }); } catch (e) {} }
-  if (user.id === 'guest') markTrialDone();
+  const _u = user || {};
+  if (window.TrainerSync && !isBoss && _u.id !== 'guest') { try { TrainerSync.setGroup(_u.syncCode || localStorage.getItem('mtSyncCode') || 'SOLO'); TrainerSync.pushResult({ topicId: topic.id, topicName: topic.n, level: level, ok: okCount, total: 10, grade: topic.g, details: sessionLog.slice(0, 10) }); } catch (e) {} }
+  if (_u.id === 'guest') markTrialDone();
   if (!isBoss) {
     const best = loadBest();
     const key = topic.id + '__L' + level;
@@ -9879,17 +9921,20 @@ function finish() {
 }
 
 function submit(userAnswer) {
-  if (locked || !cur) return;
+  if (locked) return;
+  if (!cur) { try { nextQuestion(); } catch (e) {} return; }
   if (!String(userAnswer).trim()) return;
   locked = true;
   stopTimer();
+  try {
   const ok = cur.check ? cur.check(userAnswer) : ansEqual(cur.a, userAnswer);
   try { sessionLog.push({ q: ruDec(String(cur.q || '')).slice(0,200), a: ruDec(String(cur.a || '')).slice(0,120), ans: String(userAnswer).slice(0,60), ok: !!ok }); } catch (e) {}
   markDot(qNum-1, ok);
   record(curTid, ok);
+  try { const ael = $('answer'); if (ael) { ael.classList.remove('ansok', 'ansbad'); void ael.offsetWidth; ael.classList.add(ok ? 'ansok' : 'ansbad'); } } catch (eA) {}
   if (ok) {
     okCount++; streak++;
-  if (streak === 10) awardBadge('streak10');;
+  if (streak === 10) { awardBadge('streak10'); try { bitShow('fire', 2400); fxBurst(window.innerWidth/2, Math.max(90, window.innerHeight/3), 26); } catch (eFB) {} }
     $('feedback').className = 'feedback ok';
     $('feedback').innerHTML = 'Верно! ' + ic('burst', 18);
   } else {
@@ -9910,6 +9955,7 @@ function submit(userAnswer) {
     }
   }
   if (ok) sndOk(); else sndBad();
+  try { if (navigator.vibrate) navigator.vibrate(ok ? 14 : [28, 40, 28]); } catch (eV) {}
   const fm = document.createElement('span');
   fm.className = 'floatmark ' + (ok ? 'plus' : 'minus');
   fm.innerHTML = ok ? ic('plus', 20) : ic('cross', 20);
@@ -9923,6 +9969,9 @@ function submit(userAnswer) {
     qcard.classList.add(ok ? 'pulse-ok' : 'pulse-bad');
   }
   if (qNum >= 10) $('btnNext').textContent = 'Итоги';
+  } catch (eFail) {
+    try { $('feedback').className = 'feedback'; $('feedback').textContent = 'Не получилось проверить ответ — нажми «Дальше».'; } catch (e2) {}
+  }
   showNext();
 }
 
@@ -10017,7 +10066,7 @@ function bumpDaily(ok) {
   if (hit) fxBurst(Math.round(window.innerWidth / 2) || 300, Math.round(window.innerHeight / 3) || 150, 90);
   updateGoalRing();
   try { tamaTick(ok); } catch (e) {}
-  try { bitShow(ok ? "happy" : "reset", ok ? 1900 : 2700); } catch (eBit) {}
+  try { bitShow(ok ? "happy" : "sad", ok ? 1900 : 2700); } catch (eBit) {}
 }
 
 // ---------- тамагочи-питомец ----------
@@ -10145,7 +10194,7 @@ function tamaInit() { try { tamaWake(); tamaRender(); } catch (e) {} }
 function bitShow(mode, ms) {
   const b = $("bitMascot"); if (!b) return;
   const img = $("bitImg");
-  if (img) img.src = "/bit-" + (mode || "happy") + ".webp";
+  if (img) img.src = "/cat-" + (mode || "happy") + ".webp";
   try { bitPlace(); } catch (ePos) {}
   b.classList.add("show");
   clearTimeout(b._t);
@@ -10286,7 +10335,12 @@ function beep(freq, dur, delay, type, vol) {
     o.start(t0); o.stop(t0 + (dur || 0.15) + 0.05);
   } catch (e) {}
 }
-function sndOk() { beep(660, 0.10, 0); beep(880, 0.16, 0.09); }
+function sndOk() {
+  const base = 620 + Math.min(streak, 8) * 26;
+  beep(base, 0.09, 0);
+  beep(base * 1.25, 0.14, 0.085);
+  if (streak >= 7) beep(base * 1.5, 0.18, 0.17);
+}
 function sndBad() { beep(196, 0.20, 0, 'sawtooth', 0.06); }
 function sndWin() { beep(523, 0.14, 0); beep(659, 0.14, 0.13); beep(784, 0.14, 0.26); beep(1046, 0.32, 0.39); }
 function setSndBtn() {
@@ -10313,8 +10367,8 @@ function autoChoices(cur, tp) {
 }
 
 // ---------- маскот и конфетти ----------
-const MASCOT_OK = '/bit-happy.webp';
-const MASCOT_AWW = '/bit-sad.webp';
+const MASCOT_OK = '/cat-happy.webp';
+const MASCOT_AWW = '/cat-sad.webp';
 const MASCOT_SAY = {
   3: ['Блестяще! Это высший пилотаж. Готовься к боссу!','Пять с плюсом! Кирилл Алексеевич гордится тобой.','Настоящий математик! Так держать!'],
   2: ['Отличная работа! Ещё чуть-чуть до идеала.','Молодец! Совсем чуть-чуть до трёх звёзд.','Здорово! Вторая звезда в кармане.'],
@@ -10323,7 +10377,7 @@ const MASCOT_SAY = {
 };
 const BIT_CONFIDE = [
   'Ой, я вот тоже так сначала считал — потом перепроверил и исправился. Ничего страшного!',
-  'У счётчиков тоже не всё выходит с первого раза. Зато разобрались — уже навсегда!',
+  'У меня тоже не всё выходит с первого раза. Зато разобрались — уже навсегда!',
   'Я поначалу спешил и ошибся ровно здесь. Давай не спешить — и всё получится.',
   'Вчера я перепутал плюс и минус. Поправился — и ты поправишься!',
   'Ошибаться — нормально. Я ошибаюсь, ты ошибаешься, а потом мы оба становимся сильнее!'
@@ -10332,7 +10386,7 @@ function bitConfide(box, prob) {
   if (!box || Math.random() >= (prob || 0.35)) return;
   const say = document.createElement('div');
   say.className = 'bitsay';
-  say.innerHTML = '<img src="/bit-reset.webp" alt="" width="30" height="30">' + escTxt(P(BIT_CONFIDE));
+  say.innerHTML = '<img src="/cat-happy.webp" alt="" width="30" height="30">' + escTxt(P(BIT_CONFIDE));
   box.prepend(say);
 }
 function showMascot(stars, isBoss) {
@@ -10500,8 +10554,8 @@ const FORMULAS = [
   { g:3, t:'Единицы времени', f:'1 ч = 60 мин,  1 мин = 60 с', d:'В часе 60 минут, а не 100 — это частая ловушка.' },
   { g:3, t:'Порядок действий со скобками', f:'(10 − 4) × 3 = 6 × 3 = 18', d:'Сначала скобки, потом остальное — иначе ответ другой.' },
   // 4 класс
-  { g:4, t:'Дробь от числа', f:'(a/b) от N = N × a : b', d:'Чтобы найти дробь от числа, умножь на неё: 2/5 от 30 = 30 × 2 : 5 = 12.' },
-  { g:4, t:'Число по его дроби', f:'N = часть : (a/b)', d:'Если известна часть, а нужно целое — делим. Часть меньше целого.' },
+  { g:4, t:'Дробь от числа', f:'a/b от N = N × a : b', d:'Чтобы найти дробь от числа, умножь на неё: 2/5 от 30 = 30 × 2 : 5 = 12.' },
+  { g:4, t:'Число по его дроби', f:'N = часть : a/b', d:'Если известна часть, а нужно целое — делим. Часть меньше целого.' },
   { g:4, t:'Путь, скорость, время', f:'S = v × t', d:'Закрой пальцем искомое в треугольнике S/v/t — увидишь формулу: v = S:t, t = S:v.' },
   { g:4, t:'Движение навстречу', f:'v сближения = v₁ + v₂', d:'Навстречу — скорости складываются: каждый час расстояние уменьшается на сумму.' },
   { g:4, t:'Умножение на двузначное', f:'34 × 12 = 34 × 10 + 34 × 2', d:'Разбей второй множитель на десятки и единицы и сложи результаты.' },
@@ -10510,7 +10564,7 @@ const FORMULAS = [
   // 5 класс
   { g:5, t:'Дроби с общим знаменателем', f:'a/c + b/c = (a + b)/c', d:'Складываются только числители, знаменатель остаётся прежним.' },
   { g:5, t:'Общий знаменатель', f:'1/4 + 1/6 = 3/12 + 2/12 = 5/12', d:'Найди НОК знаменателей (12) и приведи обе дроби к нему.' },
-  { g:5, t:'Умножение дробей', f:'(a/b) × (c/d) = (a×c)/(b×d)', d:'Числитель на числитель, знаменатель на знаменатель. Общий знаменатель не нужен!' },
+  { g:5, t:'Умножение дробей', f:'a/b × c/d = a·c/b·d', d:'Числитель на числитель, знаменатель на знаменатель. Общий знаменатель не нужен!' },
   { g:5, t:'Десятичные: сложение', f:'запятая под запятой', d:'Записывай разряд под разрядом, запятая — строго под запятой.' },
   { g:5, t:'Умножение десятичных дробей', f:'0,3 × 0,2 = 0,06', d:'Умножь как целые числа, а потом отдели столько знаков, сколько было у обоих вместе.' },
   { g:5, t:'Проценты', f:'p% от N = N × p : 100', d:'Процент — это сотая часть. 25% = четверть, 50% = половина, 10% — перенести запятую.' },
@@ -10523,7 +10577,7 @@ const FORMULAS = [
   { g:6, t:'Масштаб', f:'1 : 1000 → 1 см = 1000 см = 10 м', d:'Во сколько раз меньше реального. Умножай длину отрезка на второе число.' },
   { g:6, t:'Масштаб: именованный', f:'1 : 100 000 → в 1 см 1 км;  1 : 500 → в 1 см 5 м', d:'Раздели второе число на 100 — узнаешь, сколько метров в 1 см карты; на 100 000 — сколько километров.' },
   { g:6, t:'Масштаб: найти', f:'5 см карты = 500 м реала → 1 : 10 000', d:'Реальное расстояние переведи в см и раздели на длину отрезка на карте — получишь второе число масштаба.' },
-  { g:6, t:'Округление', f:'5 и больше — вверх,  до 4 — вниз', d:'Смотри на цифру сразу после нужного разряда: 0,49 ≈ 0,5; 0,44 ≈ 0,4.' },
+  { g:6, t:'Округление', f:'5 и больше — вверх, 4 и меньше — вниз', d:'Смотри на цифру сразу после нужного разряда: 0,49 ≈ 0,5; 0,44 ≈ 0,4.' },
   { g:6, t:'Движение по реке', f:'по течению: v + u;  против: v − u', d:'Течение помогает (прибавь) или мешает (вычти). u — скорость течения.' },
   { g:6, t:'Деление в отношении', f:'a : b → всего a + b частей', d:'Найди одну часть (раздели целое на a+b), потом умножь на нужное число частей.' },
   { g:6, t:'Координаты точки', f:'A(x; y): x — по горизонтали, y — по вертикали', d:'Сначала «шаг вправо-влево», потом «шаг вверх-вниз» — как в лифте и коридоре.' },
@@ -10533,7 +10587,7 @@ const FORMULAS = [
   { g:7, t:'Разность квадратов', f:'a² − b² = (a − b)(a + b)', d:'Устный трюк: 87² − 86² = (87−86)(87+86) = 173. Никаких столбиков!' },
   { g:7, t:'Линейное уравнение', f:'ax = b  →  x = b : a', d:'Всё с x — влево, числа — вправо; при переносе меняется знак.' },
   { g:7, t:'Раскрытие скобок', f:'a − (b + c) = a − b − c', d:'Минус перед скобкой меняет ВСЕ знаки внутри — главная ловушка 7 класса.' },
-  { g:7, t:'Деление на дробь', f:'x : (a/b) = x × (b/a)', d:'Делить на дробь — значит умножать на перевёрнутую.' },
+  { g:7, t:'Деление на дробь', f:'x : a/b = x × b/a', d:'Делить на дробь — значит умножать на перевёрнутую.' },
   { g:7, t:'Движение вдогонку', f:'v сближения = v₁ − v₂', d:'Догоняет — вычитаем: за час расстояние сокращается на разность скоростей.' },
   // 8 класс
   { g:8, t:'Квадратное уравнение', f:'ax² + bx + c = 0;  D = b² − 4ac', d:'D < 0 — корней нет; D = 0 — один; D > 0 — два корня.' },
@@ -10552,15 +10606,14 @@ const FORMULAS = [
   { g:9, t:'Средняя скорость', f:'v ср = весь путь : всё время', d:'Не среднее скоростей! Считай общий путь и общее время.' },
   { g:9, t:'Задачи на смеси', f:'масса × доля = чистое вещество', d:'Составь таблицу «до» и «после»: чистое вещество сохраняется, масса меняется.' },
   { g:9, t:'Остатки и деление', f:'a = b·q + r,  где 0 ≤ r < b', d:'Любое число раскладывается на делитель, частное и остаток — половина олимпиадных задач строится на этом.' },
-  { g:9, t:'Оптимизация', f:'максимум суммы при постоянном периметре — квадрат', d:'При заданной сумме произведение максимально, когда числа равны.' },
+  { g:9, t:'Оптимизация', f:'наибольшая площадь при постоянном периметре — у квадрата', d:'При заданной сумме произведение максимально, когда числа равны.' },
 // ===== Карточки словарика для четвёртой партии (вставляются в FORMULAS) =====
   { g:1, t:'Счёт десятками', f:'40 + 50 = 90', d:'Десятки складываются как единицы: 4 дес. + 5 дес. = 9 дес. = 90.' },
   { g:1, t:'Сумма трёх чисел', f:'7 + 8 + 3 = (7 + 3) + 8 = 18', d:'Ищи удобные пары — обычно те, что дают 10.' },
   { g:2, t:'Чётные и нечётные числа', f:'чётное оканчивается на 0, 2, 4, 6, 8', d:'Последняя цифра решает всё: чётная цифра — чётное число. Сумма двух нечётных всегда чётная.' },
   { g:2, t:'Таблица ×2 и ×3', f:'2 × a = a + a;  3 × a = a + a + a', d:'Если забыл — сложи число само с собой нужное число раз.' },
   { g:3, t:'Площадь прямоугольника', f:'S = a × b', d:'Умножаем длину на ширину. Не путай с периметром — тот складывает стороны!' },
-  { g:3, t:'Умножение на 10 и 100', f:'34 × 10 = 340,  34 × 100 = 3400', d:'Просто допиши нули справа — столько, сколько нулей в множителе.' },
-  { g:2, t:'Умножение на 10 и 100', f:'34 × 10 = 340,  34 × 100 = 3400', d:'Просто допиши нули справа — столько, сколько нулей в множителе.' },
+  { g:3, t:'Умножение на 10 и 100', f:'34 × 10 = 340,  34 × 100 = 3400', d:'Просто допиши нули справа — столько, сколько нулей в множителе.' },,
   { g:4, t:'Площадь и стороны', f:'a = S : b', d:'Зная площадь и одну сторону, находим вторую делением.' },
   { g:4, t:'Округление вверх в задачах', f:'остаток > 0 → нужен ещё один', d:'75 : 30 = 2 (ост. 15) — значит нужно 3 автобуса, а не 2. Людей и рейсов всегда округляем вверх!' },
   { g:5, t:'Целое минус дробь', f:'1 − 3/8 = 8/8 − 3/8 = 5/8', d:'Представь единицу как дробь с тем же знаменателем — и вычитай числители.' },
@@ -10580,8 +10633,7 @@ const FORMULAS = [
   {g:2, t:'Ряды и группы', f:'рядов × в ряду = всего', d:'Умножение считает группы одинакового размера.'},
   {g:3, t:'Килограммы и граммы', f:'1 кг = 1000 г', d:'Целые килограммы умножай на 1000 и прибавляй граммы.'},
   {g:3, t:'Умножение суммы на число', f:'(3 + 5) × 4 = 3 × 4 + 5 × 4 = 32', d:'Можно умножить каждое слагаемое отдельно и сложить результаты.'},
-  {g:2, t:'Умножение суммы на число', f:'(3 + 5) × 4 = 3 × 4 + 5 × 4 = 32', d:'Можно умножить каждое слагаемое отдельно и сложить результаты.'},
-  {g:4, t:'Движение с остановкой', f:'путь = v₁ × t₁ + v₂ × t₂', d:'Считай отрезки по отдельности и складывай. Стоянка не добавляет пути!'},
+    {g:4, t:'Движение с остановкой', f:'путь = v₁ × t₁ + v₂ × t₂', d:'Считай отрезки по отдельности и складывай. Стоянка не добавляет пути!'},
   {g:4, t:'Разряды больших чисел', f:'4735 → 4 тыс. 7 сот. 3 дес. 5 ед.', d:'Разряды идут справа налево: единицы, десятки, сотни, тысячи.'},
   {g:5, t:'Округление десятичных дробей', f:'3,147 ≈ 3,15 (до сотых)', d:'Смотри на следующую цифру: 5 и больше — округляем вверх.'},
   {g:6, t:'Округление: до нужного разряда', f:'2,978 ≈ 2,98 (до сотых)', d:'Смотри на следующую цифру: 5 и больше — вверх. В жизненных задачах покупаем с избытком.'},
@@ -10597,7 +10649,7 @@ const FORMULAS = [
   {g:9, t:'Модуль в уравнениях', f:'|x − a| = b → x = a ± b', d:'Модуль снимает знак — корней два: a + b и a − b.'},
   {g:9, t:'Задача на систему (покупки)', f:'пусть тетрадь x, ручка x + d', d:'Обозначь меньшее за x — и составь уравнение из стоимости всей покупки.'},
 {g:1, t:'Счёт группами', f:'групп × в группе = всего', d:'Пары, тройки и т.п. считаются умножением: 4 пары = 4 × 2.'},
-  {g:1, t:'Наименьшее и наибольшее', f:'min / max из списка', d:'Чтобы найти наименьшее, сравнивай числа по очереди.'},
+  {g:1, t:'Наименьшее и наибольшее', f:'min/max из списка', d:'Чтобы найти наименьшее, сравнивай числа по очереди.'},
   {g:1, t:'Дециметры и сантиметры', f:'1 дм = 10 см', d:'Дециметр — это 10 сантиметров: умножай или дели на 10.'},
   {g:2, t:'Половина и четверть', f:'половина = число : 2, четверть = число : 4', d:'Проверка: половина + половина = целое.'},
   {g:2, t:'Метры и сантиметры', f:'1 м = 100 см', d:'2 м 50 см = 250 см: метры × 100 плюс сантиметры.'},
@@ -10624,8 +10676,7 @@ const FORMULAS = [
   {g:2, t:'Половина часа и четверть часа', f:'половина часа = 30 мин, четверть = 15 мин', d:'Час = 2 половины часа = 4 четверти.'},
   {g:3, t:'Месяцы и годы', f:'1 год = 12 месяцев', d:'2 года 3 мес = 27 мес: годы × 12 плюс месяцы.'},
   {g:3, t:'Умножение двузначного на однозначное', f:'23 × 4 = 20 × 4 + 3 × 4 = 92', d:'Разбей двузначное число на десятки и единицы.'},
-  {g:2, t:'Умножение двузначного на однозначное', f:'23 × 4 = 20 × 4 + 3 × 4 = 92', d:'Разбей двузначное число на десятки и единицы.'},
-  {g:4, t:'Рецепт и порции', f:'на 1 порцию = всего : порции', d:'Сначала узнай расход на одну порцию, потом умножь.'},
+    {g:4, t:'Рецепт и порции', f:'на 1 порцию = всего : порции', d:'Сначала узнай расход на одну порцию, потом умножь.'},
   {g:4, t:'Сумма и произведение', f:'x + y = S, x × y = P', d:'Ищи пару чисел подбором — их немного.'},
   {g:5, t:'Скидка', f:'платёж = цена × (100 − скидка) : 100', d:'25% скидки — это четверть цены.'},
   {g:5, t:'Тонны и килограммы', f:'1 т = 1000 кг', d:'2 т 500 кг = 2500 кг: тонны × 1000 плюс килограммы.'},
@@ -10667,7 +10718,6 @@ const FORMULAS = [
 {g:3, t:'Деление суммы на число', f:'(12 + 18) : 6 = 12:6 + 18:6 = 5', d:'Если каждое слагаемое делится — делим по отдельности и складываем.'},
 {g:3, t:'Простые уравнения', f:'x + 7 = 15 → x = 8', d:'Находим неизвестное обратным действием.'},
 {g:4, t:'Округление чисел', f:'472 ≈ 470 (до десятков)', d:'Смотрим на следующий разряд: 5 и больше — округляем вверх.'},
-{g:5, t:'Путь, скорость, время', f:'S = v · t,  t = S : v', d:'Путь = скорость × время; время и скорость находим обратным действием.'},
 {g:6, t:'Умножение смешанных', f:'2 1/2 × 1 1/3 = 5/2 × 4/3 = 10/3', d:'Переводим в неправильные дроби и перемножаем.'},
 {g:7, t:'Одночлены и многочлены', f:'3x(2x + 5) = 6x² + 15x', d:'Умножаем одночлен на каждый член многочлена.'},
 {g:8, t:'Функция y = x²', f:'y(−5) = 25', d:'Квадрат всегда неотрицателен; по y = c находим x = ±√c.'},
@@ -10727,7 +10777,7 @@ const FORMULAS = [
 {g:8, t:'Средняя линия треугольника', f:'средняя линия = половина стороны', d:'Средняя линия соединяет середины сторон и равна половине параллельной стороны.'},
 {g:8, t:'Дерево случайного эксперимента', f:'вероятность пути = произведение по ветвям', d:'На каждом шаге умножай вероятности ветвей. Сумма вероятностей всех путей равна 1.'},
 {g:9, t:'Круг, дуга и сектор', f:'сектор с углом α° — доля α/360 круга', d:'Длина дуги и площадь сектора — такая же доля окружности и круга.'},
-{g:9, t:'Теорема синусов и косинусов', f:'a/sin α = 2R; c² = a² + b² − 2ab·cos γ', d:'cos 60° = 0,5 и sin 30° = 0,5 — самые удобные значения для вычислений.'},
+{g:9, t:'Теорема синусов и косинусов', f:'a/(sin α) = 2R; c² = a² + b² − 2ab·cos γ', d:'cos 60° = 0,5 и sin 30° = 0,5 — самые удобные значения для вычислений.'},
 {g:9, t:'Геометрическая вероятность', f:'P = подходящая мера : вся мера', d:'Вероятность — отношение длины или площади части ко всей фигуре.'},
 {g:9, t:'Испытания до первого успеха', f:'P(первый успех на k-м) = p·(1 − p)ᵏ⁻¹', d:'Сначала должны быть неудачи, потом успех.'},
 {g:9, t:'Математическое ожидание', f:'E = p₁·x₁ + p₂·x₂ + …', d:'Умножь каждое значение на его вероятность и сложи — это среднее в длинной серии.'},
@@ -11021,6 +11071,27 @@ function startFromRef(tid, L) {
   startSession(t, L);
 }
 
+function refNice(s) {
+  s = String(s);
+  s = s.replace(/([0-9a-zA-Zа-яА-Я.,·₀-₉ₙα]+)\/([0-9a-zA-Zа-яА-Я.,·₀-₉ₙα]+)/g, (m, a, b) => /^(sin|cos|tan|ctg)$/.test(b) ? m : fracHtml(a, b));
+  const SUP = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−','ⁿ':'n'};
+  const SUB = {'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₙ':'n'};
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (SUP[c] !== undefined) {
+      let t = '';
+      while (i < s.length && SUP[s[i]] !== undefined) { t += SUP[s[i]]; i++; }
+      out += '<sup>' + t + '</sup>'; i--;
+    } else if (SUB[c] !== undefined) {
+      let t = '';
+      while (i < s.length && SUB[s[i]] !== undefined) { t += SUB[s[i]]; i++; }
+      out += '<sub>' + t + '</sub>'; i--;
+    } else out += c;
+  }
+  return out;
+}
+
 function renderRefTop() {
   const el = $('refTop');
   if (!el) return;
@@ -11045,7 +11116,7 @@ function renderRef() {
   FORMULAS.filter(f => !refGrade || f.g === refGrade).forEach(f => {
     const d = document.createElement('div');
     d.className = 'refcard';
-    d.innerHTML = `<div class="tname">${f.t}<span class="refg">${f.g} кл.</span></div><div class="reff">${f.f}</div><div class="refd">${f.d}</div>`;
+    d.innerHTML = `<div class="tname">${f.t}<span class="refg">${f.g} кл.</span></div><div class="reff">${refNice(f.f)}</div><div class="refd">${refNice(f.d)}</div>`;
     const m = REF_MAP[f.t];
     if (m && TOPICS.some(t => t.id === m[0])) {
       const btn = document.createElement('button');
@@ -11080,12 +11151,23 @@ $('answer').addEventListener('keydown', e => {
   }
 });
 $('btnNext').onclick = () => {
-  if (qNum >= 10) { finish(); return; }
-  nextQuestion();
+  if (qNum >= 10) {
+    try { finish(); } catch (e) {
+      try { $('qcard').hidden = true; $('summary').hidden = false; } catch (e2) {}
+    }
+    return;
+  }
+  try { nextQuestion(); } catch (e) {
+    locked = false;
+    try { nextQuestion(); } catch (e2) {
+      try { $('feedback').className = 'feedback bad'; $('feedback').textContent = 'Загрузка вопроса не удалась — нажми «Дальше» ещё раз.'; } catch (e3) {}
+    }
+  }
 };
 $('btnSkip').onclick = () => {
   if (locked) return;
   locked = true; stopTimer();
+  try {
   streak = 0; markDot(qNum-1, false); record(curTid, false);
   try { sessionLog.push({ q: ruDec(String(cur.q || '')).slice(0,200), a: ruDec(String(cur.a || '')).slice(0,120), ans: '—', ok: false }); } catch (e) {}
   $('feedback').className = 'feedback bad';
@@ -11093,6 +11175,9 @@ $('btnSkip').onclick = () => {
   showSolution();
   paintStreak();
   if (qNum >= 10) $('btnNext').textContent = 'Итоги';
+  } catch (eFail) {
+    try { $('feedback').className = 'feedback'; $('feedback').textContent = 'Не получилось показать разбор — нажми «Дальше».'; } catch (e2) {}
+  }
   showNext();
 };
 $('btnHint').onclick = () => {
@@ -11176,6 +11261,6 @@ window.addEventListener('error', e => {
     <span class="bico" id="badgeIcon"></span>
     <div><div class="bname" id="badgeName"></div><div class="bdesc" id="badgeDesc"></div></div>
   </div>
-<div id="bitMascot" class="bitmascot" aria-hidden="true"><img id="bitImg" src="/bit-happy.webp" alt="" width="104" height="104"></div>
+<div id="bitMascot" class="bitmascot" aria-hidden="true"><img id="bitImg" src="/cat-happy.webp" alt="" width="104" height="104"></div>
 </body>
 </html>
