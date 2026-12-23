@@ -979,7 +979,7 @@
     <span class="whoami" id="whoami"></span>
     <button class="themebtn nybtn" id="btnNy" type="button" title="Новогоднее оформление">🎄</button>
     <button class="themebtn" id="btnTheme" type="button" title="Переключить тему">🌙</button>
-    <button class="btn btn-ghost" id="btnLogout" hidden>Сменить ученика</button>
+    <button class="btn btn-ghost" id="btnLogout" hidden>Выйти</button>
     <div class="headart" id="headart" aria-hidden="true"></div>
   </header>
 
@@ -1005,6 +1005,7 @@
         </div>
       </div>
       <div class="authcol">
+        <button class="btn btn-ghost" id="btnShowLogin" hidden>Войти под сохранённым учеником</button>
         <button class="btn btn-ghost" id="btnGuest">Продолжить без регистрации</button>
       </div>
     </div>
@@ -8328,6 +8329,7 @@ function showAuth(sec) {
   ['authWelcome','authRegister','authLogin','authEnter','authEnterGroup','authEnterSolo','authCoded'].forEach(id => $(id).hidden = id !== sec);
   $('auth').hidden = false;
   if (sec === 'authWelcome') { updateGreet(); greetFx(); }
+  try { const sl = $('btnShowLogin'); if (sl) sl.hidden = !(loadUsers().length); } catch (eSL) {}
   if (sec === 'authLogin') {
     refreshLoginList();
     $('loginPin').value = '';
@@ -8397,6 +8399,7 @@ $('btnShowRegister').onclick = () => { resetReg('grp'); showAuth('authRegister')
 $('btnShowRegisterSolo').onclick = () => { resetReg('solo'); showAuth('authRegister'); };
 $('btnShowEnterGroup').onclick = () => showAuth('authEnterGroup');
 $('btnShowEnterSolo').onclick = () => showAuth('authEnterSolo');
+$('btnShowLogin').onclick = function () { try { if (loadUsers().length) showAuth('authLogin'); } catch (eBL) {} };
 $('btnGuest').onclick = () => enterAs({ id:'guest', name:'Гость', grade:grade });
 $('btnGuest2').onclick = () => enterAs({ id:'guest', name:'Гость', grade:grade });
 $('btnToRegister').onclick = () => { resetReg('grp'); showAuth('authRegister'); };
@@ -8597,6 +8600,7 @@ $('btnEnterSolo').onclick = async () => {
         d && d.error === 'pin_locked' ? 'Слишком много попыток — подождите 5 минут.' :
         d && d.error === 'dup_email' ? 'На эту почту найдено несколько профилей — войдите по личному коду.' :
         d && d.error === 'bad_input' ? 'Сервер ещё обновляется — попробуйте через минуту.' :
+        d && d.error === 'device_limit' ? 'С этой подпиской уже работают с 3 устройств. Откройте «Моя статистика» → «Подписка и устройства» и отвяжите лишнее.' :
         'Сервис недоступен. Попробуйте позже.';
       return;
     }
@@ -8662,7 +8666,7 @@ $('btnLogout').onclick = () => {
   $('teacherPanel').hidden = true;
   $('refPanel').hidden = true;
   $('play').hidden = true;
-  showAuth(loadUsers().length ? 'authLogin' : 'authWelcome');
+  showAuth('authWelcome');
 };
 
 function record(tid, ok) {
@@ -10235,7 +10239,7 @@ $('btnNextLvl').onclick = () => { $('qcard').hidden = false; startSession(topic,
 
 renderGrades();
 renderTopics();
-showAuth(loadUsers().length ? 'authLogin' : 'authWelcome');
+showAuth('authWelcome');
 applyStartMode();
 
 window.addEventListener('error', e => {
