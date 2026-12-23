@@ -2734,7 +2734,17 @@ const TOPICS = [
 {id:'geo9',n:'Геометрическая вероятность',g:9,gen:L=>gGeo9(L)},
 {id:'first9',n:'Испытания до первого успеха',g:9,gen:L=>gFirst9(L)},
 {id:'mexp9',n:'Математическое ожидание',g:9,gen:L=>gMExp9(L)},
-{id:'hyper9',n:'Функция y = k/x',g:9,gen:L=>gHyper9(L)}
+{id:'hyper9',n:'Функция y = k/x',g:9,gen:L=>gHyper9(L)},
+{id:'oge6',n:'№6 · Вычисления',g:10,p:1,gen:gOge6},
+{id:'oge7',n:'№7 · Сравнение чисел',g:10,p:1,gen:gOge7},
+{id:'oge8',n:'№8 · Алгебраические выражения',g:10,p:1,gen:gOge8},
+{id:'oge9',n:'№9 · Уравнения',g:10,p:1,gen:gOge9},
+{id:'oge10',n:'№10 · Вероятность',g:10,p:3,gen:gOge10},
+{id:'oge11',n:'№11 · Графики',g:10,p:3,gen:gOge11},
+{id:'oge12',n:'№12 · Формулы',g:10,p:1,gen:gOge12},
+{id:'oge14',n:'№14 · Прогрессии',g:10,p:1,gen:gOge14},
+{id:'oge15',n:'№15 · Треугольники',g:10,p:2,gen:gOge15},
+{id:'oge19',n:'№19 · Высказывания',g:10,p:4,gen:gOge19}
 ];
 
 const QMAP = {
@@ -8379,6 +8389,419 @@ function gRoundDec6(L) {
     sol: `Наименьшее: ${shown} − 0,005 = ${low}.` };
 }
 
+// ==================== РАЗДЕЛ ОГЭ ====================
+function ogHalf(x) { return strFrac([Math.round(x * 2), 2]); }
+function ogBr(t) { return String(t).split('\n').join('<br>'); }
+function ogMix(d) { let n = R(1, d - 1); while (gcd(n, d) !== 1) n = R(1, d - 1); return [n, d]; }
+function ogOk(f, maxDen) { return f[1] <= maxDen; }
+
+function gOge6(L) {
+  for (let att = 0; att < 80; att++) {
+    if (L === 1) {
+      const form = R(1, 3);
+      let V, expr, steps;
+      if (form === 1) {
+        const a = ratN(R(1, 49), 10), b = ratN(R(1, 49), 10), c = R(2, 9);
+        const p = rmul(b, [c, 1]);
+        V = radd(a, p);
+        expr = decStr(a) + ' + ' + decStr(b) + ' · ' + c;
+        steps = ['1) ' + decStr(b) + ' · ' + c + ' = ' + strFrac(p), '2) ' + decStr(a) + ' + ' + strFrac(p) + ' = ' + strFrac(V)];
+      } else if (form === 2) {
+        let a = ratN(R(1, 49), 10), b = ratN(R(1, 49), 10);
+        if (a[0] / a[1] <= b[0] / b[1]) { const t = a; a = b; b = t; }
+        const c = R(2, 9);
+        const d = rsub(a, b);
+        V = rmul(d, [c, 1]);
+        expr = '(' + decStr(a) + ' − ' + decStr(b) + ') · ' + c;
+        steps = ['1) ' + decStr(a) + ' − ' + decStr(b) + ' = ' + strFrac(d), '2) ' + strFrac(d) + ' · ' + c + ' = ' + strFrac(V)];
+      } else {
+        const b = P([2, 3, 4, 5, 6, 8, 10, 12]), d = P([2, 3, 4, 5, 6, 8, 10, 12]);
+        const A = ogMix(b), C = ogMix(d);
+        if (A[0] / A[1] === C[0] / C[1]) continue;
+        V = radd(A, C);
+        const ld = b * d / gcd(b, d);
+        const s1 = A[0] * (ld / b), s2 = C[0] * (ld / d);
+        expr = strFrac(A) + ' + ' + strFrac(C);
+        steps = ['1) Общий знаменатель ' + ld + ':  ' + strFrac(A) + ' = ' + s1 + '/' + ld + ';  ' + strFrac(C) + ' = ' + s2 + '/' + ld, '2) ' + s1 + '/' + ld + ' + ' + s2 + '/' + ld + ' = ' + (s1 + s2) + '/' + ld + (strFrac(V) !== (s1 + s2) + '/' + ld ? ' = ' + strFrac(V) : '')];
+      }
+      return { q: 'Найдите значение выражения ' + expr + '.', a: strFrac(V), hint: 'Порядок действий: сначала умножение и деление, потом сложение и вычитание.', sol: steps.join('\n') };
+    }
+    if (L === 2) {
+      const b = P([2, 3, 4, 5, 6, 8, 10, 12]), d = P([2, 3, 4, 5, 6, 8, 10, 12]);
+      const A = ogMix(b), C = ogMix(d);
+      if (A[0] / A[1] === C[0] / C[1]) continue;
+      if (R(1, 2) === 1) {
+        const e = R(2, 6);
+        const S = radd(A, C);
+        const V = rmul(S, [e, 1]);
+        if (V[1] > 60) continue;
+        return { q: 'Найдите значение выражения (' + strFrac(A) + ' + ' + strFrac(C) + ') · ' + e + '.', a: strFrac(V), hint: 'Сначала сложи дроби, приведя к общему знаменателю, затем умножь.', sol: '1) ' + strFrac(A) + ' + ' + strFrac(C) + ' = ' + strFrac(S) + '\n2) ' + strFrac(S) + ' · ' + e + ' = ' + strFrac(V) };
+      }
+      const V = rdiv(A, C);
+      if (V[1] > 60) continue;
+      return { q: 'Найдите значение выражения ' + strFrac(A) + ' : ' + strFrac(C) + '.', a: strFrac(V), hint: 'Деление на дробь — умножение на перевёрнутую: a/b : c/d = a/b · d/c.', sol: '1) ' + strFrac(A) + ' · ' + C[1] + '/' + C[0] + ' = ' + strFrac(V) };
+    }
+    const b = P([2, 3, 4, 5, 6, 8, 10, 12]), d = P([2, 3, 4, 5, 6, 8, 10, 12]), f = P([2, 3, 4, 5, 6, 8, 10, 12]);
+    const A = ogMix(b), C = ogMix(d), F = ogMix(f);
+    if (A[0] / A[1] === C[0] / C[1]) continue;
+    if (A[0] / A[1] <= C[0] / C[1]) continue;
+    const S = rsub(A, C);
+    const V = rdiv(S, F);
+    if (V[1] > 24) continue;
+    return { q: 'Найдите значение выражения (' + strFrac(A) + ' − ' + strFrac(C) + ') : ' + strFrac(F) + '.', a: strFrac(V), hint: 'Сначала разность в скобках, затем деление на дробь — умножение на перевёрнутую.', sol: '1) ' + strFrac(A) + ' − ' + strFrac(C) + ' = ' + strFrac(S) + '\n2) ' + strFrac(S) + ' : ' + strFrac(F) + ' = ' + strFrac(V) };
+  }
+  return { q: 'Найдите значение выражения 0,5 + 0,5 · 3.', a: '2', hint: 'Сначала умножение.', sol: '0,5 · 3 = 1,5\n0,5 + 1,5 = 2' };
+}
+
+function gOge7(L) {
+  for (let att = 0; att < 60; att++) {
+    if (L === 1) {
+      const a = ratN(R(101, 999), 10), b = ratN(R(101, 999), 10);
+      if (a[0] / a[1] === b[0] / b[1]) continue;
+      const f1 = strFrac(a), f2 = strFrac(b);
+      const v1 = a[0] / a[1], v2 = b[0] / b[1];
+      const ans = v1 > v2 ? 1 : 2;
+      return { q: 'Какое из чисел больше: 1) ' + f1 + ';  2) ' + f2 + '?  В ответе укажите номер варианта.', a: String(ans), hint: 'Приведи к одному виду — например, к десятичным.', sol: (v1 > v2 ? f1 + ' > ' + f2 : f1 + ' < ' + f2) + '\nБольше — вариант ' + ans };
+    }
+    if (L === 2) {
+      const n = R(2, 95);
+      let isSq = false;
+      for (let k = 1; k * k <= n; k++) if (k * k === n) isSq = true;
+      if (isSq) continue;
+      const rootv = Math.sqrt(n);
+      const d2 = ratN(R(101, 999), 10), d3 = ogMix(P([2, 3, 4, 5, 6, 8, 10, 12])), d4 = R(2, 9);
+      const nums = [rootv, d2[0] / d2[1], d3[0] / d3[1], d4];
+      const strs = ['√' + n, decStr(d2), strFrac(d3), String(d4)];
+      let ok = true;
+      for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (Math.abs(nums[i] - nums[j]) < 0.02) ok = false;
+      if (!ok) continue;
+      const sh = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+      const lines = sh.map((oi, i) => (i + 1) + ') ' + strs[oi]);
+      const big = R(1, 2) === 1;
+      let target = 0;
+      for (let i = 1; i < 4; i++) if (big ? nums[sh[i]] > nums[sh[target]] : nums[sh[i]] < nums[sh[target]]) target = i;
+      const ans = target + 1;
+      const qT = 'Какое из чисел ' + (big ? 'наибольшее' : 'наименьшее') + '?\n' + lines.join('\n') + '\nВ ответе укажите номер варианта.'; return { q: qT, qh: ogBr(qT), a: String(ans), hint: 'Вычисли корень приближённо и сравни все числа.', sol: '√' + n + ' ≈ ' + (Math.round(rootv * 100) / 100).toString().replace('.', ',') + '\nЧисла: ' + sh.map(oi => strs[oi]).join(';  ') + '\n' + (big ? 'Наибольшее' : 'Наименьшее') + ' — вариант ' + ans };
+    }
+  }
+  // L3: точка на прямой
+  for (let att = 0; att < 80; att++) {
+    const lo = R(3, 7), hi = lo + 6;
+    const A = ratN(R(lo * 2 + 1, (hi - 1) * 2), 2);
+    const av = A[0] / A[1];
+    const n = lo * lo + R(2, 2 * lo - 1);
+    const rootv = Math.sqrt(n);
+    const fr = ratN(R(lo * 2, (hi - 1) * 2), 2);
+    const dv = ratN(R(lo * 10 + 5, (hi - 1) * 10 + 5), 10);
+    const whole = R(lo + 1, hi - 1);
+    const cand = [
+      { s: '√' + n, v: rootv },
+      { s: strFrac(fr), v: fr[0] / fr[1] },
+      { s: decStr(dv), v: dv[0] / dv[1] },
+      { s: String(whole), v: whole }
+    ];
+    let ok = true;
+    for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) if (Math.abs(cand[i].v - cand[j].v) < 0.2) ok = false;
+    if (!ok) continue;
+    let best = 0, bd = 1e9;
+    for (let i = 0; i < 4; i++) { const dd = Math.abs(cand[i].v - av); if (dd < bd) { bd = dd; best = i; } }
+    if (bd > 1.2) continue;
+    const sh = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+    const lines = sh.map((oi, i) => (i + 1) + ') ' + cand[oi].s);
+    const ans = sh.indexOf(best) + 1;
+    const qT = 'На прямой отмечена точка A. Какому из чисел она соответствует?\n' + lines.join('\n') + '\nВ ответе укажите номер варианта.'; return { q: qT, qh: ogBr(qT), svg: lineSvg(lo, hi, [{ v: av, label: 'A' }]), a: String(ans), hint: 'Найди приближённые значения всех чисел и сравни с положением точки A.', sol: 'A ≈ ' + (Math.round(av * 100) / 100).toString().replace('.', ',') + ';  √' + n + ' ≈ ' + (Math.round(rootv * 100) / 100).toString().replace('.', ',') + '\nВариант ' + ans };
+  }
+  return gOge7(2);
+}
+
+function gOge8(L) {
+  for (let att = 0; att < 40; att++) {
+    if (L === 1) {
+      const a = R(2, 5), m = R(1, 3), n = R(1, 3), p = R(0, m + n - 1);
+      const k = m + n - p;
+      if (k <= 0 || k > 4) continue;
+      const V = Math.pow(a, k);
+      const fracHtmlStr = '<span class="frac"><span class="fnum">a<sup>' + m + '</sup> · a<sup>' + n + '</sup></span><span class="fden">a<sup>' + p + '</sup></span></span>';
+      return { q: 'Найдите значение выражения a' + supNum(m) + ' · a' + supNum(n) + ' : a' + supNum(p) + ' при a = ' + a + '. (В ответе — число.)', qh: 'Найдите значение выражения ' + fracHtmlStr + ' при a = ' + a + '.', a: String(V), hint: 'При умножении степеней показатели складываются, при делении — вычитаются.', sol: 'a' + supNum(m) + ' · a' + supNum(n) + ' = a' + supNum(m + n) + '\na' + supNum(m + n) + ' : a' + supNum(p) + ' = a' + supNum(k) + '\n' + a + supNum(k) + ' = ' + V };
+    }
+    if (L === 2) {
+      const x = R(2, 9), y = R(1, 8);
+      if (x === y) continue;
+      return { q: 'Найдите значение выражения (x² − y²) : (x − y) при x = ' + x + ', y = ' + y + '.', qh: 'Найдите значение выражения <span class="frac"><span class="fnum">x<sup>2</sup> − y<sup>2</sup></span><span class="fden">x − y</span></span> при x = ' + x + ', y = ' + y + '.', a: String(x + y), hint: 'Разность квадратов раскладывается на множители: x² − y² = (x − y)(x + y).', sol: 'x² − y² = (x − y)(x + y)\n(x − y)(x + y) : (x − y) = x + y\n' + x + ' + ' + y + ' = ' + (x + y) };
+    }
+    const a = R(2, 6), b = R(2, 20);
+    const V = b - a * a;
+    return { q: 'Найдите значение выражения (x + ' + a + ')(x − ' + a + ') − x² + ' + b + '.', qh: 'Найдите значение выражения (x + ' + a + ')(x − ' + a + ') − x<sup>2</sup> + ' + b + ' (оно не зависит от x).', a: String(V), hint: 'Примени формулу разности квадратов: (x + a)(x − a) = x² − a².', sol: '(x + ' + a + ')(x − ' + a + ') = x² − ' + a + '² = x² − ' + (a * a) + '\nx² − ' + (a * a) + ' − x² + ' + b + ' = ' + (b - a * a) };
+  }
+  return { q: 'Найдите значение выражения 2' + supNum(3) + ' · 2' + supNum(2) + '.', a: '32', hint: 'Показатели складываются.', sol: '2' + supNum(5) + ' = 32' };
+}
+
+function gOge9(L) {
+  for (let att = 0; att < 40; att++) {
+    if (L === 1) {
+      if (R(1, 2) === 1) {
+        const x = R(2, 12), a = R(2, 9), c = R(1, 30);
+        return { q: 'Решите уравнение ' + a + 'x − ' + c + ' = ' + (a * x - c < 0 ? '−' + Math.abs(a * x - c) : (a * x - c)) + '. Чему равен x?', a: String(x), hint: 'Перенеси число вправо и раздели на коэффициент при x.', sol: a + 'x = ' + (a * x) + '\nx = ' + (a * x) + ' : ' + a + ' = ' + x };
+      }
+      const x = R(2, 9), a = R(2, 9), c = R(2, 20);
+      return { q: 'Решите уравнение ' + a + 'x + ' + c + ' = ' + (a * x + c) + '. Чему равен x?', a: String(x), hint: 'Перенеси слагаемое без x вправо и раздели на коэффициент.', sol: a + 'x = ' + (a * x + c) + ' − ' + c + ' = ' + (a * x) + '\nx = ' + x };
+    }
+    if (L === 2) {
+      const r1 = R(1, 9), r2 = R(1, 9);
+      if (r1 === r2) continue;
+      const s = r1 + r2, p = r1 * r2;
+      return { q: 'Решите уравнение x² − ' + s + 'x + ' + p + ' = 0. В ответе укажите больший корень.', qh: 'Решите уравнение x<sup>2</sup> − ' + s + 'x + ' + p + ' = 0. В ответе укажите больший корень.', a: String(Math.max(r1, r2)), hint: 'Подбери два числа: их произведение ' + p + ', а сумма ' + s + '.', sol: 'x₁ + x₂ = ' + s + ',  x₁ · x₂ = ' + p + '\nЭто числа ' + Math.min(r1, r2) + ' и ' + Math.max(r1, r2) + '.\nБольший корень: ' + Math.max(r1, r2) };
+    }
+    const a = R(1, 6), b = R(a + 1, 9);
+    return { q: 'Решите уравнение (x − ' + a + ')(x − ' + b + ') = 0. В ответе укажите произведение корней.', qh: 'Решите уравнение (x − ' + a + ')(x − ' + b + ') = 0. В ответе укажите произведение корней.', a: String(a * b), hint: 'Произведение равно нулю, когда хотя бы один множитель равен нулю.', sol: 'x − ' + a + ' = 0 или x − ' + b + ' = 0\nКорни: ' + a + ' и ' + b + '\nПроизведение: ' + a + ' · ' + b + ' = ' + (a * b) };
+  }
+  return { q: 'Решите уравнение 2x = 10. Чему равен x?', a: '5', hint: 'Раздели обе части на 2.', sol: 'x = 5' };
+}
+
+function gOge10(L) {
+  for (let att = 0; att < 60; att++) {
+    if (L === 1) {
+      const N = P([5, 10, 20, 25, 50, 100]);
+      const k = R(1, N - 1);
+      const V = ratN(k, N);
+      if (V[1] > 20) continue;
+      const ctx = P([['пирожков', 'с яблоком', 'случайно выбранный пирожок окажется с яблоком'], ['ручек', 'синих', 'случайно выбранная ручка окажется синей'], ['билетов', 'с выигрышем', 'случайно выбранный билет окажется выигрышным']]);
+      return { q: 'В партии из ' + N + ' ' + ctx[0] + ' — ' + k + ' ' + ctx[1] + '. Найдите вероятность того, что ' + ctx[2] + '.', a: strFrac(V), hint: 'Вероятность = число благоприятных исходов / число всех исходов.', sol: k + ' / ' + N + ' = ' + strFrac(V) };
+    }
+    if (L === 2) {
+      const p = P([0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8]);
+      const q = String(Math.round((1 - p) * 1000) / 1000).replace('.', ',');
+      return { q: 'Вероятность того, что новая шариковая ручка пишет хорошо, равна ' + String(p).replace('.', ',') + '. Найдите вероятность того, что случайно выбранная ручка не пишет.', a: q, hint: 'Вероятность противоположного события = 1 − вероятность события.', sol: '1 − ' + String(p).replace('.', ',') + ' = ' + q };
+    }
+    const p1 = P([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.92, 0.95]);
+    const p2 = P([0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]);
+    const V = Math.round(p1 * p2 * 1000) / 1000;
+    if (V <= 0) continue;
+    const s1 = String(p1).replace('.', ','), s2 = String(p2).replace('.', ','), sv = String(V).replace('.', ',');
+    return { q: 'Вероятность того, что первая батарейка исправна, равна ' + s1 + ', а вторая — ' + s2 + '. Найдите вероятность того, что обе батарейки исправны.', a: sv, hint: 'Независимые события: вероятности перемножаются.', sol: s1 + ' · ' + s2 + ' = ' + sv };
+  }
+  return { q: 'В урне 10 шаров, 4 из них красные. Найдите вероятность вытащить красный шар.', a: '0,4', hint: '4/10 = 0,4', sol: '0,4' };
+}
+
+function ogPanel(kind, p) {
+  const S = 100, pad = 12, step = 19;
+  const X = x => pad + (x + 2.5) * step, Y = y => pad + (2.5 - y) * step;
+  let s = '';
+  for (let v = -2; v <= 2; v++) {
+    s += '<line x1="' + X(v) + '" y1="' + pad + '" x2="' + X(v) + '" y2="' + (S - pad) + '" stroke="rgba(120,124,140,0.25)" stroke-width="1"/>';
+    s += '<line x1="' + pad + '" y1="' + Y(v) + '" x2="' + (S - pad) + '" y2="' + Y(v) + '" stroke="rgba(120,124,140,0.25)" stroke-width="1"/>';
+  }
+  s += '<line x1="' + pad + '" y1="' + Y(0) + '" x2="' + (S - pad) + '" y2="' + Y(0) + '" stroke="currentColor" stroke-width="1.4"/>';
+  s += '<line x1="' + X(0) + '" y1="' + pad + '" x2="' + X(0) + '" y2="' + (S - pad) + '" stroke="currentColor" stroke-width="1.4"/>';
+  const CL = '#c23b2c';
+  if (kind === 'line') {
+    const k = p[0], b = p[1];
+    s += '<line x1="' + X(-2.4) + '" y1="' + Math.max(3, Math.min(S - 3, Y(-2.4 * k + b))) + '" x2="' + X(2.4) + '" y2="' + Math.max(3, Math.min(S - 3, Y(2.4 * k + b))) + '" stroke="' + CL + '" stroke-width="2.2"/>';
+  } else if (kind === 'par') {
+    const a = p[0], x0 = p[1], y0 = p[2];
+    let d = '';
+    for (let x = -2.5; x <= 2.51; x += 0.2) {
+      const y = a * (x - x0) * (x - x0) + y0;
+      const py = Math.max(2, Math.min(S - 2, Y(y)));
+      d += (d ? ' L' : 'M') + X(x).toFixed(1) + ' ' + py.toFixed(1);
+    }
+    s += '<path d="' + d + '" fill="none" stroke="' + CL + '" stroke-width="2.2"/>';
+  } else {
+    const k = p[0];
+    let d1 = '', d2 = '';
+    for (let x = 0.35; x <= 2.6; x += 0.1) { const y = k / x; if (y > 3 || y < -3) continue; d1 += (d1 ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); }
+    for (let x = -2.6; x <= -0.34; x += 0.1) { const y = k / x; if (y > 3 || y < -3) continue; d2 += (d2 ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(y).toFixed(1); }
+    if (d1) s += '<path d="' + d1 + '" fill="none" stroke="' + CL + '" stroke-width="2.2"/>';
+    if (d2) s += '<path d="' + d2 + '" fill="none" stroke="' + CL + '" stroke-width="2.2"/>';
+  }
+  return s;
+}
+function gOge11(L) {
+  for (let att = 0; att < 60; att++) {
+    let main, others;
+    if (L === 1) {
+      main = { kind: 'line', p: [P([2, 3, -2, -3]), R(-2, 2)] };
+      others = [];
+      for (let i = 0; i < 3; i++) others.push({ kind: 'line', p: [P([1, 2, 3, -1, -2, -3]), R(-2, 2)] });
+    } else if (L === 2) {
+      main = { kind: 'par', p: [P([1, -1, 2, -2]), R(-1, 1), R(-2, 2)] };
+      others = [];
+      for (let i = 0; i < 3; i++) others.push({ kind: 'par', p: [P([1, -1, 2, -2]), R(-1, 1), R(-2, 2)] });
+    } else {
+      const ks = P([['line', 'par', 'hyper'], ['line', 'par', 'hyper'], ['par', 'line', 'hyper'], ['par', 'hyper', 'line'], ['hyper', 'line', 'par']]);
+      const t = ks[R(0, 0)] || P([['line', 'par', 'hyper'], ['par', 'line', 'hyper']]);
+      const kinds = [main && 0, 0, 0];
+      break;
+    }
+    if (L !== 3) {
+      // проверка различимости
+      let ok = true;
+      if (L === 1) {
+        for (const o of others) if (o.p[0] === main.p[0] && o.p[1] === main.p[1]) ok = false;
+      } else {
+        for (const o of others) if (o.p[0] === main.p[0] && o.p[1] === main.p[1] && o.p[2] === main.p[2]) ok = false;
+      }
+      if (!ok) continue;
+      const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+      const items = new Array(4);
+      order.forEach((oi, i) => { items[i] = oi === 0 ? main : others[oi - 1]; });
+      let cells = '';
+      for (let i = 0; i < 4; i++) {
+        cells += '<g transform="translate(' + (i % 2 * 120) + ',' + (Math.floor(i / 2) * 120) + ')">' + ogPanel(items[i].kind, items[i].p) + '<text x="50" y="10" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">' + (i + 1) + '</text></g>';
+      }
+      const ans = order.indexOf(0) + 1;
+      const ogF = (it) => {
+        if (it.kind === 'line') {
+          const k = it.p[0], b = it.p[1];
+          return 'y = ' + (k === 1 ? 'x' : k === -1 ? '\u2212x' : k + 'x') + (b === 0 ? '' : (b > 0 ? ' + ' : ' \u2212 ') + Math.abs(b));
+        }
+        if (it.kind === 'par') {
+          const a = it.p[0], x0 = it.p[1], y0 = it.p[2];
+          const xs = x0 === 0 ? 'x\u00b2' : '(x ' + (x0 > 0 ? '\u2212 ' : '+ ') + Math.abs(x0) + ')\u00b2';
+          return 'y = ' + (a === 1 ? '' : a === -1 ? '\u2212' : a) + xs + (y0 === 0 ? '' : (y0 > 0 ? ' + ' : ' \u2212 ') + Math.abs(y0));
+        }
+        return 'y = ' + (it.p[0] === 1 ? '' : it.p[0] === -1 ? '\u2212' : it.p[0]) + '/x';
+      };
+      const fs = ogF(items[order.indexOf(0)]);
+      return { q: 'Какому из графиков соответствует функция ' + fs + '? В ответе укажите номер.', svg: '<svg viewBox="0 0 236 236" width="236" height="236">' + cells + '</svg>', a: String(ans), hint: 'Определи знак коэффициента и точки, через которые проходит график.', sol: 'Функция: ' + fs + '\nВерный график — ' + ans };
+    }
+  }
+  // L3: смешанные типы
+  for (let att = 0; att < 60; att++) {
+    const main = P([
+      { kind: 'line', p: [P([2, 3, -2, -3]), R(-2, 2)], fs: function () { const k = this.p[0], b = this.p[1]; return 'y = ' + (k === 1 ? 'x' : k === -1 ? '−x' : k + 'x') + (b === 0 ? '' : (b > 0 ? ' + ' : ' − ') + Math.abs(b)); } },
+      { kind: 'par', p: [P([1, -1, 2, -2]), R(-1, 1), R(-2, 2)], fs: function () { const a = this.p[0], x0 = this.p[1], y0 = this.p[2]; return 'y = ' + (a === 1 ? '' : a === -1 ? '−' : a) + '(x ' + (x0 === 0 ? '±' : (x0 > 0 ? '− ' : '+ ') + Math.abs(x0)) + ')²' + (y0 === 0 ? '' : (y0 > 0 ? ' + ' : ' − ') + Math.abs(y0)); } },
+      { kind: 'hyper', p: [P([2, 3, -2, -3, 4, -4])], fs: function () { const k = this.p[0]; return 'y = ' + (k === 1 ? '' : k === -1 ? '−' : k) + '/x'; } }
+    ]);
+    const pool = [{ kind: 'line', p: [1, 0] }, { kind: 'line', p: [-1, 0] }, { kind: 'par', p: [1, 0, -1] }, { kind: 'par', p: [-1, 0, 1] }, { kind: 'hyper', p: [2] }, { kind: 'hyper', p: [-2] }, { kind: 'line', p: [2, -1] }, { kind: 'par', p: [2, 0, 1] }, { kind: 'hyper', p: [4] }, { kind: 'par', p: [-2, 1, 0] }];
+    const others = [];
+    for (let i = 0; i < 3; i++) {
+      let o;
+      do { o = pool[R(0, pool.length - 1)]; o = { kind: o.kind, p: o.p.slice() }; } while (o.kind === main.kind && o.p.join(',') === main.p.join(','));
+      others.push(o);
+    }
+    if (others.filter(o => o.kind !== main.kind).length < 2) continue;
+    const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
+    const items = new Array(4);
+    order.forEach((oi, i) => { items[i] = oi === 0 ? main : others[oi - 1]; });
+    let cells = '';
+    for (let i = 0; i < 4; i++) cells += '<g transform="translate(' + (i % 2 * 120) + ',' + (Math.floor(i / 2) * 120) + ')">' + ogPanel(items[i].kind, items[i].p) + '<text x="50" y="11" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">' + (i + 1) + '</text></g>';
+    const correct = items[order.indexOf(0)];
+    const ans = order.indexOf(0) + 1;
+    return { q: 'Какому из графиков соответствует функция ' + correct.fs() + '? В ответе укажите номер.', svg: '<svg viewBox="0 0 232 232" width="232" height="232">' + cells + '</svg>', a: String(ans), hint: 'Определи тип функции (прямая, парабола или гипербола), затем знак коэффициента и ключевые точки.', sol: 'Функция: ' + correct.fs() + '\nВерный график — ' + ans };
+  }
+  return { q: 'Какому из графиков соответствует функция y = 2x? 1) возрастающая прямая 2) убывающая прямая 3) парабола 4) гипербола. В ответе укажите номер.', a: '1', hint: 'Коэффициент 2 > 0 — прямая возрастает.', sol: 'Вариант 1' };
+}
+
+function gOge12(L) {
+  const F = [
+    { t: 'Площадь ромба вычисляется по формуле S = d1 · d2 / 2, где d1 и d2 — диагонали.', v: 'S', gen: function (inv) { const a = R(2, 9), b = R(2, 9); if (inv) { const S = a * b / 2; return { q: 'Площадь ромба равна ' + ogHalf(S) + ', одна из диагоналей равна ' + a + '. Найдите вторую диагональ.', a: String(b), hint: 'Вырази d2 из формулы: d2 = 2S / d1.', sol: '2 · ' + ogHalf(S) + ' = ' + (2 * S) + '\n' + (2 * S) + ' : ' + a + ' = ' + b }; } const S = a * b / 2; return { q: 'Диагонали ромба равны ' + a + ' и ' + b + '. Найдите площадь ромба.', a: String(S), hint: 'Подставь значения в формулу S = d1 · d2 / 2.', sol: S + ' = ' + a + ' · ' + b + ' : 2 = ' + S }; } },
+    { t: 'Закон Ома: сила тока I = U / R, где U — напряжение, R — сопротивление.', v: 'I', gen: function (inv) { const u = R(6, 24), r = R(2, 12); if (inv) { if (u % r !== 0) return null; return { q: 'Сила тока в цепи равна ' + (u / r) + ' А, сопротивление — ' + r + ' Ом. Найдите напряжение U (в вольтах).', a: String(u), hint: 'Вырази U из формулы: U = I · R.', sol: (u / r) + ' · ' + r + ' = ' + u }; } if (u % r !== 0) return null; return { q: 'Напряжение в цепи ' + u + ' В, сопротивление ' + r + ' Ом. Найдите силу тока I (в амперах).', a: String(u / r), hint: 'Подставь значения в формулу I = U / R.', sol: (u / r) + ' = ' + u + ' : ' + r + ' = ' + (u / r) }; } },
+    { t: 'Плотность: m = ρ · V, где m — масса, ρ — плотность, V — объём.', v: 'V', gen: function (inv) { const ro = P([2, 4, 5, 10]); const V = R(2, 12); const m = ro * V; if (inv) { return { q: 'Масса тела — ' + m + ' кг, плотность материала — ' + ro + ' кг/м³. Найдите объём тела (в м³).', a: String(V), hint: 'Вырази V из формулы: V = m / ρ.', sol: m + ' : ' + ro + ' = ' + V }; } return { q: 'Плотность материала — ' + ro + ' кг/м³, объём — ' + V + ' м³. Найдите массу тела (в кг).', a: String(m), hint: 'Подставь значения в формулу m = ρ · V.', sol: 'm = ' + ro + ' · ' + V + ' = ' + m }; } },
+    { t: 'Площадь трапеции: S = (a + b) / 2 · h, где a и b — основания, h — высота.', v: 'h', gen: function (inv) { const a = R(2, 8), b = R(2, 8); if (a === b) return null; if ((a + b) % 2 !== 0) return null; const h = R(2, 9); const S = (a + b) / 2 * h; if (inv) { return { q: 'Площадь трапеции равна ' + S + ', основания равны ' + a + ' и ' + b + '. Найдите высоту трапеции.', a: String(h), hint: 'Вырази h: h = 2S / (a + b).', sol: '2 · ' + S + ' = ' + (2 * S) + '\n' + (2 * S) + ' : ' + (a + b) + ' = ' + h }; } return { q: 'Основания трапеции равны ' + a + ' и ' + b + ', высота — ' + h + '. Найдите площадь трапеции.', a: String(S), hint: 'Подставь значения в формулу площади трапеции.', sol: '(' + a + ' + ' + b + ') : 2 = ' + ((a + b) / 2) + '\n' + ((a + b) / 2) + ' · ' + h + ' = ' + S }; } },
+    { t: 'Периметр прямоугольника: P = 2(a + b), где a и b — стороны.', v: 'b', gen: function (inv) { const a = R(3, 15), b = R(3, 15); const Pp = 2 * (a + b); if (inv) { return { q: 'Периметр прямоугольника равен ' + Pp + ', одна из его сторон — ' + a + '. Найдите вторую сторону.', a: String(b), hint: 'Вырази b: b = P / 2 − a.', sol: Pp + ' : 2 = ' + (Pp / 2) + '\n' + (Pp / 2) + ' − ' + a + ' = ' + b }; } return { q: 'Стороны прямоугольника равны ' + a + ' и ' + b + '. Найдите периметр прямоугольника.', a: String(Pp), hint: 'Подставь значения в формулу периметра.', sol: '(' + a + ' + ' + b + ') · 2 = ' + Pp }; } }
+  ];
+  const f = P(F);
+  const r = f.gen(L >= 2);
+  if (r) return r;
+  return { q: 'Стороны прямоугольника равны 5 и 7. Найдите периметр прямоугольника.', a: '24', hint: 'P = 2(a + b).', sol: '(5 + 7) · 2 = 24' };
+}
+
+function gOge14(L) {
+  for (let att = 0; att < 40; att++) {
+    if (L === 1) {
+      const a1 = R(1, 15), d = R(2, 7), n = R(3, 15);
+      const an = a1 + (n - 1) * d;
+      return { q: 'В арифметической прогрессии (aₙ): a₁ = ' + a1 + ', d = ' + d + '. Найдите a' + subNum(n) + '.', a: String(an), hint: 'a_n = a1 + (n − 1) · d.', sol: 'a' + subNum(n) + ' = ' + a1 + ' + (' + n + ' − 1) · ' + d + ' = ' + a1 + ' + ' + ((n - 1) * d) + ' = ' + an };
+    }
+    if (L === 2) {
+      const a1 = R(1, 15), d = R(2, 7), n = R(3, 15);
+      const a2 = a1 + d, an = a1 + (n - 1) * d;
+      const variant = R(1, 2);
+      if (variant === 1) return { q: 'В арифметической прогрессии: a₁ = ' + a1 + ', a₂ = ' + a2 + '. Найдите a' + subNum(n) + '.', a: String(an), hint: 'Сначала найди разность: d = a2 − a1. Затем a_n = a1 + (n − 1) · d.', sol: 'd = ' + a2 + ' − ' + a1 + ' = ' + d + '\na' + subNum(n) + ' = ' + a1 + ' + (' + n + ' − 1) · ' + d + ' = ' + an };
+      return { q: 'Арифметическая прогрессия задаётся условиями a₁ = ' + a1 + ', a₂ = ' + a2 + '. Найдите разность этой прогрессии.', a: String(d), hint: 'd = a2 − a1.', sol: 'd = ' + a2 + ' − ' + a1 + ' = ' + d };
+    }
+    const d = R(2, 6), p = R(1, 5), q = p + R(2, 4);
+    const a1 = R(1, 10);
+    const ap = a1 + (p - 1) * d, aq = a1 + (q - 1) * d;
+    const what = R(1, 2);
+    if (what === 1) return { q: 'В арифметической прогрессии: a' + subNum(p) + ' = ' + ap + ', a' + subNum(q) + ' = ' + aq + '. Найдите разность прогрессии d.', a: String(d), hint: 'd = (a' + subNum(q) + ' − a' + subNum(p) + ') : (' + q + ' − ' + p + ').', sol: 'a' + subNum(q) + ' − a' + subNum(p) + ' = ' + (aq - ap) + '\nd = ' + (aq - ap) + ' : ' + (q - p) + ' = ' + d };
+    const ans = a1;
+    return { q: 'В арифметической прогрессии: a' + subNum(p) + ' = ' + ap + ', a' + subNum(q) + ' = ' + aq + '. Найдите первый член a₁.', a: String(ans), hint: 'Сначала найди d, затем вычти (n − 1) · d из a' + subNum(p) + '.', sol: 'd = ' + (aq - ap) + ' : ' + (q - p) + ' = ' + d + '\na₁ = ' + ap + ' − (' + p + ' − 1) · ' + d + ' = ' + ans };
+  }
+  return { q: 'В арифметической прогрессии a1 = 2, d = 3. Найдите a5.', a: '14', hint: 'a5 = 2 + 4 · 3.', sol: '14' };
+}
+
+function gOge15(L) {
+  const TRI = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [12, 16, 20], [7, 24, 25], [20, 21, 29], [9, 40, 41], [14, 48, 50]];
+  for (let att = 0; att < 30; att++) {
+    if (L === 1) {
+      const t = P(TRI);
+      const s = R(1, 2);
+      if (s === 1) return { q: 'В прямоугольном треугольнике катеты равны ' + t[0] + ' и ' + t[1] + '. Найдите гипотенузу.', a: String(t[2]), hint: 'Теорема Пифагора: c² = a² + b².', sol: t[0] + '² + ' + t[1] + '² = ' + (t[0] * t[0] + t[1] * t[1]) + ' = ' + t[2] + '²\nГипотенуза: ' + t[2] };
+      return { q: 'В прямоугольном треугольнике гипотенуза равна ' + t[2] + ', один из катетов — ' + t[0] + '. Найдите второй катет.', a: String(t[1]), hint: 'Теорема Пифагора: b² = c² − a².', sol: t[2] + '² − ' + t[0] + '² = ' + (t[2] * t[2] - t[0] * t[0]) + ' = ' + t[1] + '²\nВторой катет: ' + t[1] };
+    }
+    if (L === 2) {
+      const a = R(4, 20), h = R(3, 15);
+      const S = a * h / 2;
+      return { q: 'В треугольнике сторона равна ' + a + ', а высота, проведённая к ней, — ' + h + '. Найдите площадь треугольника.', a: ogHalf(S), hint: 'Площадь треугольника = половина произведения стороны на высоту.', sol: 'S = 1/2 · ' + a + ' · ' + h + ' = ' + ogHalf(S) };
+    }
+    const p = R(10, 80), q = R(10, 80);
+    if (p + q >= 175) continue;
+    const variant = R(1, 2);
+    if (variant === 1) return { q: 'В треугольнике два угла равны ' + p + '° и ' + q + '°. Найдите третий угол (в градусах).', a: String(180 - p - q), hint: 'Сумма углов треугольника равна 180°.', sol: '180° − ' + p + '° − ' + q + '° = ' + (180 - p - q) + '°' };
+    return { q: 'Два угла треугольника равны ' + p + '° и ' + q + '°. Найдите угол, смежный с третьим углом треугольника (в градусах).', a: String(p + q), hint: 'Третий угол = 180° − ' + p + '° − ' + q + '°, а смежный с ним угол — внешним углом треугольника: он равен сумме двух других углов.', sol: 'Третий угол: ' + (180 - p - q) + '°\nСмежный: 180° − ' + (180 - p - q) + '° = ' + (p + q) + '°' };
+  }
+  return { q: 'В прямоугольном треугольнике катеты равны 3 и 4. Найдите гипотенузу.', a: '5', hint: 'Теорема Пифагора.', sol: '9 + 16 = 25, гипотенуза 5' };
+}
+
+const OG_STATEMENTS = [
+  ['Сумма углов любого треугольника равна 180°.', true, 1],
+  ['Вертикальные углы равны.', true, 1],
+  ['Диагонали прямоугольника равны.', true, 1],
+  ['Сумма смежных углов равна 180°.', true, 1],
+  ['Углы при основании равнобедренного треугольника равны.', true, 1],
+  ['Площадь треугольника равна половине произведения его основания на высоту.', true, 1],
+  ['Каждая сторона треугольника меньше суммы двух других сторон.', true, 1],
+  ['Если в параллелограмме диагонали перпендикулярны, то этот параллелограмм — ромб.', true, 2],
+  ['Вписанный угол, опирающийся на диаметр, равен 90°.', true, 2],
+  ['Площадь трапеции равна произведению средней линии на высоту.', true, 2],
+  ['Сумма углов выпуклого четырёхугольника равна 360°.', true, 2],
+  ['Касательная к окружности перпендикулярна радиусу, проведённому в точку касания.', true, 2],
+  ['Около любого прямоугольника можно описать окружность.', true, 2],
+  ['Центр окружности, описанной около прямоугольного треугольника, лежит на его гипотенузе.', true, 2],
+  ['Сумма внутренних углов выпуклого пятиугольника равна 540°.', true, 3],
+  ['Диагонали квадрата взаимно перпендикулярны.', true, 3],
+  ['Любая биссектриса равнобедренного треугольника является его медианой.', false, 1],
+  ['Через любую точку плоскости проходит ровно одна прямая.', false, 1],
+  ['Если две прямые перпендикулярны третьей, то они пересекаются.', false, 1],
+  ['Диагонали прямоугольника взаимно перпендикулярны.', false, 2],
+  ['В любой четырёхугольник можно вписать окружность.', false, 2],
+  ['Диагонали ромба равны.', false, 2],
+  ['Вокруг любого четырёхугольника можно описать окружность.', false, 2],
+  ['Биссектриса треугольника делит пополам сторону, к которой она проведена.', false, 2],
+  ['Вписанный угол равен центральному углу, опирающемуся на ту же дугу.', false, 3],
+  ['Если в треугольнике высота совпадает с медианой, то этот треугольник равнобедренный.', true, 3],
+  ['Существует треугольник со сторонами 2, 3 и 6.', false, 1]
+];
+function gOge19(L) {
+  const maxL = L === 1 ? 1 : L === 2 ? 2 : 3;
+  for (let att = 0; att < 60; att++) {
+    const pool = OG_STATEMENTS.filter(s => s[2] <= maxL);
+    const picked = [];
+    while (picked.length < 3) {
+      const s = pool[R(0, pool.length - 1)];
+      if (picked.indexOf(s) < 0) picked.push(s);
+    }
+    if (!picked.some(s => s[1])) continue;
+    if (picked.every(s => s[1]) && R(1, 4) > 1) continue;
+    const lines = picked.map((s, i) => (i + 1) + ') ' + s[0]);
+    const ans = picked.map((s, i) => s[1] ? String(i + 1) : '').join('');
+    const qT = 'Укажите номера верных утверждений.\n' + lines.join('\n') + '\nЕсли верных утверждений несколько, запишите их номера без пробелов в порядке возрастания.'; return { q: qT, qh: ogBr(qT), a: ans, hint: 'Проверь каждое утверждение по известным свойствам фигур.', sol: 'Верные утверждения: ' + picked.map((s, i) => s[1] ? (i + 1) : null).filter(Boolean).join(', ') + '.\nОтвет: ' + ans };
+  }
+  return { q: 'Укажите номера верных утверждений.\n1) Сумма углов любого треугольника равна 180°.\n2) Диагонали прямоугольника равны.\n3) Любая биссектриса равнобедренного треугольника является его медианой.', a: '12', hint: 'Проверь каждое утверждение.', sol: 'Утверждения 1 и 2 верны, 3 — нет (только биссектриса, проведённая к основанию).' };
+}
+
 // ---------- состояние ----------
 let grade = 1, topic = null, qNum = 0, okCount = 0, streak = 0, cur = null, locked = false;
 let isBoss = false, curTid = null, level = 1;
@@ -8858,16 +9281,23 @@ function renderGrades() {
     b.onclick = () => { grade = g; qTab = 0; renderGrades(); renderTopics(); };
     el.appendChild(b);
   }
+  const og = document.createElement('button');
+  og.textContent = 'ОГЭ';
+  og.style.fontWeight = '800';
+  if (grade === 10) og.className = 'active';
+  og.onclick = () => { grade = 10; qTab = 0; renderGrades(); renderTopics(); };
+  el.appendChild(og);
 }
 
 function starsAt(t, i) { return (loadBest()[t.id + '__L' + i] || 0); }
 function topicCmp(a, b) { return a.n.localeCompare(b.n, 'ru'); }
 
 let qTab = 0;
-function renderQTabs(list) {
+function renderQTabs(list, labels, fld) {
   const el = $('qtabs'); el.innerHTML = '';
-  ['Все', '1 четверть', '2 четверть', '3 четверть', '4 четверть'].forEach((lbl, i) => {
-    const cnt = i === 0 ? list.length : list.filter(t => t.q === i).length;
+  (labels || ['Все', '1 четверть', '2 четверть', '3 четверть', '4 четверть']).forEach((lbl, i) => {
+    const f = fld || 'q';
+    const cnt = i === 0 ? list.length : list.filter(t => t[f] === i).length;
     const b = document.createElement('button');
     b.className = 'qtab' + (qTab === i ? ' active' : '');
     b.textContent = lbl + ' · ' + cnt;
@@ -8880,11 +9310,13 @@ function renderTopics() {
   const el = $('topics'); el.innerHTML = '';
   const stats = loadStats();
   const list = TOPICS.filter(t => t.g === grade).sort(topicCmp);
-  renderQTabs(list);
-    const filtered = list.filter(t => qTab === 0 || t.q === qTab);
-  const QN = ['', '1-я четверть', '2-я четверть', '3-я четверть', '4-я четверть'];
+  const isOge = grade === 10;
+  const fld = isOge ? 'p' : 'q';
+  if (isOge) renderQTabs(list, ['Все', 'Алгебра', 'Геометрия', 'Вероятность и графики', 'Высказывания'], 'p'); else renderQTabs(list);
+    const filtered = list.filter(t => qTab === 0 || t[fld] === qTab);
+  const QN = isOge ? ['', 'Алгебра', 'Геометрия', 'Вероятность и графики', 'Высказывания'] : ['', '1-я четверть', '2-я четверть', '3-я четверть', '4-я четверть'];
   [1,2,3,4].forEach(q => {
-    const arr = filtered.filter(t => t.q === q).sort(topicCmp);
+    const arr = filtered.filter(t => t[fld] === q).sort(topicCmp);
     if (!arr.length) return;
     const w10 = arr.length % 100, w = arr.length % 10;
     const word = (w10 >= 11 && w10 <= 14) ? 'тем' : (w === 1 ? 'тема' : (w >= 2 && w <= 4 ? 'темы' : 'тем'));
@@ -8902,7 +9334,7 @@ function renderTopics() {
       const st = starsAt(t,i);
       return `<button class="lvbtn${locked ? ' lock' : ''}" data-l="${i}"${locked ? ' disabled' : ''}>${locked ? ic('lock', 13) : ['База','Средн.','Сложн.'][i-1]}${st ? ' ' + starsSvg(st, 11) : ''}</button>`;
     }).join('');
-    d.innerHTML = `<div class="tname">${t.n}</div><div class="lvls">${lvBtns}</div><div class="tstat">${[statLine, t.q + ' четв.'].filter(Boolean).join(' · ')}</div>`;
+    d.innerHTML = `<div class="tname">${t.n}</div><div class="lvls">${lvBtns}</div><div class="tstat">${[statLine, (isOge ? '' : (t.q + ' четв.'))].filter(Boolean).join(' · ')}</div>`;
     d.onclick = () => startSession(t, 1);
     d.querySelectorAll('.lvbtn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); startSession(t, Number(b.dataset.l)); }));
     el.appendChild(d);
@@ -8976,18 +9408,19 @@ function startTimer() {
 
 let lastQ = '';
 let usedQ = [];
+function effLvl(t, L) { return (t && t.g >= 5 && t.g <= 9 && L < 3) ? L + 1 : L; }
 function nextQuestion() {
   if (qNum === 0) usedQ = [];
   if (isBoss) {
     const t = P(window.bossPool);
-    const lv = R(1,2);
+    const lv = effLvl(t, R(1,2));
     curTid = t.id;
     for (let i = 0; i < 40; i++) { cur = t.gen(lv); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
     $('qtag').hidden = false;
     $('qtag').textContent = 'Тема: ' + t.n + ' · Уровень: ' + LVL[lv-1];
   } else {
     curTid = topic.id;
-    for (let i = 0; i < 40; i++) { cur = topic.gen(level); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
+    for (let i = 0; i < 40; i++) { cur = topic.gen(effLvl(topic, level)); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
     $('qtag').hidden = true;
   }
   locked = false;
@@ -10377,7 +10810,7 @@ $('btnExample').onclick = () => {
   let cand = null, exTopic = topic, exLv = level;
   for (let i = 0; i < 40 && cur; i++) {
     exTopic = isBoss ? P(window.bossPool) : topic;
-    exLv = isBoss ? R(1, 2) : level;
+    exLv = isBoss ? effLvl(exTopic, R(1, 2)) : effLvl(exTopic, level);
     const c = exTopic.gen(exLv);
     if (c.q !== cur.q) { cand = c; break; }
   }
