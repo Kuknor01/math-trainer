@@ -1462,8 +1462,11 @@ function gFracAdd(L) {
     return { q: `${a}/${d} + ${b}/${d} = ?  (ответ — дробь, например 3/4)`, a: frac(a+b, d), hint: 'Знаменатели одинаковые — складываем числители.', sol: `${a}/${d} + ${b}/${d} = ${frac(a+b, d)}` }; }
   if (L === 2) { const d1 = R(2,9), d2 = R(2,9), n1 = R(1,d1-1), n2 = R(1,d2-1);
     return { q: `${n1}/${d1} + ${n2}/${d2} = ?  (ответ — дробь)`, a: frac(n1*d2 + n2*d1, d1*d2), hint: `Приведи к общему знаменателю ${d1*d2}.`, sol: `1) ${n1}/${d1} = ${n1*d2}/${d1*d2}\n2) ${n2}/${d2} = ${n2*d1}/${d1*d2}\n3) сумма = ${frac(n1*d2+n2*d1, d1*d2)}` }; }
-  const d1 = R(2,6), d2 = R(2,6), d3 = R(2,6), n1 = R(1,d1-1), n2 = R(1,d2-1), n3 = R(1,d3-1);
-  const D = d1*d2*d3, num = n1*(D/d1) + n2*(D/d2) - n3*(D/d3);
+  let d1, d2, d3, n1, n2, n3, D, num;
+  do {
+    d1 = R(2,6); d2 = R(2,6); d3 = R(2,6); n1 = R(1,d1-1); n2 = R(1,d2-1); n3 = R(1,d3-1);
+    D = d1*d2*d3; num = n1*(D/d1) + n2*(D/d2) - n3*(D/d3);
+  } while (num <= 0);
   return { q: `${n1}/${d1} + ${n2}/${d2} − ${n3}/${d3} = ?  (ответ — дробь)`, a: frac(num, D), hint: 'Приведи все три дроби к общему знаменателю и считай по порядку.', sol: `Общий знаменатель: ${D}\n${n1*D/d1}/${D} + ${n2*D/d2}/${D} − ${n3*D/d3}/${D} = ${num}/${D} = ${frac(num,D)}` };
 }
 
@@ -2925,11 +2928,11 @@ function lineSvg(lo, hi, marks) {
   const W = 320, pad = 16, y = 56;
   const X = v => pad + (v - lo) / (hi - lo) * (W - 2 * pad);
   let s = '<line x1="' + (pad - 6) + '" y1="' + y + '" x2="' + (W - pad + 4) + '" y2="' + y + '" stroke="#2a2d37" stroke-width="2"/>';
-  s += '<path d="M' + (W - pad + 1) + ' ' + (y - 4) + ' L' + (W - pad + 9) + ' ' + y + ' L' + (W - pad + 1) + ' ' + (y + 4) + '" fill="#2a2d37"/>';
+  s += '<path d="M' + (W - pad + 1) + ' ' + (y - 4) + ' L' + (W - pad + 9) + ' ' + y + ' L' + (W - pad + 1) + ' ' + (y + 4) + '" fill="currentColor"/>';
   for (let v = lo; v <= hi; v++) {
     const x = X(v);
-    s += '<line x1="' + x.toFixed(1) + '" y1="' + (y - 5) + '" x2="' + x.toFixed(1) + '" y2="' + (y + 5) + '" stroke="#8a91a5" stroke-width="1.2"/>';
-    if (hi - lo <= 24) s += '<text x="' + x.toFixed(1) + '" y="' + (y + 19) + '" text-anchor="middle" font-size="10" fill="#5a6072">' + v + '</text>';
+    s += '<line x1="' + x.toFixed(1) + '" y1="' + (y - 5) + '" x2="' + x.toFixed(1) + '" y2="' + (y + 5) + '" stroke="currentColor" stroke-width="1.2"/>';
+    if (hi - lo <= 24) s += '<text x="' + x.toFixed(1) + '" y="' + (y + 19) + '" text-anchor="middle" font-size="10" fill="currentColor">' + v + '</text>';
   }
   (marks || []).forEach(mk => {
     const x = X(mk.v);
@@ -2957,7 +2960,7 @@ function polysSvg(names) {
   let inner = '';
   list.forEach((nm, i) => {
     inner += polySvg(nm, cxs[i], 40, 29) +
-      '<text x="' + cxs[i] + '" y="88" text-anchor="middle" font-size="11" fill="#5a6072">' + nm + '</text>';
+      '<text x="' + cxs[i] + '" y="88" text-anchor="middle" font-size="11" fill="currentColor">' + nm + '</text>';
   });
   return '<svg viewBox="0 0 192 94" width="192" height="94" class="doli-svg">' + inner + '</svg>';
 }
@@ -3026,10 +3029,10 @@ function funGraphSvg(k, b, x0, yv) {
   for (let v = 0; v <= 90; v += 10) s += '<line x1="' + PX(-3) + '" y1="' + PY(v) + '" x2="' + PX(11) + '" y2="' + PY(v) + '" stroke="#eceef4" stroke-width="1"/>';
   s += '<line x1="' + PX(-3) + '" y1="' + PY(0) + '" x2="' + PX(11.3) + '" y2="' + PY(0) + '" stroke="#2a2d37" stroke-width="1.8"/>';
   s += '<line x1="' + PX(0) + '" y1="' + PY(96) + '" x2="' + PX(0) + '" y2="' + PY(-8) + '" stroke="#2a2d37" stroke-width="1.8"/>';
-  for (let v = -2; v <= 10; v += 2) s += '<text x="' + PX(v) + '" y="' + (PY(0) + 14) + '" text-anchor="middle" font-size="9" fill="#5a6072">' + v + '</text>';
-  for (let v = 20; v <= 80; v += 20) s += '<text x="' + (PX(0) - 6) + '" y="' + (PY(v) + 4) + '" text-anchor="end" font-size="9" fill="#5a6072">' + v + '</text>';
-  s += '<text x="' + PX(11.3) + '" y="' + (PY(0) + 14) + '" font-size="10" fill="#2a2d37">x</text>';
-  s += '<text x="' + (PX(0) - 6) + '" y="' + (PY(96) - 4) + '" font-size="10" fill="#2a2d37">y</text>';
+  for (let v = -2; v <= 10; v += 2) s += '<text x="' + PX(v) + '" y="' + (PY(0) + 14) + '" text-anchor="middle" font-size="9" fill="currentColor">' + v + '</text>';
+  for (let v = 20; v <= 80; v += 20) s += '<text x="' + (PX(0) - 6) + '" y="' + (PY(v) + 4) + '" text-anchor="end" font-size="9" fill="currentColor">' + v + '</text>';
+  s += '<text x="' + PX(11.3) + '" y="' + (PY(0) + 14) + '" font-size="10" fill="currentColor">x</text>';
+  s += '<text x="' + (PX(0) - 6) + '" y="' + (PY(96) - 4) + '" font-size="10" fill="currentColor">y</text>';
   const xa = Math.max(-2, (0 - b) / k), xb = Math.min(11, (96 - b) / k);
   s += '<g clip-path="url(#clipfg)"><line x1="' + PX(xa).toFixed(1) + '" y1="' + PY(k * xa + b).toFixed(1) + '" x2="' + PX(xb).toFixed(1) + '" y2="' + PY(k * xb + b).toFixed(1) + '" stroke="#3b6ef5" stroke-width="2.4"/></g>';
   if (x0 !== null && x0 !== undefined) {
@@ -3051,9 +3054,9 @@ function percBarSvg(p) {
   s += '<rect x="' + x + '" y="' + y + '" width="' + fw.toFixed(1) + '" height="' + h + '" rx="6" fill="#ffd54d" stroke="#2a2d37" stroke-width="1.5"/>';
   s += '<line x1="' + x + '" y1="' + (y + h + 2) + '" x2="' + (x + w) + '" y2="' + (y + h + 2) + '" stroke="#c9d0e0" stroke-width="1"/>';
   s += '<line x1="' + (x + fw).toFixed(1) + '" y1="' + (y + h) + '" x2="' + (x + fw).toFixed(1) + '" y2="' + (y + h + 5) + '" stroke="#b8860b" stroke-width="1.5"/>';
-  s += '<text x="' + x + '" y="' + (y + h + 17) + '" font-size="12" fill="#2a2d37">0</text>';
-  s += '<text x="' + (x + w) + '" y="' + (y + h + 17) + '" text-anchor="end" font-size="12" font-weight="600" fill="#2a2d37">100%</text>';
-  s += '<text x="' + (x + fw).toFixed(1) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="13" font-weight="600" fill="#b8860b">' + p + '%</text>';
+  s += '<text x="' + x + '" y="' + (y + h + 17) + '" font-size="12" fill="currentColor">0</text>';
+  s += '<text x="' + (x + w) + '" y="' + (y + h + 17) + '" text-anchor="end" font-size="12" font-weight="600" fill="currentColor">100%</text>';
+  s += '<text x="' + (x + fw).toFixed(1) + '" y="' + (y - 5) + '" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">' + p + '%</text>';
   return '<svg viewBox="0 0 260 58" width="260" height="58" class="doli-svg">' + s + '</svg>';
 }
 
@@ -3062,7 +3065,7 @@ function rectSvg(a, b, labA, labB) {
   const w = a * sc, h = b * sc;
   const x = (170 - w) / 2, y = (110 - h) / 2 + 8;
   let s = '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="2"/>';
-  if (labA) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="#5a6072">' + labA + '</text>';
+  if (labA) s += '<text x="' + (x + w / 2).toFixed(1) + '" y="' + (y - 6).toFixed(1) + '" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">' + labA + '</text>';
   if (labB) s += '<text x="' + (x - 6).toFixed(1) + '" y="' + (y + h / 2 + 4).toFixed(1) + '" text-anchor="end" font-size="12" font-weight="600" fill="#e05a3a">' + labB + '</text>';
   return '<svg viewBox="0 0 170 110" width="170" height="110" class="doli-svg">' + s + '</svg>';
 }
@@ -3074,9 +3077,9 @@ function rectPairSvg(a, b, c, d) {
   const x1 = (140 - w1) / 2, y1 = (110 - h1) / 2 + 8;
   const x2 = 155 + (135 - w2) / 2, y2 = (110 - h2) / 2 + 8;
   let s = '<rect x="' + x1.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + w1.toFixed(1) + '" height="' + h1.toFixed(1) + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="2"/>';
-  s += '<text x="' + (x1 + w1 / 2).toFixed(1) + '" y="' + (y1 - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#5a6072">' + a + '\u00d7' + b + '</text>';
+  s += '<text x="' + (x1 + w1 / 2).toFixed(1) + '" y="' + (y1 - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">' + a + '\u00d7' + b + '</text>';
   s += '<rect x="' + x2.toFixed(1) + '" y="' + y2.toFixed(1) + '" width="' + w2.toFixed(1) + '" height="' + h2.toFixed(1) + '" fill="#fde8e0" stroke="#2a2d37" stroke-width="2"/>';
-  s += '<text x="' + (x2 + w2 / 2).toFixed(1) + '" y="' + (y2 - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="#5a6072">' + c + '\u00d7' + d + '</text>';
+  s += '<text x="' + (x2 + w2 / 2).toFixed(1) + '" y="' + (y2 - 6).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">' + c + '\u00d7' + d + '</text>';
   return '<svg viewBox="0 0 300 110" width="300" height="110" class="doli-svg">' + s + '</svg>';
 }
 
@@ -3086,14 +3089,14 @@ function moneySvg(entries) {
     for (let i = 0; i < Math.min(e.k, 5); i++) {
       if (e.coin) {
         s += '<circle cx="' + x + '" cy="30" r="12" fill="#ffd54d" stroke="#2a2d37" stroke-width="1.5"/>';
-        s += '<text x="' + x + '" y="34" text-anchor="middle" font-size="9" font-weight="600">' + e.v + '</text>';
+        s += '<text x="' + x + '" y="34" text-anchor="middle" font-size="9" font-weight="600" fill="currentColor">' + e.v + '</text>';
       } else {
         s += '<rect x="' + (x - 15) + '" y="14" width="30" height="19" rx="3" fill="#a5d6a7" stroke="#2a2d37" stroke-width="1.5"/>';
-        s += '<text x="' + x + '" y="27" text-anchor="middle" font-size="8.5" font-weight="600">' + e.v + '</text>';
+        s += '<text x="' + x + '" y="27" text-anchor="middle" font-size="8.5" font-weight="600" fill="currentColor">' + e.v + '</text>';
       }
       x += 32;
     }
-    if (e.k > 5) { s += '<text x="' + (x - 6) + '" y="55" text-anchor="middle" font-size="10" fill="#5a6072">\u00d7' + e.k + '</text>'; x += 20; }
+    if (e.k > 5) { s += '<text x="' + (x - 6) + '" y="55" text-anchor="middle" font-size="10" fill="currentColor">\u00d7' + e.k + '</text>'; x += 20; }
   });
   const vw = Math.min(Math.max(x + 6, 160), 320);
   return '<svg viewBox="0 0 ' + vw + ' 60" width="' + vw + '" height="60" class="doli-svg">' + s + '</svg>';
@@ -3102,19 +3105,19 @@ function moneySvg(entries) {
 function moneyL3Svg(price) {
   return '<svg viewBox="0 0 300 70" width="300" height="70" class="doli-svg">' +
     '<rect x="16" y="26" width="64" height="22" rx="3" fill="#a5d6a7" stroke="#2a2d37" stroke-width="1.5"/>' +
-    '<text x="48" y="41" text-anchor="middle" font-size="10" font-weight="600">100 \u0440\u0443\u0431.</text>' +
+    '<text x="48" y="41" text-anchor="middle" font-size="10" font-weight="600" fill="currentColor">100 \u0440\u0443\u0431.</text>' +
     '<rect x="160" y="16" width="116" height="40" rx="8" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>' +
-    '<text x="218" y="41" text-anchor="middle" font-size="13" font-weight="600">\u0446\u0435\u043d\u0430 ' + price + ' \u0440\u0443\u0431.</text></svg>';
+    '<text x="218" y="41" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">\u0446\u0435\u043d\u0430 ' + price + ' \u0440\u0443\u0431.</text></svg>';
 }
 
 function scaleSvg(a, M) {
   return '<svg viewBox="0 0 320 84" width="320" height="84" class="doli-svg">' +
     '<rect x="12" y="8" width="136" height="68" rx="8" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>' +
-    '<text x="80" y="26" text-anchor="middle" font-size="10" fill="#5a6072">\u043a\u0430\u0440\u0442\u0430</text>' +
+    '<text x="80" y="26" text-anchor="middle" font-size="10" fill="currentColor">\u043a\u0430\u0440\u0442\u0430</text>' +
     '<line x1="42" y1="52" x2="' + (42 + Math.min(a * 8, 96)) + '" y2="52" stroke="#3b6ef5" stroke-width="3"/>' +
     '<text x="' + (42 + Math.min(a * 8, 96) / 2) + '" y="45" text-anchor="middle" font-size="11" font-weight="600" fill="#3b6ef5">' + a + ' \u0441\u043c</text>' +
-    '<text x="240" y="50" text-anchor="middle" font-size="15" font-weight="600">1 : ' + M + '</text>' +
-    '<path d="M162 46 L216 46" stroke="#8a91a5" stroke-width="1.5" stroke-dasharray="4 3"/>' +
+    '<text x="240" y="50" text-anchor="middle" font-size="15" font-weight="600" fill="currentColor">1 : ' + M + '</text>' +
+    '<path d="M162 46 L216 46" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>' +
     '</svg>';
 }
 
@@ -3128,14 +3131,14 @@ function coordSvg(pts) {
   }
   s += '<line x1="' + PX(-6) + '" y1="' + oy + '" x2="' + PX(6.7) + '" y2="' + oy + '" stroke="#2a2d37" stroke-width="1.8"/>';
   s += '<line x1="' + ox + '" y1="' + PY(6.7) + '" x2="' + ox + '" y2="' + PY(-6) + '" stroke="#2a2d37" stroke-width="1.8"/>';
-  s += '<text x="' + (PX(-6) - 8) + '" y="' + (oy + 13) + '" font-size="9" fill="#5a6072">' + (-6) + '</text>';
-  s += '<text x="' + (PX(6) - 5) + '" y="' + (oy + 13) + '" font-size="9" fill="#5a6072">6</text>';
-  s += '<text x="' + (ox - 14) + '" y="' + (PY(6) + 4) + '" font-size="9" fill="#5a6072">6</text>';
-  s += '<text x="' + (ox - 14) + '" y="' + (PY(-6) + 4) + '" font-size="9" fill="#5a6072">' + (-6) + '</text>';
+  s += '<text x="' + (PX(-6) - 8) + '" y="' + (oy + 13) + '" font-size="9" fill="currentColor">' + (-6) + '</text>';
+  s += '<text x="' + (PX(6) - 5) + '" y="' + (oy + 13) + '" font-size="9" fill="currentColor">6</text>';
+  s += '<text x="' + (ox - 14) + '" y="' + (PY(6) + 4) + '" font-size="9" fill="currentColor">6</text>';
+  s += '<text x="' + (ox - 14) + '" y="' + (PY(-6) + 4) + '" font-size="9" fill="currentColor">' + (-6) + '</text>';
   pts.forEach((p, i) => {
     s += '<circle cx="' + PX(p[0]) + '" cy="' + PY(p[1]) + '" r="4" fill="#e05a3a"/>';
     const lab = String.fromCharCode(65 + i) + '(' + p[0] + '; ' + p[1] + ')';
-    s += '<text x="' + (PX(p[0]) + 6) + '" y="' + (PY(p[1]) - 7) + '" font-size="10" font-weight="600" fill="#2a2d37">' + lab + '</text>';
+    s += '<text x="' + (PX(p[0]) + 6) + '" y="' + (PY(p[1]) - 7) + '" font-size="10" font-weight="600" fill="currentColor">' + lab + '</text>';
   });
   return '<svg viewBox="0 0 220 220" width="220" height="220" class="doli-svg">' + s + '</svg>';
 }
@@ -3212,7 +3215,7 @@ function exSeg(y, h, x, w, fill, dash) {
   return '<rect x="' + x.toFixed(1) + '" y="' + y + '" width="' + Math.max(w, 6).toFixed(1) + '" height="' + h + '" rx="4" fill="' + fill + '" stroke="#2a2d37" stroke-width="1.5"' + (dash ? ' stroke-dasharray="5 3"' : '') + '/>';
 }
 function exTxt(x, y, t, size, fill, anchor) {
-  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 11.5) + '" font-weight="600" fill="' + (fill || '#5a6072') + '">' + t + '</text>';
+  return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="' + (size || 11.5) + '" font-weight="600" fill="' + (fill || 'currentColor') + '">' + t + '</text>';
 }
 
 function svgLen(c) {
@@ -3224,7 +3227,7 @@ function svgLen(c) {
     let s = exTxt(X0 + BW / 2, 18, 'вся лента: ' + a + ' см');
     s += exSeg(26, 32, X0, wB, '#e0766e');
     s += exSeg(26, 32, X0 + wB, wR, '#ffd54d');
-    if (wR > 46) s += exTxt(X0 + wB + wR / 2, 46, '?', 15, '#2a2d37');
+    if (wR > 46) s += exTxt(X0 + wB + wR / 2, 46, '?', 15, 'currentColor');
     s += exTxt(X0 + wB / 2, 75, 'отрезали: ' + b + ' см');
     s += exTxt(X0 + wB + wR / 2, 75, 'осталось: ?');
     return exSvg(86, s);
@@ -3281,7 +3284,7 @@ function svgWas(c) {
     let s = exTxt(X0 + BW / 2, 22, 'было: ' + N);
     s += exSeg(28, 32, X0, wL, '#ffd54d');
     s += exSeg(28, 32, X0 + wL, wR, '#e0766e');
-    if (wL > 46) s += exTxt(X0 + wL / 2, 48, '?', 15, '#2a2d37');
+    if (wL > 46) s += exTxt(X0 + wL / 2, 48, '?', 15, 'currentColor');
     s += exTxt(X0 + wL / 2, 77, 'осталось: ?');
     s += exTxt(X0 + wL + wR / 2, 77, minusWord + ': ' + b);
     return exSvg(88, s);
@@ -3297,7 +3300,7 @@ function svgWas(c) {
     s += exTxt(X0 + wA + wB / 2, 67, plusWord + ': ' + b);
     s += exSeg(80, 28, X0, wL, '#ffd54d');
     s += exSeg(80, 28, X0 + wL, wC, '#e0766e');
-    if (wL > 46) s += exTxt(X0 + wL / 2, 98, '?', 15, '#2a2d37');
+    if (wL > 46) s += exTxt(X0 + wL / 2, 98, '?', 15, 'currentColor');
     s += exTxt(X0 + wL / 2, 125, 'стало: ?');
     s += exTxt(X0 + wL + wC / 2, 125, minusWord + ': ' + cc);
     return exSvg(134, s);
@@ -3317,7 +3320,7 @@ function svgCmp(c) {
   s += exTxt(X0 + BW / 2, 59, 'большее: ' + A);
   s += exSeg(70, 26, X0, wB, '#ffd54d');
   s += exSeg(70, 26, X0 + wB, wQ, '#e8eaf2', true);
-  if (wB > 40) s += exTxt(X0 + wB / 2, 87, String(B), 13, '#2a2d37');
+  if (wB > 40) s += exTxt(X0 + wB / 2, 87, String(B), 13, 'currentColor');
   if (wQ > 46) s += exTxt(X0 + wB + wQ / 2, 87, '?', 14, '#3b6ef5');
   s += exTxt(X0 + wB / 2, 113, 'меньшее: ' + B);
   s += exTxt(X0 + wB + wQ / 2, 113, 'разница: ?');
@@ -3332,7 +3335,7 @@ function svgMul(c) {
   if (a * b <= 100) {
     const step = 13;
     const W = cols * step + 20, H = rows * step + 34;
-    let s = exTxt(W / 2, 14, a + ' × ' + b, 12.5, '#2a2d37');
+    let s = exTxt(W / 2, 14, a + ' × ' + b, 12.5, 'currentColor');
     for (let i = 0; i < rows; i++) for (let j = 0; j < cols; j++)
       s += '<circle cx="' + (14 + j * step) + '" cy="' + (30 + i * step) + '" r="3.6" fill="#3b6ef5"/>';
     return exSvg(H, s, W);
@@ -3340,7 +3343,7 @@ function svgMul(c) {
   if (a * b <= 500) {
     const cell = Math.min(10, Math.floor(230 / cols), Math.floor(170 / rows));
     const w = cols * cell, h = rows * cell;
-    let s = exTxt(20 + w / 2, 14, a + ' × ' + b, 12.5, '#2a2d37');
+    let s = exTxt(20 + w / 2, 14, a + ' × ' + b, 12.5, 'currentColor');
     s += '<rect x="20" y="24" width="' + w + '" height="' + h + '" fill="#e8eaf2" stroke="#2a2d37" stroke-width="1.5"/>';
     for (let j = 1; j < cols; j++) s += '<line x1="' + (20 + j * cell) + '" y1="24" x2="' + (20 + j * cell) + '" y2="' + (24 + h) + '" stroke="#98a2b8" stroke-width="0.7"/>';
     for (let i = 1; i < rows; i++) s += '<line x1="20" y1="' + (24 + i * cell) + '" x2="' + (20 + w) + '" y2="' + (24 + i * cell) + '" stroke="#98a2b8" stroke-width="0.7"/>';
@@ -3357,7 +3360,7 @@ function svgDiv(c) {
   const per = a / b, step = 14;
   if (per > 20 || b > 10) return null;
   const W = b * step + 24, H = per * step + 42;
-  let s = exTxt(W / 2, 14, a + ' : ' + b + ' — делим на ' + b + ((b % 10 === 2 || b % 10 === 3 || b % 10 === 4) ? ' группы' : ' групп'), 11.5, '#5a6072');
+  let s = exTxt(W / 2, 14, a + ' : ' + b + ' — делим на ' + b + ((b % 10 === 2 || b % 10 === 3 || b % 10 === 4) ? ' группы' : ' групп'), 11.5, 'currentColor');
   for (let i = 0; i < per; i++) for (let j = 0; j < b; j++)
     s += '<circle cx="' + (14 + j * step) + '" cy="' + (30 + i * step) + '" r="4" fill="#3b6ef5"/>';
   s += exTxt(W / 2, H - 6, 'в каждой группе: ?', 11.5, '#3b6ef5');
@@ -3441,10 +3444,10 @@ function svgPack(c) {
     let s = exTxt(X0 + wBox / 2, 16, 'всего: ' + total);
     s += '<rect x="' + X0 + '" y="26" width="' + wBox + '" height="40" rx="6" fill="#fffdf4" stroke="#2a2d37" stroke-width="1.5"/>';
     for (let j = 0; j < per; j++) s += '<circle cx="' + (X0 + 8 + j * step + step / 2) + '" cy="46" r="4" fill="#3b6ef5"/>';
-    s += exTxt(X0 + wBox / 2, 82, 'коробка: по ' + per, 10.5, '#5a6072');
+    s += exTxt(X0 + wBox / 2, 82, 'коробка: по ' + per, 10.5, 'currentColor');
     s += exSeg(26, 40, X0 + wBox + 10, 280 - wBox - 10, '#e8eaf2', true);
     s += exTxt(X0 + wBox + 10 + (280 - wBox - 10) / 2, 50, '?', 15, '#3b6ef5');
-    s += exTxt(X0 + wBox + 10 + (280 - wBox - 10) / 2, 82, 'остальные коробки: ?', 10.5, '#5a6072');
+    s += exTxt(X0 + wBox + 10 + (280 - wBox - 10) / 2, 82, 'остальные коробки: ?', 10.5, 'currentColor');
     return exSvg(94, s);
   }
   m = c.q.match(/по (\d+) \S+? , всего (\d+) \S+/) || c.q.match(/по (\d+) .+?, всего (\d+)/);
@@ -3467,7 +3470,7 @@ function svgPack(c) {
     if (total > 60) return null;
     const cs = svgCells(total, 26, 30, '#3b6ef5', total - rest, '#3b6ef5');
     let s = exTxt(cs.X0 + cs.BW / 2, 18, 'всего: ' + total);
-    if (cs.cw * rest > 40) s += exTxt(cs.X0 + (total - rest) * cs.cw + (cs.cw * rest) / 2, 45, 'осталось', 10.5, '#5a6072');
+    if (cs.cw * rest > 40) s += exTxt(cs.X0 + (total - rest) * cs.cw + (cs.cw * rest) / 2, 45, 'осталось', 10.5, 'currentColor');
     s += exTxt(cs.X0 + cs.BW / 2, 73, 'в пакеты по ' + per + ' — полных пакетов: ?');
     return exSvg(84, s);
   }
@@ -3511,7 +3514,7 @@ function svgTake(c) {
     s += exSeg(26, 32, X0, wL, '#ffd54d');
     s += exSeg(26, 32, X0 + wL, wK1, '#e0766e');
     s += exSeg(26, 32, X0 + wL + wK1, wK2, '#e0766e');
-    if (wL > 46) s += exTxt(X0 + wL / 2, 46, '?', 15, '#2a2d37');
+    if (wL > 46) s += exTxt(X0 + wL / 2, 46, '?', 15, 'currentColor');
     s += exTxt(X0 + wL / 2, 75, 'осталось: ?');
     s += exTxt(X0 + wL + wK1 / 2, 75, 'взяли: ' + k1);
     s += exTxt(X0 + wL + wK1 + wK2 / 2, 75, 'ещё: ' + k2);
@@ -3535,12 +3538,12 @@ function svgTimes(c) {
   let bars = '';
   for (let i = 0; i < n; i++) bars += exSeg(64, 24, X0 + i * wA, wA - 2, i % 2 ? '#f7cf3c' : '#ffd54d');
   s += bars;
-  if (wA > 30) s += exTxt(X0 + wA / 2, 80, String(a), 12, '#2a2d37');
+  if (wA > 30) s += exTxt(X0 + wA / 2, 80, String(a), 12, 'currentColor');
   s += exTxt(X0 + BW / 2, 105, 'в ' + n + ' раза больше — это ' + n + ' по ' + a + ': ?', 11.5, '#3b6ef5');
   let under = '';
   if (/вместе/.test(c.q)) under = 'вместе: ?';
   else if (/старше|больше\b/.test(c.q)) under = '';
-  if (under) s += exTxt(X0 + BW / 2, 122, under, 12, '#2a2d37');
+  if (under) s += exTxt(X0 + BW / 2, 122, under, 12, 'currentColor');
   return exSvg(under ? 134 : 116, s);
 }
 
@@ -3559,7 +3562,7 @@ function svgHalf(c) {
     }
     let s = exSeg(26, 32, X0, BW / 2, '#ffd54d') + exSeg(26, 32, X0 + BW / 2, BW / 2, '#e8eaf2');
     s += exTxt(X0 + BW / 4, 46, '?', 15, '#3b6ef5');
-    s += exTxt(X0 + 3 * BW / 4, 46, '?', 15, '#5a6072');
+    s += exTxt(X0 + 3 * BW / 4, 46, '?', 15, 'currentColor');
     s += exTxt(X0 + BW / 2, 75, 'число: ' + N + ' — половина: ?');
     return exSvg(86, s);
   }
@@ -3569,7 +3572,7 @@ function svgHalf(c) {
     let s = '';
     for (let i = 0; i < 4; i++) {
       s += exSeg(26, 32, X0 + i * BW / 4, BW / 4 - 3, i === 0 ? '#ffd54d' : '#e8eaf2');
-      s += exTxt(X0 + (i + 0.5) * BW / 4, 46, i === 0 ? 'четверть: ?' : '?', 11, i === 0 ? '#3b6ef5' : '#5a6072');
+      s += exTxt(X0 + (i + 0.5) * BW / 4, 46, i === 0 ? 'четверть: ?' : '?', 11, i === 0 ? '#3b6ef5' : 'currentColor');
     }
     s += exTxt(X0 + BW / 2, 75, 'число: ' + N + ' — делим на 4 части');
     return exSvg(86, s);
@@ -3681,7 +3684,7 @@ function svgPoly(c) {
     if (i === lens.length - 1) s += '<circle cx="' + x2.toFixed(1) + '" cy="' + yy2.toFixed(1) + '" r="3" fill="#2a2d37"/>';
     const lbl = isQ ? '?' : String(lens[i]);
     const above = yy2 < yy1;
-    s += exTxt((x1 + x2) / 2, ((yy1 + yy2) / 2) + (above ? -9 : 17), lbl, 13, isQ ? '#3b6ef5' : '#2a2d37');
+    s += exTxt((x1 + x2) / 2, ((yy1 + yy2) / 2) + (above ? -9 : 17), lbl, 13, isQ ? '#3b6ef5' : 'currentColor');
   }
   if (total > 0) s += exTxt(160, 16, 'вся ломаная: ' + total + ' см');
   return exSvg(H, s);
@@ -6925,7 +6928,7 @@ function colSvg(aCol, bCol, op) {
   const W = 14 + cells * cw + 14, H = 124;
   const rightX = W - 14;
   const opX = rightX - cells * cw;
-  const fnt = 'font-family="monospace" font-size="24" fill="#2a2d37"';
+  const fnt = 'font-family="monospace" font-size="24" fill="currentColor"';
   const t1 = '<text x="' + rightX + '" y="28" text-anchor="end" ' + fnt + '>' + aCol + '</text>';
   const t2 = '<text x="' + rightX + '" y="56" text-anchor="end" ' + fnt + '>' + bCol + '</text>';
   const ts = '<text x="' + (opX + 4) + '" y="56" ' + fnt + '>' + op + '</text>';
@@ -7004,7 +7007,7 @@ function colDivSvg(aCol, bCol) {
   const dxR = 14 + aCol.length * cw;
   const vx = dxR + 6;
   const qx = vx + 10;
-  const fnt = 'font-family="monospace" font-size="24" fill="#2a2d37"';
+  const fnt = 'font-family="monospace" font-size="24" fill="currentColor"';
   const tA = '<text x="' + dxR + '" y="30" text-anchor="end" ' + fnt + '>' + aCol + '</text>';
   const tB = '<text x="' + qx + '" y="30" ' + fnt + '>' + bCol + '</text>';
   const vl = '<line x1="' + vx + '" y1="10" x2="' + vx + '" y2="66" stroke="#2a2d37" stroke-width="1.5"/>';
