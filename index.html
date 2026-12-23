@@ -125,6 +125,12 @@ h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height:
 .feat.c3 .ico { background: rgba(46,180,136,.16); color: #1f7a5a; }
 .feat b { display: block; margin-bottom: 6px; font-size: 17px; font-weight: 800; }
 .feat p { font-size: 14.5px; color: var(--muted); }
+.trialcard { display: flex; align-items: center; justify-content: space-between; gap: 16px; background: var(--card); border-radius: 22px; box-shadow: var(--cardshadow); padding: 18px 22px; margin-top: 16px; flex-wrap: wrap; }
+.trialcard b { display: block; font-size: 17px; margin-bottom: 4px; }
+.trialcard p { font-size: 14.5px; color: var(--muted); margin: 0; max-width: 640px; }
+.revq { font-size: 15px; font-style: italic; color: var(--text); margin: 0 0 10px; }
+.revby { font-size: 13.5px; color: var(--muted); font-weight: 600; }
+.revmore { text-align: center; margin-top: 18px; }
 
 /* ---------- Полоса цифр ---------- */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
@@ -402,6 +408,13 @@ html.tdark .footer .flinks a { color: inherit; }
       <div class="pricecard best"><span class="badge">Дешевле часа с репетитором</span><span class="pname">Год</span><span class="pval">1249 ₽</span><span class="pper">≈ 104 ₽ в месяц</span><button class="buybtn" type="button" onclick="lwBuy('year')">Купить</button></div>
       <div class="pricecard"><span class="badge">На все каникулы</span><span class="pname">Лето</span><span class="pval">690 ₽</span><span class="pper">12 месяцев · летняя цена</span><button class="buybtn" id="buySummer" type="button" onclick="lwBuy('summer')" hidden="">Купить</button><span class="buylater" id="summerLater">Появится 1 июня</span></div>
     </div>
+    <div class="trialcard">
+      <div>
+        <b>Попробуйте бесплатно</b>
+        <p>Откройте тренажёр без регистрации — первая тема на пробу: один тренировочный круг, чтобы понять, подходит ли формат ребёнку.</p>
+      </div>
+      <a class="btn ghost" href="/app.html">Открыть тренажёр</a>
+    </div>
     <p class="note">Подписка привязывается к почте и работает на 3 устройствах. Есть ознакомительный доступ: одна тема и один тренировочный круг. Ученики групп учителя получают доступ без отдельной оплаты. Уже оплатили? Код из письма активируется в тренажёре — <a href="/app.html">открыть тренажёр</a>.</p>
   </section>
 
@@ -426,6 +439,24 @@ html.tdark .footer .flinks a { color: inherit; }
       <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Минимум хлопот</b><p>Никаких установок и ручных проверок: задания и статистика уже готовы. Пять минут на настройку — и класс занимается.</p></div>
     </div>
     <p style="text-align:center; margin-top:18px;"><a class="btn primary" href="/teacher.html">Открыть кабинет учителя</a> <a class="btn ghost" href="/app.html">Посмотреть тренажёр</a></p>
+  </section>
+
+    <section class="reveal" id="reviews">
+    <h2>Что говорят <span class="hl">родители и ученики</span></h2>
+    <p class="secsub">Отзывы учеников тренажёра — и родителей, которые занимаются с его автором. Рейтинг Кирилла на Профи.ру и Avito — 5 из 5.</p>
+    <div class="grid">
+      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="revq">«Ева попробовала — ей понравилось! Будем пробовать дальше».</p><span class="revby">— мама Евы, 2 класс</span></div>
+      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="revq">«Прикольная идея с математическим тамагочи — вдохновляет зайти завтра и порешать другие задания».</p><span class="revby">— Милана, 6 класс</span></div>
+      <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p class="revq">«Репетитора рекомендую: с ребёнком комфортно, находит подход к ребёнку, доступно объясняет».</p><span class="revby">— Евгений, о занятиях с Кириллом</span></div>
+      <div class="feat revextra c1" hidden=""><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p class="revq">«Дочь занимается с Кириллом почти два месяца. Сейчас у неё хорошие результаты, сам Кирилл очень доброжелательный, терпеливый, спокойный. Будем продолжать и дальше, конечно же рекомендую!»</p><span class="revby">— Viktoria, о занятиях с Кириллом</span></div>
+      <div class="feat revextra c2" hidden=""><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p class="revq">«Кирилл помог повысить успеваемость ребёнка, повысить интерес к учёбе. Спасибо за отличную работу!»</p><span class="revby">— Надежда Гурова, о занятиях с Кириллом</span></div>
+      <div class="feat revextra c3" hidden=""><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p class="revq">«Обратился за помощью в математике для сына, который учится в 8 классе. Очень приятный молодой человек, быстро нашёл контакт с моим сыном. Продолжаем работать, чтобы достичь результата, спасибо!»</p><span class="revby">— Иван, о занятиях с Кириллом</span></div>
+      <div class="feat revextra c1" hidden=""><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p class="revq">«Благодарю Кирилла за профессионализм, терпение, обязательность, умение заинтересовать ребёнка! Нам очень повезло встретить такого учителя — большая удача!»</p><span class="revby">— Савченко Ирина, о занятиях с Кириллом</span></div>
+      <div class="feat revextra c2" hidden=""><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8L2.2 9.1l6.9-.8z"/></svg></div><p class="revq">«Выбрала Кирилла, чтобы найти подход к сыну на «мужском языке». Контакт был найден быстро. Перешли в долгосрочную работу по математике. Результат: сын стал лучше разбираться в предметах».</p><span class="revby">— VV, о занятиях с Кириллом</span></div>
+    <div class="revmore"><button class="btn ghost" type="button" onclick="document.querySelectorAll('.revextra').forEach(function(e){ e.hidden = false; }); this.parentElement.hidden = true;">Показать все отзывы</button></div>
+</div>
+  </section>
+  </section>
   </section>
 
   <section class="reveal">
