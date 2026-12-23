@@ -198,7 +198,10 @@
     .authconsent { max-width: 440px; margin-left: auto; margin-right: auto; }
     .autherr { max-width: 440px; margin: 0 auto 6px; }
     .authnote { max-width: 520px; margin-left: auto; margin-right: auto; }
+    .authinner > * { max-width: 440px; margin-left: auto; margin-right: auto; }
   }
+  .authinner { display: flex; flex-direction: column; }
+  .authinner > * { width: 100%; }
   .wrow2 { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 10px; margin: 2px 0 4px; }
   .wcard { display: flex; flex-direction: column; gap: 7px; align-items: center; text-align: center; padding: 16px 12px 14px; border: 1.5px solid #e5e0d4; border-radius: 16px; background: #faf9f5; }
   .wcard .wico { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(255,174,28,.14); color: #b9741a; }
@@ -373,6 +376,10 @@
 .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 3px; line-height: 1.2; }
   .frac .fnum { padding: 0 5px; border-bottom: 1.6px solid currentColor; }
   .frac .fden { padding: 0 5px; }
+  .bigfrac { display: flex; justify-content: center; margin: 10px 0 2px; }
+  .bigfrac > .frac { font-size: 1.3em; margin: 0 8px; }
+  .bigfrac .frac .frac { font-size: 0.78em; }
+  @media (max-width: 480px) { .bigfrac > .frac { font-size: 1.05em; } .bigfrac .frac .frac { font-size: 0.72em; } }
 .anshint { font-size: 12.5px; color: #7a8095; margin: 8px 2px 0; }
   @media (max-width: 480px) { .logo { width: 64px; height: 64px; border-radius: 14px; } }
 
@@ -1024,6 +1031,7 @@
     </div>
     <div class="authcard" id="authRegister" hidden>
       <h2 id="regTitle">Регистрация ученика</h2>
+      <div class="authinner">
       <p class="authnote" id="regModeNote"></p>
       <input class="ainput" id="regEmail" type="email" placeholder="Email (тот же, что при оплате подписки)" autocomplete="off">
       <input class="ainput" id="regName" placeholder="Имя ученика" autocomplete="off">
@@ -1048,9 +1056,11 @@
         <button class="btn btn-ghost" id="btnBackToWelcome">Назад</button>
       </div>
       <p class="authnote">PIN-код нужен, чтобы другой ученик на этом устройстве не открыл чужую статистику. Профиль хранится в этом браузере.</p>
+      </div>
     </div>
     <div class="authcard" id="authLogin" hidden>
       <h2>Вход</h2>
+      <div class="authinner">
       <select class="ainput" id="loginUser"></select>
       <input class="ainput" id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код">
       <div class="autherr" id="loginErr"></div>
@@ -1059,9 +1069,11 @@
         <button class="btn btn-ghost" id="btnToRegister">Зарегистрировать нового ученика</button>
         <button class="btn btn-ghost" id="btnGuest2">Гость</button>
       </div>
+      </div>
     </div>
     <div class="authcard" id="authEnter" hidden>
       <h2>Вход по личному коду</h2>
+      <div class="authinner">
       <p class="authnote">Код выдаётся при создании профиля. Он один и тот же на всех устройствах — так прогресс не задваивается.</p>
       <input class="ainput" id="enterCode" placeholder="Личный код, например K7PW-2M4C" maxlength="12" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="enterPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код профиля (4 цифры)">
@@ -1070,9 +1082,11 @@
         <button class="btn btn-primary" id="btnEnter">Войти</button>
         <button class="btn btn-ghost" id="btnBackToWelcome2">Назад</button>
       </div>
+      </div>
     </div>
     <div class="authcard" id="authEnterGroup" hidden>
       <h2>Вход в класс</h2>
+      <div class="authinner">
       <p class="authnote">Код класса, имя и PIN-код — те же, что при регистрации.</p>
       <input class="ainput" id="enterGroup" placeholder="Код класса, например XK3JMY" maxlength="24" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="enterName" placeholder="Имя (псевдоним) из регистрации" autocomplete="off">
@@ -1084,9 +1098,11 @@
         <button class="btn btn-ghost" id="btnBackToWelcome3">Назад</button>
         <a class="authfoot" id="btnToEnterCode" href="#">Проблемы со входом?</a>
       </div>
+      </div>
     </div>
     <div class="authcard" id="authEnterSolo" hidden>
       <h2>Вход по почте</h2>
+      <div class="authinner">
       <p class="authnote">Почта и PIN-код — те же, что при создании профиля.</p>
       <input class="ainput" id="enterEmail" type="email" placeholder="Email" autocomplete="off">
       <input class="ainput" id="enterPin2" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код профиля (4 цифры)">
@@ -1106,14 +1122,17 @@
         <button class="btn btn-primary" id="btnForgotSend" style="width:100%">Выслать код</button>
         <button class="btn btn-primary" id="btnForgotReset" hidden style="width:100%">Сменить PIN и войти</button>
       </div>
+      </div>
     </div>
     <div class="authcard" id="authCoded" hidden>
       <h2>Профиль готов!</h2>
+      <div class="authinner">
       <p class="authnote">Код восстановления — по нему ученик войдёт с любого устройства, даже если забудет PIN. Прогресс не задвоится.</p>
       <div class="scode" id="scodeBig">—</div>
       <div class="authcol">
         <button class="btn btn-ghost" id="btnCopyCode">Скопировать код</button>
         <button class="btn btn-primary" id="btnCodedGo">Понятно, начнём</button>
+      </div>
       </div>
     </div>
   </div>
@@ -1503,8 +1522,120 @@ function gPercent(L) {
   const p = P([5,10,15,20,25,30,40,50,75]), N = R(2,40)*20;
   if (L === 1) return { q: `Найдите ${p}% от ${N}.`, a: N*p/100, hint: `${p}% — это ${p}/100. Сначала найди 1%.`, sol: `1) 1% = ${N}/100 = ${N/100}\n2) ${p}% = ${N/100} × ${p} = ${N*p/100}` };
   if (L === 2) return { q: `${p}% числа равны ${N*p/100}. Найдите число.`, a: N, hint: 'Сначала найди 1%, потом умножь на 100.', sol: `1) 1% = ${N*p/100} : ${p} = ${N/100}\n2) число = ${N/100} × 100 = ${N}` };
+  if (L === 3) return gPercentOge();
   const A = N*p/100;
   return { q: `Сколько процентов число ${A} составляет от ${N}? В ответе — число процентов.`, a: p, hint: 'A : B × 100%.', sol: `${A} : ${N} × 100 = ${A*100/N}%` };
+}
+
+// ===== ОГЭ-пример: «Найдите число, X% которого равны значению выражения» =====
+let OGE_CACHE = null;
+function ratN(n, d) { if (d < 0) { n = -n; d = -d; } const g = gcd(Math.abs(n), d) || 1; return [n / g, d / g]; }
+function radd(a, b) { return ratN(a[0] * b[1] + b[0] * a[1], a[1] * b[1]); }
+function rsub(a, b) { return ratN(a[0] * b[1] - b[0] * a[1], a[1] * b[1]); }
+function rmul(a, b) { return ratN(a[0] * b[0], a[1] * b[1]); }
+function rdiv(a, b) { return ratN(a[0] * b[1], a[1] * b[0]); }
+function decStr(f) { return f[1] === 1 ? String(f[0]) : String(f[0] / f[1]).replace('.', ','); }
+function strFrac(f) {
+  if (f[1] === 1) return String(f[0]);
+  const nice = [2, 4, 5, 8, 10, 16, 20, 25, 40, 50, 100];
+  if (nice.indexOf(f[1]) >= 0 && String(f[0] / f[1]).length <= 7) return decStr(f);
+  return f[0] + '/' + f[1];
+}
+function ogMix() { const d = P([2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 20, 24, 32]); let n = R(1, Math.min(13, d - 1)); while (gcd(n, d) !== 1) n = R(1, Math.min(13, d - 1)); return [R(1, 2), n, d]; }
+function mixVal(m) { return radd([m[0], 1], [m[1], m[2]]); }
+function mixStr(m) { return m[0] + ' ' + m[1] + '/' + m[2]; }
+function mixHtml(m) { return m[0] + ' ' + fracHtml(m[1], m[2]); }
+function ogeCache() {
+  const DSET = [[1, 2], [3, 2], [5, 2], [1, 5], [6, 5], [2, 5], [4, 5]];
+  const FD = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 16, 20, 24, 32];
+  const ED = [2, 3, 4, 5, 6, 8, 10, 12];
+  const u1s = [];
+  for (let i1 = 0; i1 < DSET.length; i1++) for (let w = 1; w <= 2; w++) for (let di = 0; di < FD.length; di++) {
+    const d = FD[di];
+    for (let n = 1; n <= Math.min(13, d - 1); n++) {
+      if (gcd(n, d) !== 1) continue;
+      const u = rdiv(DSET[i1], radd([w, 1], [n, d]));
+      if (u[1] <= 12 && u[0] / u[1] > 0.05 && u[0] / u[1] < 5) u1s.push({ A1: DSET[i1], b: [w, n, d], u });
+    }
+  }
+  const mixDivs = [];
+  for (let w2 = 1; w2 <= 2; w2++) for (let di2 = 0; di2 < FD.length; di2++) {
+    const d2 = FD[di2];
+    for (let n2 = 1; n2 <= Math.min(13, d2 - 1); n2++) {
+      if (gcd(n2, d2) !== 1) continue;
+      const A2 = radd([w2, 1], [n2, d2]);
+      if (A2[0] / A2[1] >= 4) continue;
+      for (let w3 = 1; w3 <= 2; w3++) for (let di3 = 0; di3 < FD.length; di3++) {
+        const d3 = FD[di3];
+        for (let n3 = 1; n3 <= Math.min(13, d3 - 1); n3++) {
+          if (gcd(n3, d3) !== 1) continue;
+          if (w2 === w3 && n2 === n3 && d2 === d3) continue;
+          const u = rdiv(A2, radd([w3, 1], [n3, d3]));
+          if (u[1] <= 12 && u[0] / u[1] > 0.05 && u[0] / u[1] < 5) mixDivs.push({ a: [w2, n2, d2], b: [w3, n3, d3], u });
+        }
+      }
+    }
+  }
+  const zList = [];
+  for (let di = 0; di < DSET.length; di++) for (let ei = 0; ei < ED.length; ei++) {
+    const Ed = ED[ei];
+    for (let En = 1; En < Ed; En++) {
+      if (gcd(En, Ed) !== 1) continue;
+      const S1 = radd(DSET[di], [En, Ed]);
+      for (let fw = 1; fw <= 2; fw++) for (let fi = 0; fi < FD.length; fi++) {
+        const fd = FD[fi];
+        for (let fn = 1; fn <= Math.min(13, fd - 1); fn++) {
+          if (gcd(fn, fd) !== 1) continue;
+          const Z = rdiv(S1, radd([fw, 1], [fn, fd]));
+          if (Z[0] > 0 && Z[0] / Z[1] >= 0.08 && Z[0] / Z[1] <= 3.5 && Z[1] <= 12) zList.push({ S1, D: DSET[di], En, Ed, fw, fn, fd, Z });
+        }
+      }
+    }
+  }
+  OGE_CACHE = { u1s, mixDivs, zList };
+}
+function gPercentOge() {
+  if (!OGE_CACHE) ogeCache();
+  const C = OGE_CACHE;
+  for (let attempt = 0; attempt < 120; attempt++) {
+    const u1c = C.u1s[R(0, C.u1s.length - 1)];
+    const u2c = C.mixDivs[R(0, C.mixDivs.length - 1)];
+    if (u1c.u[0] === u2c.u[0] && u1c.u[1] === u2c.u[1]) continue;
+    const cd = P([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]); let cn = R(1, Math.min(11, cd - 1));
+    while (gcd(cn, cd) !== 1) cn = R(1, Math.min(11, cd - 1));
+    const c = [cn, cd];
+    const U = rsub(radd(u1c.u, u2c.u), c);
+    const uv = U[0] / U[1];
+    if (U[0] <= 0 || uv < 0.2 || uv > 4.5 || U[1] > 120) continue;
+    let found = null;
+    for (let zi = 0; zi < 300 && !found; zi++) {
+      const zc = C.zList[R(0, C.zList.length - 1)];
+      const V = rdiv(U, zc.Z);
+      if (V[0] <= 0 || V[1] > 20) continue;
+      const X = P([15, 20, 25, 30, 35, 40, 45, 50, 60, 65, 70, 75, 80]);
+      const num = V[0] * 100, den = V[1] * X;
+      if (num % den === 0) {
+        const N = num / den;
+        if (N >= 40 && N <= 300) found = { zc, X, N, V };
+      }
+    }
+    if (!found) continue;
+    const t = { A1: u1c.A1, b1: u1c.b, a2: u2c.a, b2: u2c.b, c, u1: u1c.u, u2: u2c.u, U, S1: found.zc.S1, Z: found.zc.Z, X: found.X, N: found.N, D: found.zc.D, En: found.zc.En, Ed: found.zc.Ed, fw: found.zc.fw, fn: found.zc.fn, fd: found.zc.fd };
+    const numQ = decStr(t.A1) + ' : ' + mixStr(t.b1) + ' + ' + mixStr(t.a2) + ' : ' + mixStr(t.b2) + ' \u2212 ' + t.c[0] + '/' + t.c[1];
+    const denQ = '(' + decStr(t.D) + ' + ' + t.En + '/' + t.Ed + ') : ' + mixStr([t.fw, t.fn, t.fd]);
+    const numH = decStr(t.A1) + ' : ' + mixHtml(t.b1) + ' + ' + mixHtml(t.a2) + ' : ' + mixHtml(t.b2) + ' \u2212 ' + fracHtml(t.c[0], t.c[1]);
+    const denH = '(' + decStr(t.D) + ' + ' + fracHtml(t.En, t.Ed) + ') : ' + mixHtml([t.fw, t.fn, t.fd]);
+    return {
+      q: `Найдите число, ${t.X}% которого равны значению выражения: (${numQ}) / (${denQ})`,
+      qh: `Найдите число, ${t.X}% которого равны значению выражения:<div class="bigfrac"><span class="frac"><span class="fnum">${numH}</span><span class="fden">${denH}</span></span></div>`,
+      a: t.N,
+      hint: `Вычисли выражение по действиям (сначала деления, потом дробная черта), затем раздели результат на ${t.X}% — умножь на 100/${t.X}.`,
+      sol: `1) ${decStr(t.A1)} : ${mixStr(t.b1)} = ${strFrac(t.u1)};  ${mixStr(t.a2)} : ${mixStr(t.b2)} = ${strFrac(t.u2)}\n2) числитель: ${strFrac(t.u1)} + ${strFrac(t.u2)} \u2212 ${strFrac(t.c)} = ${strFrac(t.U)}\n3) знаменатель: ${decStr(t.D)} + ${t.En}/${t.Ed} = ${strFrac(t.S1)};  ${strFrac(t.S1)} : ${mixStr([t.fw, t.fn, t.fd])} = ${strFrac(t.Z)}\n4) значение выражения: ${strFrac(t.U)} : ${strFrac(t.Z)} = ${strFrac(found.V)}\n5) ${t.X}% — это ${t.X}/100. Число = ${strFrac(found.V)} × 100/${t.X} = ${t.N}`
+    };
+  }
+  const p = P([5, 10, 15, 20, 25, 30, 40, 50, 75]), N = R(2, 40) * 20;
+  const A = N * p / 100;
+  return { q: `Сколько процентов число ${A} составляет от ${N}? В ответе — число процентов.`, a: p, hint: 'A : B × 100%.', sol: `${A} : ${N} × 100 = ${A * 100 / N}%` };
 }
 
 function gPercentWord(L) {
@@ -6672,8 +6803,9 @@ function gEq3(L) {
     const t = R(1,2), a = R(2,9), x = R(2,9);
     if (t === 1) return { q: `Решите уравнение: x + ${a} = ${x+a}. Найдите x.`, a: x,
       hint: 'Чтобы найти неизвестное слагаемое, из суммы вычитаем известное.', sol: `x = ${x+a} − ${a} = ${x}` };
-    return { q: `Решите уравнение: x − ${a} = ${x-a}. Найдите x.`, a: x,
-      hint: 'Чтобы найти уменьшаемое, к разности прибавляем вычитаемое.', sol: `x = ${x-a} + ${a} = ${x}` };
+    const a2 = R(2, 8), x2 = R(a2 + 1, 9);
+    return { q: `Решите уравнение: x − ${a2} = ${x2-a2}. Найдите x.`, a: x2,
+      hint: 'Чтобы найти уменьшаемое, к разности прибавляем вычитаемое.', sol: `x = ${x2-a2} + ${a2} = ${x2}` };
   }
   if (L === 2) {
     const t = R(1,3);
