@@ -7758,7 +7758,7 @@ const REF_MAP = {
     const rows = [['Ученик', 'Тема', 'Класс', 'Уровень', 'Верно', 'Всего', 'Дата']];
     LAST.sessions.slice().reverse().forEach(x => {
       const s = LAST.students.find(v => v.device_id === x.device_id);
-      rows.push([s ? s.name : '—', x.topic_name, x.grade, x.level, x.ok, x.total, x.created_at]);
+      rows.push([s ? s.name : '—', x.topic_name, x.grade === 10 ? 'ОГЭ' : x.grade, x.level, x.ok, x.total, x.created_at]);
     });
     const csvSafe = function (v) { v = String(v); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; };
     const csv = '\ufeff' + rows.map(r => r.map(v => '"' + csvSafe(String(v).replace(/"/g, '""')) + '"').join(';')).join('\r\n');

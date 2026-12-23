@@ -9657,7 +9657,7 @@ function startSession(t, L) {
   topic = t; level = L || 1; isBoss = false; qNum = 0; okCount = 0; streak = 0;
   document.body.classList.remove('bossfight');
   sessionLog = [];
-  $('playTopic').textContent = t.n + ' · уровень: ' + LVL[level-1];
+  $('playTopic').textContent = (t.g === 10 ? 'ОГЭ · ' : '') + t.n + ' · уровень: ' + LVL[level-1];
   $('summary').hidden = true;
   $('teacherPanel').hidden = true;
   $('refPanel').hidden = true;
@@ -9727,7 +9727,7 @@ function nextQuestion() {
     curTid = t.id;
     for (let i = 0; i < 40; i++) { cur = t.gen(lv); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
     $('qtag').hidden = false;
-    $('qtag').textContent = 'Тема: ' + t.n + ' · Уровень: ' + LVL[lv-1];
+    $('qtag').textContent = 'Тема: ' + (t.g === 10 ? 'ОГЭ · ' : '') + t.n + ' · Уровень: ' + LVL[lv-1];
   } else {
     curTid = topic.id;
     for (let i = 0; i < 40; i++) { cur = topic.gen(effLvl(topic, level)); if (cur.q !== lastQ && usedQ.indexOf(cur.q) < 0) break; }
@@ -10377,7 +10377,7 @@ function renderTeacher() {
     const acc = Math.round(s.ok/s.n*100);
     const cls = acc >= 80 ? 'good' : acc >= 55 ? 'mid' : 'weak';
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${s.name}</td><td>${s.g}</td><td>${stars ? starsSvg(stars, 13) : '—'}</td>
+    tr.innerHTML = `<td>${s.name}</td><td>${s.g === 10 ? 'ОГЭ' : s.g}</td><td>${stars ? starsSvg(stars, 13) : '—'}</td>
       <td class="num">${s.ok}/${s.n}</td><td class="num ${cls}">${acc}%</td><td>${s.last}</td>`;
     rows.appendChild(tr);
   });
