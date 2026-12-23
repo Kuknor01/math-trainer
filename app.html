@@ -977,7 +977,7 @@
         <div class="wcard">
           <div class="wico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="11" rx="2"/><path d="M12 15v3"/><path d="M8 21l4-3 4 3"/><path d="M7 8h6"/><path d="M7 11h4"/></svg></div>
           <b>Вас пригласил учитель</b>
-          <span>Занимаетесь по классу: код группы даёт учитель</span>
+          <span>Занимаетесь по классу: код класса даёт учитель</span>
           <button class="btn btn-primary" id="btnShowRegister">Регистрация</button>
           <button class="btn btn-ghost" id="btnShowEnterGroup">Войти</button>
         </div>
@@ -1009,7 +1009,7 @@
         <option value="8">8 класс</option>
         <option value="9">9 класс</option>
       </select>
-      <input class="ainput" id="regCode" placeholder="Код группы от учителя" maxlength="24" autocomplete="off" style="text-transform:uppercase">
+      <input class="ainput" id="regCode" placeholder="Код класса от учителя" maxlength="24" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="regPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код (4 цифры)">
       <input class="ainput" id="regPin2" type="password" inputmode="numeric" maxlength="4" placeholder="Повторите PIN-код">
       <label class="authconsent" for="regConsent"><input type="checkbox" id="regConsent"> <span>Я (или родитель/законный представитель) даю согласие на обработку данных в соответствии с <a href="/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a>. Для ученика младше 14 лет подтверждаю согласие родителя.</span></label>
@@ -1044,8 +1044,8 @@
     </div>
     <div class="authcard" id="authEnterGroup" hidden>
       <h2>Вход в класс</h2>
-      <p class="authnote">Код группы, имя и PIN-код — те же, что при регистрации.</p>
-      <input class="ainput" id="enterGroup" placeholder="Код группы, например XK3JMY" maxlength="24" autocomplete="off" style="text-transform:uppercase">
+      <p class="authnote">Код класса, имя и PIN-код — те же, что при регистрации.</p>
+      <input class="ainput" id="enterGroup" placeholder="Код класса, например XK3JMY" maxlength="24" autocomplete="off" style="text-transform:uppercase">
       <input class="ainput" id="enterName" placeholder="Имя (псевдоним) из регистрации" autocomplete="off">
       <div id="grpNames" class="namelist" hidden></div>
       <input class="ainput" id="enterPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN-код профиля (4 цифры)">
@@ -8297,7 +8297,7 @@ function setRegMode(mode) {
   window.__soloStart = (mode === 'solo');
   const t = $('regTitle'); if (t) t.textContent = mode === 'grp' ? 'Регистрация в классе' : 'Создание профиля';
   const n = $('regModeNote'); if (n) n.textContent = mode === 'grp'
-    ? 'Код группы выдаёт учитель. Придумайте имя (псевдоним) и PIN-код.'
+    ? 'Код класса выдаёт учитель. Придумайте имя (псевдоним) и PIN-код.'
     : 'Укажите почту (ту же, что при оплате подписки) — по ней и PIN-коду можно войти с любого устройства.';
   const fe = $('regEmail'), fg = $('regGrade'), fc = $('regCode');
   if (fe) fe.style.display = mode === 'solo' ? '' : 'none';
@@ -8392,7 +8392,7 @@ $('btnRegister').onclick = () => {
   const gr = mode === 'grp' ? 0 : Number($('regGrade').value);
   const gemail = mode === 'solo' ? ($('regEmail').value || '').trim().toLowerCase() : '';
   const gcode = mode === 'grp' ? ($('regCode').value || '').trim().toUpperCase() : 'SOLO';
-  if (mode === 'grp' && !gcode) { $('regErr').textContent = 'Введите код группы от учителя.'; return; }
+  if (mode === 'grp' && !gcode) { $('regErr').textContent = 'Введите код класса от учителя.'; return; }
   if (gemail && !/^[^\s@]{1,64}@[^\s@]{1,200}\.[A-Za-z]{2,12}$/.test(gemail)) { $('regErr').textContent = 'Проверьте адрес почты — похоже на опечатку.'; return; }
   try { localStorage.setItem('mtSyncCode', gcode); } catch (e) {}
   $('regErr').textContent = '';
@@ -8534,7 +8534,7 @@ $('btnEnterGroup').onclick = async () => {
   const nm = ($('enterName').value || '').trim();
   const pin = $('enterPin').value.trim();
   $('enterGroupErr').textContent = '';
-  if (!/^[A-Z0-9]{3,12}$/.test(gc)) { $('enterGroupErr').textContent = 'Код группы — 3–12 букв и цифр, например XK3JMY.'; return; }
+  if (!/^[A-Z0-9]{3,12}$/.test(gc)) { $('enterGroupErr').textContent = 'Код класса — 3–12 букв и цифр, например XK3JMY.'; return; }
   if (!nm) { $('enterGroupErr').textContent = 'Введите имя (псевдоним) из регистрации.'; return; }
   if (!/^\d{4}$/.test(pin)) { $('enterGroupErr').textContent = 'Введите PIN-код профиля (4 цифры).'; return; }
   const btn = $('btnEnterGroup');
@@ -8543,7 +8543,7 @@ $('btnEnterGroup').onclick = async () => {
     const dev = (window.TrainerSync && TrainerSync.deviceId) ? TrainerSync.deviceId() : '';
     const d = (window.TrainerSync && TrainerSync.enterByGroup) ? await TrainerSync.enterByGroup(gc, nm, pin, dev) : { error: 'net' };
     if (!d || d.error) {
-      $('enterGroupErr').textContent = d && d.error === 'bad_code' ? 'Ученик с таким именем в группе не найден. Проверьте имя и код группы.' :
+      $('enterGroupErr').textContent = d && d.error === 'bad_code' ? 'Ученик с таким именем в группе не найден. Проверьте имя и код класса.' :
         d && d.error === 'bad_pin' ? 'PIN-код не совпадает с профилем.' :
         d && d.error === 'pin_locked' ? 'Слишком много попыток — подождите 5 минут.' :
         d && d.error === 'dup_name' ? 'В группе несколько учеников с таким именем — войдите по личному коду.' :
