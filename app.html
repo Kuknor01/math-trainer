@@ -441,9 +441,9 @@
 
   /* ---------- маскот Кот Икс ---------- */
   .bitmascot.show { animation: catbob 3.6s ease-in-out infinite; transform-origin: 50% 92%; }
-  @keyframes catbob { 0%,100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-4px); } }
+  @keyframes catbob { 0%,100% { transform: rotate(0deg) translateY(0); } 30% { transform: rotate(-2deg) translateY(-2px); } 55% { transform: rotate(2deg) translateY(-4px); } 80% { transform: rotate(1deg) translateY(-1px); } }
   .bitmascot { position: fixed; right: 14px; bottom: 14px; width: 104px; height: 104px; z-index: 60;
-    opacity: 0; transform: translateY(14px) scale(.88); transition: opacity .28s ease, transform .28s ease, left 1.6s cubic-bezier(.4,0,.2,1), right 1.6s cubic-bezier(.4,0,.2,1);
+    opacity: 0; transition: opacity .38s ease, left 1.6s cubic-bezier(.4,0,.2,1), right 1.6s cubic-bezier(.4,0,.2,1);
     pointer-events: none; border-radius: 26px; overflow: hidden; }
   .bitmascot.show { pointer-events: auto; cursor: pointer; }
   .bitmascot.catwalk { animation: walkbob .52s ease-in-out infinite; }
@@ -458,7 +458,11 @@
   body.dark .catsay { background: rgba(52,56,68,.97); color: #e8e4d8; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
   .bitmascot img { filter: drop-shadow(0 8px 16px rgba(40,30,10,.22)); }
   body.dark .bitmascot img { filter: drop-shadow(0 8px 16px rgba(0,0,0,.4)); }
-  .bitmascot.show { opacity: 1; transform: none; }
+  .bitmascot.show { opacity: 1; }
+  .bitmascot.show img { animation: catpop .44s cubic-bezier(.2,.9,.35,1.25); }
+  .bitmascot img.catswap { animation: catswap .3s ease; }
+  @keyframes catpop { from { transform: scale(.82) translateY(9px); } to { transform: scale(1); } }
+  @keyframes catswap { from { transform: scale(.86); } to { transform: scale(1); } }
   .bitmascot img { width: 100%; height: 100%; object-fit: cover; display: block; }
   @media (max-width: 560px) { .bitmascot { width: 84px; height: 84px; right: 10px; bottom: 10px; } }
 
@@ -10237,11 +10241,15 @@ function tamaInit() { try { tamaWake(); tamaRender(); } catch (e) {} }
 function bitShow(mode, ms) {
   const b = $("bitMascot"); if (!b) return;
   const img = $("bitImg");
-  if (img) img.src = CAT_DATA[mode || "happy"] || CAT_DATA.happy;
+  const src = CAT_DATA[mode || "happy"] || CAT_DATA.happy;
+  if (img && img.getAttribute("src") !== src) {
+    img.src = src;
+    try { img.classList.remove("catswap"); void img.offsetWidth; img.classList.add("catswap"); } catch (eS) {}
+  }
   try { bitPlace(); } catch (ePos) {}
   b.classList.add("show");
   clearTimeout(b._t);
-  b._t = setTimeout(function () { b.classList.remove("show"); }, ms || 1900);
+  b._t = setTimeout(function () { b.classList.remove("show"); }, ms || 2600);
 }
 function bitPlace() {
   const b = $("bitMascot"); if (!b) return;
