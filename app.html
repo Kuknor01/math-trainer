@@ -184,10 +184,10 @@
   .daystreak { margin-left: 8px; font-size: 13px; font-weight: 800; color: #e05a3a; display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
   .daystreak svg { vertical-align: -2px; }
   body.dark .daystreak { color: #ff8a5c; }
-  .overlay { position: fixed; inset: 0; background: rgba(43,42,38,.5); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; overflow-y: auto; }
+  .overlay { position: fixed; inset: 0; background: rgba(43,42,38,.5); display: flex; align-items: flex-start; justify-content: center; z-index: 50; padding: 16px; overflow-y: auto; }
   #authWelcome { scrollbar-width:none; }
   #authWelcome::-webkit-scrollbar { display:none; }
-  .authcard { background: #fff; border-radius: 22px; padding: 28px; width: min(430px, 94vw); max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 18px 60px rgba(30,30,50,.28); animation: cardin .25s ease; }
+  .authcard { margin: auto; background: #fff; border-radius: 22px; padding: 28px; width: min(430px, 94vw); max-height: calc(100vh - 32px); overflow-y: auto; box-shadow: 0 18px 60px rgba(30,30,50,.28); animation: cardin .25s ease; }
   .authcard h2 { margin-bottom: 8px; }
   .authnote { font-size: 13px; color: #7a766c; line-height: 1.5; margin: 6px 0 14px; }
   #authWelcome { text-align: center; }
@@ -196,7 +196,7 @@
   .ainput:focus { border-color: #b98f00; }
   .authcol { display: flex; flex-direction: column; gap: 8px; }
   @media (min-width: 768px) {
-    .authcard { width: min(560px, 94vw); padding: 34px; }
+    .authcard { width: min(560px, 94vw); padding: 34px; margin: auto; }
     #authWelcome { width: min(720px, 94vw); padding: 36px; }
     .ainput { max-width: 440px; margin-left: auto; margin-right: auto; }
     .authcol { max-width: 440px; width: 100%; margin-left: auto; margin-right: auto; }
@@ -535,9 +535,9 @@
 
   
   body.dark .footer .socbtn { color: #c8c4ba; background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); }
-  .paywall { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(20,20,25,.55); backdrop-filter: blur(4px); }
+  .paywall { position: fixed; inset: 0; z-index: 200; display: flex; align-items: flex-start; justify-content: center; overflow-y: auto; padding: 16px; background: rgba(20,20,25,.55); backdrop-filter: blur(4px); }
   .paywall[hidden] { display: none; }
-  .pwc { position: relative; max-width: 460px; width: 100%; padding: 26px 22px 20px; text-align: center; background: #fffdf6; color: #2b2a26; border: 2px solid #ffd54d; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+  .pwc { position: relative; margin: auto; max-width: 460px; width: 100%; padding: 26px 22px 20px; text-align: center; background: #fffdf6; color: #2b2a26; border: 2px solid #ffd54d; border-radius: 22px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
   body.dark .pwc { background: #22252d; color: #e8e5dc; border-color: #3a4050; }
   .pwx { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; border: none; border-radius: 50%; background: rgba(43,42,38,.08); color: inherit; font-size: 16px; cursor: pointer; }
   .pwtitle { font-weight: 900; font-size: 20px; margin: 4px 0 6px; }
