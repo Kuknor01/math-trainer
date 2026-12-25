@@ -76,11 +76,13 @@ section { margin: 46px 0; }
   transition: transform .18s ease, box-shadow .18s ease; }
 .btn:hover { transform: translateY(-3px) scale(1.02); }
 .btn.primary { background: linear-gradient(135deg,#ffd95c,#ffae1c); color: #2b2a26; box-shadow: 0 10px 28px rgba(255,174,28,.45); }
-.btn.ghost { color: var(--chalk); border: 2.5px solid rgba(246,243,232,.75); box-shadow: 0 0 0 rgba(0,0,0,0); background: rgba(255,255,255,.05); }
-.btn.ghost:hover { background: rgba(255,255,255,.12); }
+.btn.ghost { color: #2b2a26; border: 2.5px solid rgba(43,42,38,.3); box-shadow: 0 0 0 rgba(0,0,0,0); background: rgba(43,42,38,.04); }
+html.tdark .btn.ghost, .board .btn.ghost, .mini-board .btn.ghost { color: var(--chalk); border-color: rgba(246,243,232,.75); background: rgba(255,255,255,.05); }
+.btn.ghost:hover { background: rgba(43,42,38,.09); }
+html.tdark .btn.ghost:hover, .board .btn.ghost:hover, .mini-board .btn.ghost:hover { background: rgba(255,255,255,.12); }
 .dev-wrap { position: relative; display: inline-block; }
-.devsign { position: absolute; top: -19px; right: -13px; z-index: 3; transform-origin: 50% -10px; transform: rotate(6deg);
-  font-family: 'Caveat', cursive; font-size: 17px; font-weight: 700; letter-spacing: .03em; white-space: nowrap;
+.devsign { position: absolute; bottom: -16px; right: 12px; z-index: 3; transform-origin: 50% -10px; transform: rotate(-4deg);
+  font-family: 'Caveat', cursive; font-size: 16px; font-weight: 700; letter-spacing: .03em; white-space: nowrap;
   background: #fdf6e0; color: #8a5b00; padding: 4px 13px 5px; border-radius: 9px;
   border: 1.5px solid rgba(138,91,0,.4); box-shadow: 0 5px 12px rgba(30,20,5,.35);
   animation: swing 3.4s ease-in-out infinite alternate; }
@@ -106,7 +108,7 @@ h2 { font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; letter-spacing: -.3p
 h2 .hl { position: relative; white-space: nowrap; }
 h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height: 9px; width: 104%; border-radius: 6px;
   background: linear-gradient(90deg, rgba(255,217,92,.85), rgba(255,174,28,.55)); transform: rotate(-.7deg); z-index: -1; }
-.secsub { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 640px; }
+.secsub { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; max-width: 860px; }
 .card { background: var(--card); border-radius: 24px; box-shadow: var(--cardshadow); }
 
 /* ---------- Карточки плюсов ---------- */
@@ -217,7 +219,7 @@ h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height:
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .floatsym, .avabox::before, .chalk-under::after, .devsign { animation: none; }
-  .devsign { transform: rotate(6deg); }
+  .devsign { transform: rotate(-4deg); }
   .chalk-under::after { width: 104%; }
   html { scroll-behavior: auto; }
 }
@@ -228,8 +230,14 @@ h2 .hl::after { content: ''; position: absolute; left: -2%; bottom: 2px; height:
   .board { padding: 44px 20px 38px; }
   .boardwrap { padding: 7px; border-radius: 24px; }
   .pricecard.best { transform: none; }
-  .topbar-in { padding: 8px 12px; }
+  .topbar-in { flex-direction: column; gap: 6px; padding: 8px 12px 10px; }
   .brand small { display: none; }
+  .brand { gap: 8px; }
+  .brand b { font-size: 14.5px; white-space: nowrap; }
+  .brand .sq { width: 38px; height: 38px; }
+  .navlinks { justify-content: center; gap: 4px; }
+  .navlinks a.plain { font-size: 12.5px; padding: 6px 10px; }
+  .navlinks a.cta { font-size: 12.5px; padding: 7px 14px; }
 }
 
 /* ---------- Подвал ---------- */
@@ -324,7 +332,7 @@ html.tdark .footer .flinks a { color: inherit; }
       <p class="sub">Тренажёр по школьной программе: примеры и задачи, три уровня сложности, пошаговый разбор каждой ошибки. Без лекций и длинных видео — только практика, от которой растёт скорость и уверенность.</p>
       <div class="btns">
         <a class="btn primary" href="/app.html">Начать тренировку</a>
-        <span class="dev-wrap"><a class="btn ghost" href="/kids.html">Игры для дошкольников 4–6 лет</a><span class="devsign">в разработке</span></span>
+        <span class="dev-wrap"><a class="btn ghost" href="/kids.html">Игры для дошкольников 4–6 лет</a><span class="devsign">игры — в разработке</span></span>
       </div>
       <div class="chips">
         <span class="chip">290+ тем</span>
@@ -420,10 +428,10 @@ html.tdark .footer .flinks a { color: inherit; }
     <h2>Для учителей и <span class="hl">репетиторов</span></h2>
     <p class="secsub">Тренажёр можно использовать как для школьных учителей, так и для репетиторов. Создайте класс, раздайте ученикам код — и прогресс каждого будет виден в кабинете учителя.</p>
     <div class="grid">
-      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg></div><b>Код класса вместо списков</b><p>Создайте класс — ученики сами регистрируются по его коду: имя, PIN — и занимаются. Вход работает с любого устройства, без установки приложений.</p></div>
+      <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16"/><path d="M4 15h16"/><path d="M10 3 8 21"/><path d="M16 3l-2 18"/></svg></div><b>Код класса вместо списков</b><p>Создайте класс — ученики сами регистрируются по его коду: вводят свое имя, код класса и PIN — и занимаются. Вход работает с любого устройства, без установки приложений.</p></div>
       <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 13v4"/><path d="M12 12v5"/><path d="M16 14v3"/></svg></div><b>Статистика в кабинете</b><p>Кто, когда и как занимался: темы, уровни, точность и объём решённого. Без проверки тетрадей и ручных табличек.</p></div>
       <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/><circle cx="12" cy="12" r="3"/></svg></div><b>Пробелы видно заранее</b><p>Отчёт по темам подсказывает, что класс уже освоил, а что стоит повторить — например, перед контрольной.</p></div>
-      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v2"/></svg></div><b>Ученикам — полный доступ</b><p>Ученики групп учителя занимаются со всеми темами всех классов без отдельной подписки — доступ уже включён.</p></div>
+      <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="9" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="M12 15v2"/></svg></div><b>Ученикам — полный доступ</b><p>Ученики групп учителя занимаются по всем темам без отдельной подписки — доступ для учеников бесплатный.</p></div>
       <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5"/><circle cx="19" cy="6" r="2.2"/></svg></div><b>Геймификация в классе</b><p>Уровни, серии правильных ответов и питомец держат вовлечённость — домашнее задание решают без напоминаний.</p></div>
       <div class="feat c3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><b>Минимум хлопот</b><p>Никаких установок и ручных проверок: задания и статистика уже готовы. Пять минут на настройку — и класс занимается.</p></div>
     </div>
@@ -431,7 +439,7 @@ html.tdark .footer .flinks a { color: inherit; }
   </section>
 <section class="reveal" id="reviews">
     <h2>Что говорят <span class="hl">родители и ученики</span></h2>
-    <p class="secsub">Отзывы учеников тренажёра — и родителей, которые занимаются с его автором. Рейтинг Кирилла на Профи.ру и Avito — 5 из 5.</p>
+    <p class="secsub">Отзывы учеников тренажёра — и родителей, которые занимаются с его автором. Мой рейтинг на Профи.ру и Avito — 5 из 5.</p>
     <div class="grid">
       <div class="feat c1"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="revq">«Ева попробовала — ей понравилось! Будем пробовать дальше».</p><span class="revby">— мама Евы, 2 класс</span></div>
       <div class="feat c2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><p class="revq">«Прикольная идея с математическим тамагочи — вдохновляет зайти завтра и порешать другие задания».</p><span class="revby">— Милана, 6 класс</span></div>
