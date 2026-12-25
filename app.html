@@ -654,9 +654,11 @@
   .welcomeart--dark { display:none; }
   body.dark .welcomeart--amber { display:none; }
   body.dark .welcomeart--dark { display:block; }
+  .statart { float:right; margin:0 0 10px 12px; }
+  .statart img { display:block; width:96px; height:96px; object-fit:cover; border-radius:16px; box-shadow:0 4px 14px rgba(120,90,20,.16); }
   body::before { content:''; position:fixed; inset:0; pointer-events:none; z-index:-1; opacity:.55;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='none' stroke='%23b98f00' stroke-width='2' opacity='.08'%3E%3Cpath d='M20 34h18M29 25v18'/%3E%3Ccircle cx='96' cy='26' r='9'/%3E%3Cpath d='M56 76l15 9-15 9z' fill='%23e08a00' stroke='none'/%3E%3Cpath d='M116 92h18M125 83v18'/%3E%3Cpath d='M26 118c9-13 18-13 27 0'/%3E%3Cpath d='M78 128h16'/%3E%3C/g%3E%3C/svg%3E"); }
-  @media (max-width:480px) { .welcomeart { max-width:50vw; max-height:182px; }}
+  @media (max-width:480px) { .welcomeart { max-width:50vw; max-height:182px; } .statart img { width:72px; height:72px; } }
   /* мел-волна под заголовками */
   h2::after { content:''; display:block; height:7px; margin-top:5px; width:132px; border-radius:4px;
     background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='8'%3E%3Cpath d='M2 5c10-6 18 4 28-1s18 4 28-1 18 4 28-1 18 4 28-1' fill='none' stroke='%23e0b93a' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center; }
@@ -774,7 +776,8 @@
   body.dark .dot.ok { background:#3f8f72; }
   body.dark .dot.bad { background:#a85844; }
   body.dark .dot.cur { background:#e2c268; box-shadow: 0 0 0 4px rgba(255,201,60,.15); }
-   body.dark .welcomeart { filter:drop-shadow(0 8px 18px rgba(0,0,0,.45)) }
+  body.dark .statart img { box-shadow:0 4px 14px rgba(0,0,0,.4); }
+  body.dark .welcomeart { filter:drop-shadow(0 8px 18px rgba(0,0,0,.45)) }
   body.dark .goalring .grbg { stroke:#3a4050; }
   body.dark .goalring .grtxt { color:#c8c4ba; }
   /* ---------- босс в тёмной теме ---------- */
@@ -1202,7 +1205,7 @@
       <div class="devnote">Одна подписка — до 3 устройств. Отвязать можно любое, кроме текущего.</div>
     </div>
     <div id="badgeList" class="badgelist"></div>
-    
+    <div class="statart" aria-hidden="true"><img hidden src="data:image/jpeg;base64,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" alt=""></div>
     <div id="teacherStudents"></div>
     <table>
       <thead>
@@ -3876,6 +3879,308 @@ function svgPoly(c) {
   return exSvg(H, s);
 }
 
+
+// ---------- геометрические иллюстрации ----------
+function geoSvg(w, h, inner) { return '<svg viewBox="0 0 ' + w + ' ' + h + '" width="' + w + '" height="' + h + '" class="geo-svg">' + inner + '</svg>'; }
+function gLine(x1, y1, x2, y2, dash) { return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="currentColor" stroke-width="1.8" fill="none"' + (dash ? ' stroke-dasharray="5 4"' : '') + '/>'; }
+function gTxt(x, y, t, anchor, color) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + (anchor || 'middle') + '" font-size="11.5" font-weight="600" fill="' + (color || 'currentColor') + '">' + t + '</text>'; }
+function gDot(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="#3b6ef5"/>'; }
+function gAngle(P, Q1, Q2, r, lab, color) {
+  const a1 = Math.atan2(Q1[1] - P[1], Q1[0] - P[0]);
+  let a2 = Math.atan2(Q2[1] - P[1], Q2[0] - P[0]);
+  let st, en;
+  if (a2 > a1 && a2 - a1 <= Math.PI) { st = a1; en = a2; }
+  else if (a1 > a2 && a1 - a2 <= Math.PI) { st = a2; en = a1; }
+  else if (a2 > a1) { st = a2; en = a1 + 2 * Math.PI; }
+  else { st = a1; en = a2 + 2 * Math.PI; }
+  const mid = (st + en) / 2;
+  const p1x = P[0] + r * Math.cos(st), p1y = P[1] + r * Math.sin(st);
+  const p2x = P[0] + r * Math.cos(en), p2y = P[1] + r * Math.sin(en);
+  const lx = P[0] + (r + 11) * Math.cos(mid), ly = P[1] + (r + 11) * Math.sin(mid) + 3.5;
+  const cc = color || '#3b6ef5';
+  return '<path d="M ' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + ' A ' + r + ' ' + r + ' 0 0 1 ' + p2x.toFixed(1) + ' ' + p2y.toFixed(1) + '" fill="none" stroke="' + cc + '" stroke-width="1.6"/>'
+    + (lab ? '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + cc + '">' + lab + '</text>' : '');
+}
+function gRectMark(x, y, s) {
+  return '<path d="M ' + (x + s) + ' ' + y + ' L ' + (x + s) + ' ' + (y - s) + ' L ' + x + ' ' + (y - s) + '" fill="none" stroke="currentColor" stroke-width="1.2"/>';
+}
+function geoRect(b, r, o) {
+  o = o || {};
+  const x0 = 45, y0 = 22, W = 145, H = 88;
+  let s = '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  if (b != null) s += gTxt(x0 + W / 2, y0 + H + 17, b);
+  if (r != null) s += gTxt(x0 + W + 9, y0 + H / 2 + 4, r, 'start');
+  if (o.t) s += gTxt(x0 + W / 2, y0 - 8, o.t);
+  if (o.l) s += gTxt(x0 - 9, y0 + H / 2 + 4, o.l, 'end');
+  if (o.c) s += gTxt(x0 + W / 2, y0 + H / 2 + 4, o.c, 'middle', '#3b6ef5');
+  return geoSvg(265, 152, s);
+}
+function geoSquare(b, c) {
+  const x0 = 80, y0 = 24, W = 100, H = 100;
+  let s = '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gTxt(x0 + W / 2, y0 + H + 17, b);
+  if (c) s += gTxt(x0 + W / 2, y0 + H / 2 + 4, c, 'middle', '#3b6ef5');
+  return geoSvg(260, 154, s);
+}
+function geoTri(b, h) {
+  const A = [42, 114], B = [198, 114], C = [126, 24];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gLine(C[0], C[1], C[0], A[1], 1);
+  s += gRectMark(C[0], A[1], 9);
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, b);
+  s += gTxt(C[0] + 8, (C[1] + A[1]) / 2 + 4, h, 'start', '#3b6ef5');
+  return geoSvg(240, 142, s);
+}
+function geoTrap(b, t, h) {
+  const A = [34, 112], B = [206, 112], C = [162, 30], D = [86, 30];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' L ' + D[0] + ' ' + D[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  if (h) {
+    const hx = D[0] + 22;
+    s += gLine(hx, C[1], hx, A[1], 1);
+    s += gRectMark(hx, A[1], 9);
+    s += gTxt(hx + 8, (A[1] + C[1]) / 2 + 4, h, 'start', '#3b6ef5');
+  }
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, b);
+  s += gTxt((C[0] + D[0]) / 2, C[1] - 8, t);
+  return geoSvg(240, 142, s);
+}
+function geoRhomb(side, h) {
+  const T = [128, 20], Rr = [198, 74], Bb = [128, 128], L = [58, 74];
+  let s = '<path d="M ' + T[0] + ' ' + T[1] + ' L ' + Rr[0] + ' ' + Rr[1] + ' L ' + Bb[0] + ' ' + Bb[1] + ' L ' + L[0] + ' ' + L[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gTxt((L[0] + T[0]) / 2 - 11, (L[1] + T[1]) / 2 - 3, side, 'end');
+  if (h) {
+    const dx = Bb[0] - L[0], dy = Bb[1] - L[1];
+    const k = ((Bb[0] - T[0]) * dx + (Bb[1] - T[1]) * dy) / (dx * dx + dy * dy);
+    const px = T[0] + k * dx, py = T[1] + k * dy;
+    s += gLine(T[0], T[1], px.toFixed(1), py.toFixed(1), 1);
+    s += gTxt((T[0] + px) / 2 + 9, (T[1] + py) / 2, h, 'start', '#3b6ef5');
+  }
+  return geoSvg(242, 146, s);
+}
+function geoBox(a, b, c, o) {
+  o = o || {};
+  const F1 = [45, 112], F2 = [140, 112], F3 = [140, 46], F4 = [45, 46];
+  const B4 = [73, 24], B3 = [168, 24], B2 = [168, 88], B1 = [73, 88];
+  let s = '<path d="M ' + F1[0] + ' ' + F1[1] + ' L ' + F2[0] + ' ' + F2[1] + ' L ' + F3[0] + ' ' + F3[1] + ' L ' + F4[0] + ' ' + F4[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += '<path d="M ' + B1[0] + ' ' + B1[1] + ' L ' + B2[0] + ' ' + B2[1] + ' L ' + B3[0] + ' ' + B3[1] + ' L ' + B4[0] + ' ' + B4[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.4"/>';
+  s += gLine(B1[0], B1[1], F1[0], F1[1]) + gLine(B2[0], B2[1], F2[0], F2[1]) + gLine(B3[0], B3[1], F3[0], F3[1]);
+  s += gLine(F4[0], F4[1], B4[0], B4[1], 1);
+  s += gTxt((F1[0] + F2[0]) / 2, F1[1] + 18, a);
+  s += gTxt(F1[0] - 9, (F1[1] + F3[1]) / 2 + 4, b, 'end');
+  s += gTxt((F3[0] + B3[0]) / 2 + 10, (F3[1] + B3[1]) / 2, c, 'start');
+  if (o.c) s += gTxt(105, 78, o.c, 'middle', '#3b6ef5');
+  return geoSvg(245, 142, s);
+}
+function geoCircle(rlab, cLab, fill) {
+  const O = [96, 72], R = 54;
+  let s = '<circle cx="' + O[0] + '" cy="' + O[1] + '" r="' + R + '" fill="' + (fill ? 'rgba(59,110,245,.08)' : 'none') + '" stroke="currentColor" stroke-width="1.8"/>';
+  s += gDot(O[0], O[1]) + gTxt(O[0] - 9, O[1] - 7, 'O');
+  s += gLine(O[0], O[1], O[0] + R, O[1]);
+  s += gTxt(O[0] + R / 2, O[1] - 9, rlab, 'middle', '#3b6ef5');
+  if (cLab) s += gTxt(96, 150, cLab);
+  return geoSvg(240, 160, s);
+}
+function geoPyth(mode, a, b, c) {
+  const A = [54, 116], B = [182, 116], C = [54, 26];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gRectMark(A[0], A[1], 10);
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, a);
+  if (mode === 'hyp') {
+    s += gTxt(A[0] - 10, (A[1] + C[1]) / 2 + 4, b, 'end');
+    s += gTxt((A[0] + B[0]) / 2 + 18, (A[1] + C[1]) / 2 + 10, '?', 'middle', '#3b6ef5');
+  } else {
+    s += gTxt(A[0] - 10, (A[1] + C[1]) / 2 + 4, '?', 'end', '#3b6ef5');
+    s += gTxt((A[0] + B[0]) / 2 + 18, (A[1] + C[1]) / 2 + 10, c, 'middle', 'currentColor');
+  }
+  return geoSvg(242, 142, s);
+}
+function geoLadder(A, C) {
+  let s = gLine(52, 12, 52, 126);
+  s += gLine(52, 126, 196, 126);
+  s += '<path d="M 52 34 L 52 126" stroke="currentColor" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+  s += gTxt(41, 80, '?', 'end', '#3b6ef5');
+  s += gTxt(124, 143, A);
+  s += gTxt(138, 74, C, 'middle', 'currentColor');
+  s += gTxt(42, 141, 'стена', 'middle');
+  s += gTxt(196, 141, 'земля', 'end');
+  return geoSvg(240, 150, s);
+}
+function geoCircQuad(X) {
+  const O = [112, 82], R = 58;
+  const ang = d => [O[0] + R * Math.cos(d * Math.PI / 180), O[1] + R * Math.sin(d * Math.PI / 180)];
+  const A = ang(205), B = ang(335), C = ang(90), D = ang(145);
+  let s = '<circle cx="' + O[0] + '" cy="' + O[1] + '" r="' + R + '" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += '<path d="M ' + A[0].toFixed(1) + ' ' + A[1].toFixed(1) + ' L ' + B[0].toFixed(1) + ' ' + B[1].toFixed(1) + ' L ' + C[0].toFixed(1) + ' ' + C[1].toFixed(1) + ' L ' + D[0].toFixed(1) + ' ' + D[1].toFixed(1) + ' Z" fill="rgba(59,110,245,.06)" stroke="currentColor" stroke-width="1.8"/>';
+  s += gAngle(B, A, C, 18, X + '°');
+  s += gAngle(D, C, A, 18, '?');
+  s += gTxt(A[0] - 11, A[1] - 9, 'A') + gTxt(B[0] + 11, B[1] - 9, 'B') + gTxt(C[0] + 4, C[1] + 17, 'C') + gTxt(D[0] - 10, D[1] + 16, 'D');
+  s += gDot(O[0], O[1]) + gTxt(O[0] + 11, O[1] + 12, 'O');
+  return geoSvg(244, 174, s);
+}
+function geoTangent(r, ao) {
+  const O = [116, 92], R = 46, Bx = O[0] + R, By = O[1];
+  const Ay = By - 54, Ax = Bx;
+  let s = '<circle cx="' + O[0] + '" cy="' + O[1] + '" r="' + R + '" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gLine(Bx, 28, Bx, 156);
+  s += gDot(O[0], O[1]) + gTxt(O[0] - 10, O[1] - 8, 'O');
+  s += gDot(Bx, By) + gTxt(Bx + 12, By + 4, 'B');
+  s += gDot(Ax, Ay) + gTxt(Ax + 12, Ay - 6, 'A');
+  s += gLine(O[0], O[1], Bx, By);
+  s += gRectMark(Bx, By, 9);
+  s += gLine(O[0], O[1], Ax, Ay);
+  s += gTxt((O[0] + Bx) / 2, O[1] - 9, 'r = ' + r, 'middle', '#3b6ef5');
+  s += gTxt((O[0] + Ax) / 2 - 16, (O[1] + Ay) / 2 + 4, ao, 'end');
+  s += gTxt(Bx + 7, (By + Ay) / 2 + 4, '?', 'start', '#3b6ef5');
+  return geoSvg(242, 168, s);
+}
+function geoChord(Rn, ch, d, direct) {
+  const O = [112, 90], R = 58, ky = 34;
+  const w = Math.sqrt(Math.max(R * R - ky * ky, 0));
+  const A = [O[0] - w, O[1] - ky], B = [O[0] + w, O[1] - ky];
+  let s = '<circle cx="' + O[0] + '" cy="' + O[1] + '" r="' + R + '" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gDot(O[0], O[1]) + gTxt(O[0] - 10, O[1] - 8, 'O');
+  s += gLine(A[0], A[1], B[0], B[1]);
+  s += gDot(A[0], A[1]) + gTxt(A[0] - 11, A[1] - 9, 'A');
+  s += gDot(B[0], B[1]) + gTxt(B[0] + 11, B[1] - 9, 'B');
+  const M = [O[0], O[1] - ky];
+  s += gLine(O[0], O[1], M[0], M[1]);
+  s += gRectMark(M[0], M[1], 9);
+  s += gDot(M[0], M[1]);
+  s += gLine(O[0], O[1], A[0], A[1]);
+  s += gTxt((O[0] + A[0]) / 2 - 9, (O[1] + A[1]) / 2 - 5, 'R = ' + Rn, 'end', '#3b6ef5');
+  s += gTxt((A[0] + B[0]) / 2, A[1] - 11, direct ? ch : '?', 'middle', direct ? 'currentColor' : '#3b6ef5');
+  s += gTxt(O[0] + 8, (O[1] + M[1]) / 2 + 4, direct ? '?' : d, 'start', direct ? '#3b6ef5' : 'currentColor');
+  return geoSvg(244, 172, s);
+}
+function geoDiag(w, h) {
+  const x0 = 48, y0 = 22, W = 148, H = 88;
+  let s = '<rect x="' + x0 + '" y="' + y0 + '" width="' + W + '" height="' + H + '" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gLine(x0, y0 + H, x0 + W, y0);
+  s += gTxt((x0 * 2 + W) / 2 + 16, (y0 + H + y0) / 2 + 4, '?', 'middle', '#3b6ef5');
+  s += gTxt(x0 + W / 2, y0 + H + 17, w);
+  s += gTxt(x0 + W + 9, y0 + H / 2 + 4, h, 'start');
+  return geoSvg(265, 150, s);
+}
+function geoSupp(X) {
+  const O = [104, 88];
+  const A = [O[0] - 64, O[1]], C = [O[0] + 64, O[1]];
+  const angB = -Math.PI * 58 / 180;
+  const B = [O[0] + 58 * Math.cos(angB), O[1] + 58 * Math.sin(angB)];
+  let s = gLine(A[0], O[1], C[0], O[1]);
+  s += gLine(O[0], O[1], B[0].toFixed(1), B[1].toFixed(1));
+  s += gDot(O[0], O[1]);
+  s += gAngle(O, A, B, 21, X + '°');
+  s += gAngle(O, B, C, 21, '?');
+  s += gTxt(A[0] - 6, O[1] - 9, 'A') + gTxt(B[0].toFixed(1) + 4, B[1].toFixed(1) - 9, 'B') + gTxt(C[0] + 8, O[1] - 9, 'C') + gTxt(O[0] - 10, O[1] - 7, 'O');
+  return geoSvg(242, 132, s);
+}
+function geoTriAngles(p, q) {
+  const A = [42, 118], B = [192, 118], C = [104, 26];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gAngle(A, C, B, 21, p + '°');
+  s += gAngle(B, C, A, 21, q + '°');
+  s += gAngle(C, B, A, 18, '?');
+  s += gTxt(A[0] - 2, A[1] + 16, 'A') + gTxt(B[0] + 8, B[1] + 16, 'B') + gTxt(C[0], C[1] - 9, 'C');
+  return geoSvg(242, 142, s);
+}
+function geoOuter(X, Y) {
+  const A = [40, 118], B = [152, 118], C = [94, 28], D = [198, 118];
+  let s = gLine(A[0], A[1], D[0], D[1]);
+  s += '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gAngle(B, C, D, 18, X + '°');
+  s += gAngle(A, B, C, 19, Y + '°');
+  s += gAngle(C, B, A, 16, '?');
+  s += gTxt(A[0] - 2, A[1] + 16, 'A') + gTxt(B[0] + 6, B[1] + 16, 'B') + gTxt(C[0] - 4, C[1] - 9, 'C');
+  return geoSvg(242, 144, s);
+}
+function geoTrapMid(a, b) {
+  const A = [34, 112], B = [206, 112], C = [162, 30], D = [86, 30];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' L ' + D[0] + ' ' + D[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  const ly = 71;
+  const p1 = [A[0] + (D[0] - A[0]) * (A[1] - ly) / (A[1] - C[1]), ly];
+  const p2 = [B[0] + (C[0] - B[0]) * (B[1] - ly) / (B[1] - C[1]), ly];
+  s += gLine(p1[0].toFixed(1), ly, p2[0].toFixed(1), ly, 1);
+  s += gTxt((p1[0] + p2[0]) / 2, ly - 8, '?', 'middle', '#3b6ef5');
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, a);
+  s += gTxt((C[0] + D[0]) / 2, C[1] - 8, b);
+  return geoSvg(240, 142, s);
+}
+function geoTriMid(c) {
+  const A = [40, 112], B = [196, 112], C = [116, 24];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  const M1 = [(A[0] + C[0]) / 2, (A[1] + C[1]) / 2], M2 = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2];
+  s += gLine(M1[0].toFixed(1), M1[1].toFixed(1), M2[0].toFixed(1), M2[1].toFixed(1), 1);
+  s += gTxt((M1[0] + M2[0]) / 2, (M1[1] + M2[1]) / 2 - 8, '?', 'middle', '#3b6ef5');
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, c);
+  return geoSvg(240, 142, s);
+}
+function geoCircumTri(c) {
+  const A = [48, 118], B = [182, 118], C = [48, 26];
+  const cx = (B[0] + C[0]) / 2, cy = (B[1] + C[1]) / 2;
+  const R = Math.sqrt((cx - A[0]) * (cx - A[0]) + (cy - A[1]) * (cy - A[1]));
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gRectMark(A[0], A[1], 10);
+  s += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + R.toFixed(1) + '" fill="none" stroke="#3b6ef5" stroke-width="1.6"/>';
+  s += gDot(cx, cy) + gTxt(cx + 10, cy - 6, 'O');
+  s += gLine(cx, cy, A[0], A[1]);
+  s += gTxt((cx + A[0]) / 2 - 11, (cy + A[1]) / 2, '?', 'end', '#3b6ef5');
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, c);
+  return geoSvg(252, 150, s);
+}
+function geoCosTri(a, b, c, which) {
+  const A = [54, 116], B = [182, 116], C = [54, 26];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gRectMark(A[0], A[1], 10);
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, a);
+  s += gTxt(A[0] - 10, (A[1] + C[1]) / 2 + 4, b, 'end');
+  s += gTxt((A[0] + B[0]) / 2 + 19, (A[1] + C[1]) / 2 + 11, c, 'middle', 'currentColor');
+  if (which === 1) s += gAngle(B, C, A, 20, '?');
+  else s += gAngle(C, B, A, 18, '?');
+  return geoSvg(242, 142, s);
+}
+function geoInscribed(X) {
+  const O = [110, 80], R = 60;
+  const ang = d => [O[0] + R * Math.cos(d * Math.PI / 180), O[1] + R * Math.sin(d * Math.PI / 180)];
+  const A = ang(205), B = ang(335), C = ang(90);
+  let s = '<circle cx="' + O[0] + '" cy="' + O[1] + '" r="' + R + '" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gLine(O[0], O[1], A[0].toFixed(1), A[1].toFixed(1)) + gLine(O[0], O[1], B[0].toFixed(1), B[1].toFixed(1));
+  s += gDot(O[0], O[1]) + gTxt(O[0] - 10, O[1] - 8, 'O');
+  s += gAngle(O, B, A, 23, X + '°');
+  s += gLine(C[0].toFixed(1), C[1].toFixed(1), A[0].toFixed(1), A[1].toFixed(1)) + gLine(C[0].toFixed(1), C[1].toFixed(1), B[0].toFixed(1), B[1].toFixed(1));
+  s += gAngle(C, A, B, 21, '?');
+  s += gDot(A[0], A[1]) + gTxt(A[0] - 11, A[1] - 9, 'A');
+  s += gDot(B[0], B[1]) + gTxt(B[0] + 11, B[1] - 9, 'B');
+  s += gDot(C[0], C[1]) + gTxt(C[0], C[1] + 17, 'C');
+  return geoSvg(244, 174, s);
+}
+function geoInscribed2x() {
+  const O = [110, 80], R = 60;
+  const ang = d => [O[0] + R * Math.cos(d * Math.PI / 180), O[1] + R * Math.sin(d * Math.PI / 180)];
+  const A = ang(205), B = ang(335), C = ang(90);
+  let s = '<circle cx="' + O[0] + '" cy="' + O[1] + '" r="' + R + '" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gLine(O[0], O[1], A[0].toFixed(1), A[1].toFixed(1)) + gLine(O[0], O[1], B[0].toFixed(1), B[1].toFixed(1));
+  s += gDot(O[0], O[1]) + gTxt(O[0] - 10, O[1] - 8, 'O');
+  s += gAngle(O, B, A, 23, '2x°');
+  s += gLine(C[0].toFixed(1), C[1].toFixed(1), A[0].toFixed(1), A[1].toFixed(1)) + gLine(C[0].toFixed(1), C[1].toFixed(1), B[0].toFixed(1), B[1].toFixed(1));
+  s += gAngle(C, A, B, 21, 'x°');
+  s += gDot(A[0], A[1]) + gTxt(A[0] - 11, A[1] - 9, 'A');
+  s += gDot(B[0], B[1]) + gTxt(B[0] + 11, B[1] - 9, 'B');
+  s += gDot(C[0], C[1]) + gTxt(C[0], C[1] + 17, 'C');
+  return geoSvg(244, 174, s);
+}
+function geoIncircle(a, b, c) {
+  const A = [52, 118], B = [184, 118], C = [52, 26];
+  let s = '<path d="M ' + A[0] + ' ' + A[1] + ' L ' + B[0] + ' ' + B[1] + ' L ' + C[0] + ' ' + C[1] + ' Z" fill="none" stroke="currentColor" stroke-width="1.8"/>';
+  s += gRectMark(A[0], A[1], 10);
+  const I = [A[0] + 26, A[1] - 26];
+  s += '<circle cx="' + I[0] + '" cy="' + I[1] + '" r="19" fill="rgba(59,110,245,.10)" stroke="#3b6ef5" stroke-width="1.6"/>';
+  s += gDot(I[0], I[1]);
+  s += gTxt(I[0] + 27, I[1] + 4, '?', 'start', '#3b6ef5');
+  s += gTxt((A[0] + B[0]) / 2, A[1] + 17, a);
+  s += gTxt(A[0] - 10, (A[1] + C[1]) / 2 + 4, b, 'end');
+  s += gTxt((A[0] + B[0]) / 2 + 19, (A[1] + C[1]) / 2 + 11, c, 'middle', 'currentColor');
+  return geoSvg(242, 144, s);
+}
 const SVGFUN = {
   wclock2: c => {
     const m = c.q.match(/\u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 (\d+):(\d+)/) || c.q.match(/\u043d\u0430\u0447\u0430\u043b\u0441\u044f \u0432 (\d+):(\d+)/);
@@ -4009,6 +4314,122 @@ const SVGFUN = {
   units1: c => svgUnits(c),
   polylen2: c => svgPoly(c)
 };
+
+// ---------- SVGFUN: геометрия ----------
+Object.assign(SVGFUN, {
+  per3: c => {
+    let m = c.q.match(/сторонами (\d+) см и (\d+) см/);
+    if (m) return geoRect(m[1] + ' см', m[2] + ' см');
+    m = c.q.match(/квадрата равен (\d+) см/);
+    if (m) return geoSquare('?', 'P = ' + m[1] + ' см');
+    m = c.q.match(/равен (\d+) см, одна сторона — (\d+) см/);
+    if (m) return geoRect(m[2] + ' см', '?', { c: 'P = ' + m[1] + ' см' });
+    return null;
+  },
+  area8: c => {
+    let m = c.q.match(/площадь прямоугольника со сторонами (\d+) см и (\d+) см/);
+    if (m) return geoRect(m[1] + ' см', m[2] + ' см', { c: 'S = ?' });
+    m = c.q.match(/основанием (\d+) см и высотой (\d+) см/);
+    if (m) return geoTri(m[1] + ' см', 'h = ' + m[2] + ' см');
+    m = c.q.match(/равны (\d+) см и (\d+) см, высота — (\d+) см/);
+    if (m) return geoTrap(m[1] + ' см', m[2] + ' см', 'h = ' + m[3] + ' см');
+    return null;
+  },
+  vol8: c => {
+    let m = c.q.match(/со сторонами (\d+), (\d+) и (\d+) см/);
+    if (m) return geoBox(m[1] + ' см', m[2] + ' см', m[3] + ' см');
+    m = c.q.match(/куба с ребром (\d+) см/);
+    if (m) return geoBox('a', 'a', 'a');
+    m = c.q.match(/равен (\d+) см³, две его стороны — (\d+) см и (\d+) см/);
+    if (m) return geoBox('?', m[2] + ' см', m[3] + ' см', { c: 'V = ' + m[1] + ' см³' });
+    return null;
+  },
+  circle8: c => {
+    let m = c.q.match(/радиусом (\d+) см/);
+    if (m) return geoCircle('r = ' + m[1] + ' см', null, false);
+    m = c.q.match(/круг с радиусом (\d+) см/);
+    if (m) return geoCircle('r = ' + m[1] + ' см', null, true);
+    m = c.q.match(/Длина окружности ([\d.,]+) см/);
+    if (m) return geoCircle('?', 'C = ' + m[1] + ' см');
+    return null;
+  },
+  pifagor: c => {
+    let m = c.q.match(/[Кк]атеты[^.]*равны (\d+) и (\d+)\. Найдите гипотенузу/);
+    if (m) return geoPyth('hyp', m[1], m[2]);
+    m = c.q.match(/[Гг]ипотенуза[^,]*равна (\d+), один катет — (\d+)/);
+    if (m) return geoPyth('leg', m[2], null, m[1]);
+    m = c.q.match(/длиной (\d+) м прислонена.*в (\d+) м от стены/);
+    if (m) return geoLadder(m[2] + ' м', m[1] + ' м');
+    return null;
+  },
+  oge15: c => {
+    let m = c.q.match(/[Кк]атеты[^.]*равны (\d+) и (\d+)\. Найдите гипотенузу/);
+    if (m) return geoPyth('hyp', m[1], m[2]);
+    m = c.q.match(/гипотенуза равна (\d+), один из катетов — (\d+)/);
+    if (m) return geoPyth('leg', m[2], null, m[1]);
+    m = c.q.match(/сторона равна (\d+), а высота, проведённая к ней, — (\d+)/);
+    if (m) return geoTri(m[1] + ' см', 'h = ' + m[2] + ' см');
+    m = c.q.match(/[Дд]ва угла равны (\d+)° и (\d+)°/);
+    if (m) return geoTriAngles(m[1], m[2]);
+    m = c.q.match(/Два угла треугольника равны (\d+)° и (\d+)°\. Найдите угол, смежный/);
+    if (m) return geoTriAngles(m[1], m[2]);
+    return null;
+  },
+  oge16: c => {
+    let m = c.q.match(/Угол ABC равен (\d+)°/);
+    if (m) return geoCircQuad(m[1]);
+    m = c.q.match(/Радиус окружности равен (\d+), AO = (\d+)\. Найдите AB/);
+    if (m) return geoTangent(m[1], m[2]);
+    m = c.q.match(/[Рр]адиус окружности равен (\d+)\. В окружности проведена хорда длиной (\d+)\. Найдите расстояние/);
+    if (m) return geoChord(m[1], m[2], null, true);
+    m = c.q.match(/[Рр]адиус окружности равен (\d+), расстояние от её центра до хорды равно (\d+)\. Найдите длину хорды/);
+    if (m) return geoChord(m[1], null, m[2], false);
+    return null;
+  },
+  oge17: c => {
+    let m = c.q.match(/Периметр квадрата равен (\d+)\. Найдите его площадь/);
+    if (m) return geoSquare('?', 'P = ' + m[1]);
+    m = c.q.match(/Периметр прямоугольника равен (\d+), одна из его сторон — (\d+)\. Найдите площадь/);
+    if (m) return geoRect(m[2], '?', { c: 'P = ' + m[1] });
+    m = c.q.match(/Стороны прямоугольника равны (\d+) и (\d+)\. Найдите длину его диагонали/);
+    if (m) return geoDiag(m[1], m[2]);
+    m = c.q.match(/Основания трапеции равны (\d+) и (\d+), высота — (\d+)\. Найдите площадь/);
+    if (m) return geoTrap(m[1], m[2], 'h = ' + m[3]);
+    m = c.q.match(/Сторона ромба равна (\d+), высота — (\d+)\. Найдите площадь/);
+    if (m) return geoRhomb(m[1], 'h = ' + m[2]);
+    return null;
+  },
+  oge18: c => {
+    let m = c.q.match(/Угол AOB равен (\d+)°/);
+    if (m) return geoSupp(m[1]);
+    m = c.q.match(/внешний угол при вершине равен (\d+)°, а один из внутренних углов, не смежных с ним, равен (\d+)°/);
+    if (m) return geoOuter(m[1], m[2]);
+    return null;
+  },
+  oge23: c => {
+    let m = c.q.match(/Основания трапеции равны (\d+) и (\d+)\. Найдите среднюю линию/);
+    if (m) return geoTrapMid(m[1], m[2]);
+    m = c.q.match(/В треугольнике сторона равна (\d+)\. Найдите длину средней линии/);
+    if (m) return geoTriMid(m[1]);
+    m = c.q.match(/гипотенуза равна (\d+)\. Найдите радиус окружности, описанной/);
+    if (m) return geoCircumTri(m[1]);
+    m = c.q.match(/катеты равны (\d+) и (\d+), гипотенуза — (\d+)\. Найдите косинус угла, прилежащего к катету (\d+)/);
+    if (m) return geoCosTri(m[1], m[2], m[3], m[4] === m[1] ? 1 : 2);
+    m = c.q.match(/катеты равны (\d+) и (\d+), гипотенуза — (\d+)\. Найдите косинус угла, противолежащего катету (\d+)/);
+    if (m) return geoCosTri(m[1], m[2], m[3], m[4] === m[1] ? 2 : 1);
+    return null;
+  },
+  oge24: c => {
+    let m = c.q.match(/Центральный угол AOB окружности равен (\d+)°/);
+    if (m) return geoInscribed(m[1]);
+    m = c.q.match(/Центральный угол окружности на (\d+)° больше/);
+    if (m) return geoInscribed2x();
+    m = c.q.match(/катеты равны (\d+) и (\d+), гипотенуза — (\d+)\. Найдите радиус окружности, вписанной/);
+    if (m) return geoIncircle(m[1], m[2], m[3]);
+    return null;
+  }
+});
+
 
 function pieSvg(k, n, label) {
   let wedges = '';
@@ -10698,7 +11119,7 @@ const FORMULAS = [
   { g:2, t:'Чётные и нечётные числа', f:'чётное оканчивается на 0, 2, 4, 6, 8', d:'Последняя цифра решает всё: чётная цифра — чётное число. Сумма двух нечётных всегда чётная.' },
   { g:2, t:'Таблица ×2 и ×3', f:'2 × a = a + a;  3 × a = a + a + a', d:'Если забыл — сложи число само с собой нужное число раз.' },
   { g:3, t:'Площадь прямоугольника', f:'S = a × b', d:'Умножаем длину на ширину. Не путай с периметром — тот складывает стороны!' },
-  { g:3, t:'Умножение на 10 и 100', f:'34 × 10 = 340,  34 × 100 = 3400', d:'Просто допиши нули справа — столько, сколько нулей в множителе.' },,
+  { g:3, t:'Умножение на 10 и 100', f:'34 × 10 = 340,  34 × 100 = 3400', d:'Просто допиши нули справа — столько, сколько нулей в множителе.' },
   { g:4, t:'Площадь и стороны', f:'a = S : b', d:'Зная площадь и одну сторону, находим вторую делением.' },
   { g:4, t:'Округление вверх в задачах', f:'остаток > 0 → нужен ещё один', d:'75 : 30 = 2 (ост. 15) — значит нужно 3 автобуса, а не 2. Людей и рейсов всегда округляем вверх!' },
   { g:5, t:'Целое минус дробь', f:'1 − 3/8 = 8/8 − 3/8 = 5/8', d:'Представь единицу как дробь с тем же знаменателем — и вычитай числители.' },
@@ -10867,7 +11288,26 @@ const FORMULAS = [
 {g:9, t:'Испытания до первого успеха', f:'P(первый успех на k-м) = p·(1 − p)ᵏ⁻¹', d:'Сначала должны быть неудачи, потом успех.'},
 {g:9, t:'Математическое ожидание', f:'E = p₁·x₁ + p₂·x₂ + …', d:'Умножь каждое значение на его вероятность и сложи — это среднее в длинной серии.'},
 {g:9, t:'Функция y = k/x', f:'k = x · y для любой точки графика', d:'График — гипербола: при k > 0 ветви в 1-й и 3-й четвертях, при k < 0 — во 2-й и 4-й.'}
-];
+,
+  { g:10, t:'№6 · Вычисления', f:'Скобки → степени → × и : (слева направо) → + и − (слева направо).', d:'Десятичные: складывай в столбик по запятой. Обыкновенные: приводи к общему знаменателю, при умножении сокращай до умножения.' },
+  { g:10, t:'№7 · Сравнение чисел', f:'Приведи все числа к одному виду: десятичные дроби или одинаковые степени.', d:'Корень √n лежит между целыми: √50 между 7 и 8, ближе к 7 (√49 = 7). Точку на прямой сравнивай с числами-соседями.' },
+  { g:10, t:'№8 · Алгебраические выражения', f:'aᵐ · aⁿ = aᵐ⁺ⁿ,  aᵐ : aⁿ = aᵐ⁻ⁿ,  (aᵐ)ⁿ = aᵐ·ⁿ.', d:'x² − y² = (x − y)(x + y) — разность квадратов. Квадрат всегда неотрицателен, поэтому (x − a)² − (x − a)² = 0.' },
+  { g:10, t:'№9 · Уравнения', f:'x² + px + q = 0:  x₁ + x₂ = −p,  x₁ · x₂ = q.', d:'Произведение корней квадратного уравнения ax² + bx + c = 0 равно c/a. Подбор корней начинай с делителей q.' },
+  { g:10, t:'№10 · Вероятность', f:'P = (число благоприятных) : (число всех).  P не может быть больше 1.', d:'P(не A) = 1 − P(A). Независимые события (шары из разных ящиков): P(A и B) = P(A) · P(B).' },
+  { g:10, t:'№11 · Графики', f:'Прямая y = kx + b: наклон k, сдвиг b. Парабола y = ax² + bx + c — ветви вверх при a > 0.', d:'Гипербола y = k/x — ветви в 1-й и 3-й четвертях при k > 0, во 2-й и 4-й при k < 0. Проверь точку x = 0 на графике.' },
+  { g:10, t:'№12 · Формулы', f:'Ромб: S = d₁ · d₂/2.  Закон Ома: I = U/R.  Плотность: ρ = m/V.', d:'Трапеция: S = (a + b)/2 · h.  Периметр прямоугольника: P = 2(a + b).  В обратных задачах выражай нужное значение.' },
+  { g:10, t:'№13 · Неравенства', f:'Линейное: перенеси числа, дели на коэффициент (знак меняется при делении на минус).', d:'Квадратное: найди корни, набросай параболу: больше нуля — вне корней, меньше — между. Для наименьшего целого при строгом знаке с целой границей прибавляй 1.' },
+  { g:10, t:'№14 · Прогрессии', f:'aₙ = a₁ + d·(n − 1),  d = a₂ − a₁.', d:'Два известных члена: d = (a_q − a_p)/(q − p). Сумма: Sₙ = (a₁ + aₙ)/2 · n.' },
+  { g:10, t:'№15 · Треугольники', f:'S = a · h/2 — половина произведения стороны на высоту.', d:'Сумма углов 180°. Внешний угол равен сумме двух внутренних, не смежных с ним. Пифагор: c² = a² + b².' },
+  { g:10, t:'№16 · Окружности', f:'Касательная ⊥ радиусу в точке касания → прямоугольный треугольник ABO.', d:'Перпендикуляр из центра к хорде делит её пополам: d² = R² − (c/2)². Сумма противоположных углов вписанного четырёхугольника = 180°.' },
+  { g:10, t:'№17 · Четырёхугольники', f:'S квадрата = a².  Диагональ прямоугольника = √(a² + b²).', d:'Трапеция: S = (a + b)/2 · h.  Ромб: S = a · h. Периметр → сначала сторона, потом площадь.' },
+  { g:10, t:'№18 · Углы', f:'Смежные углы: вместе 180°.  Вертикальные углы равны.', d:'Углы в отношении k₁ : k₂ : k₃: дели 180° на сумму частей, умножай на нужную. Внешний угол = сумма двух внутренних, не смежных с ним.' },
+  { g:10, t:'№19 · Высказывания', f:'Проверяй каждое из трёх утверждений отдельно, одно за другим.', d:'Опирайся на факты: сумма углов треугольника 180°, диагонали прямоугольника равны, вписанный угол на диаметре — 90°. Запиши номера верных утверждений без пробелов.' },
+  { g:10, t:'№20 · Уравнения и системы', f:'Дробно-рациональное: умножь на знаменатель, но знаменатель ≠ 0 — отбрось лишние корни.', d:'Система: сложи уравнения, чтобы исключить переменную. Затем подставь найденное значение и найди вторую переменную.' },
+  { g:10, t:'№21 · Текстовые задачи', f:'Навстречу: t = S/(v₁ + v₂).  По течению: v + u, против: v − u.', d:'Совместная работа: часть в минуту складывается: 1/t₁ + 1/t₂ = 1/t. Из уравнения выражай искомое.' },
+  { g:10, t:'№22 · Функции и графики', f:'y = kx + b: подставь две точки, реши систему на k и b.', d:'Параллельность: k тот же, b найди из точки. Парабола y = x² + bx + c: c — значение в точке x = 0.' },
+  { g:10, t:'№23 · Вычисления в геометрии', f:'Средняя линия = половина параллельной стороны.', d:'Описанная окружность прямоугольного треугольника: R = c/2 (половина гипотенузы). Косинус: cos = прилежащий катет / гипотенуза.' },
+  { g:10, t:'№24 · Окружности', f:'Вписанный угол = половина центрального, опирающегося на ту же дугу.', d:'Угол, опирающийся на диаметр, равен 90°. Вписанная в прямоугольный треугольник окружность: r = (a + b − c)/2.' }];
 
 let refGrade = 0; // 0 — все классы
 
@@ -10882,6 +11322,7 @@ function buildRefGrades() {
   };
   mk(0, 'Все');
   for (let g = 1; g <= 9; g++) mk(g, g + ' кл.');
+  mk(10, 'ОГЭ');
 }
 
 // ===== Кнопка «Потренировать» в карточках словарика =====
@@ -11136,8 +11577,28 @@ const REF_MAP = {
 'Геометрическая вероятность': ['geo9',1],
 'Испытания до первого успеха': ['first9',1],
 'Математическое ожидание': ['mexp9',1],
-'Функция y = k/x': ['hyper9',1]
-};
+'Функция y = k/x': ['hyper9',1],
+
+  // ОГЭ
+  '№6 · Вычисления': ['oge6', 1],
+  '№7 · Сравнение чисел': ['oge7', 1],
+  '№8 · Алгебраические выражения': ['oge8', 1],
+  '№9 · Уравнения': ['oge9', 1],
+  '№10 · Вероятность': ['oge10', 1],
+  '№11 · Графики': ['oge11', 1],
+  '№12 · Формулы': ['oge12', 1],
+  '№13 · Неравенства': ['oge13', 1],
+  '№14 · Прогрессии': ['oge14', 1],
+  '№15 · Треугольники': ['oge15', 1],
+  '№16 · Окружности': ['oge16', 1],
+  '№17 · Четырёхугольники': ['oge17', 1],
+  '№18 · Углы': ['oge18', 1],
+  '№19 · Высказывания': ['oge19', 1],
+  '№20 · Уравнения и системы': ['oge20', 1],
+  '№21 · Текстовые задачи': ['oge21', 1],
+  '№22 · Функции и графики': ['oge22', 1],
+  '№23 · Вычисления в геометрии': ['oge23', 1],
+  '№24 · Окружности': ['oge24', 1]};
 
 function refKey() { return 'mt_ref__' + user.id; }
 
@@ -11193,7 +11654,7 @@ function renderRefTop() {
   }
   const max = rows[0].c;
   el.innerHTML = '<div class="reftitle">' + ic('book', 15) + ' Топ карточек словарика</div>' + rows.map(r =>
-    `<div class="refrow-top"><span class="refbar" style="width:${Math.round(r.c/max*100)}%"></span><span class="reflab"><span class="refcnt">${r.c}</span>${r.n} · ${r.g} кл.</span></div>`).join('');
+    `<div class="refrow-top"><span class="refbar" style="width:${Math.round(r.c/max*100)}%"></span><span class="reflab"><span class="refcnt">${r.c}</span>${r.n} · ${r.g === 10 ? "ОГЭ" : r.g + " кл."}</span></div>`).join('');
 }
 
 function renderRef() {
@@ -11201,7 +11662,7 @@ function renderRef() {
   FORMULAS.filter(f => !refGrade || f.g === refGrade).forEach(f => {
     const d = document.createElement('div');
     d.className = 'refcard';
-    d.innerHTML = `<div class="tname">${f.t}<span class="refg">${f.g} кл.</span></div><div class="reff">${refNice(f.f)}</div><div class="refd">${refNice(f.d)}</div>`;
+    d.innerHTML = `<div class="tname">${f.t}<span class="refg">${f.g === 10 ? 'ОГЭ' : f.g + ' кл.'}</span></div><div class="reff">${refNice(f.f)}</div><div class="refd">${refNice(f.d)}</div>`;
     const m = REF_MAP[f.t];
     if (m && TOPICS.some(t => t.id === m[0])) {
       const btn = document.createElement('button');
@@ -11298,7 +11759,8 @@ $('btnExample').onclick = () => {
   let steps = '';
   if (cand.hint) steps += '<div class="exstep exidea"><b>Идея решения.</b> ' + escTxt(ruDec(ruFixNumWords(cand.hint))) + '</div>';
   const refKey = Object.keys(REF_MAP).find(k => REF_MAP[k][0] === exTopic.id);
-  const fcard = (refKey && FORMULAS.find(f => f.t === refKey)) || FORMULAS.find(f => f.t === exTopic.n);
+  const FS = FORMULAS.filter(Boolean);
+  const fcard = (refKey && FS.find(f => f.t === refKey)) || FS.find(f => f.t === exTopic.n);
   if (fcard) steps += '<div class="exstep exrule"><b>Правило.</b> ' + escTxt(ruDec(ruFixNumWords(fcard.d))) + '</div>';
   String(cand.sol || '').split('\n').forEach(s => {
     const s2 = s.trim().replace(/^\d+[).]\s*/, '');
