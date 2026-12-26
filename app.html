@@ -87,6 +87,7 @@
   .thead .tinfo .tname { line-height: 1.22; }
   .topic .tstars { font-size: 13px; color: #c9a600; }
   .topic .tstat { font-size: 12px; color: #8a8578; margin-top: 3px; }
+.tgr { display: inline-block; font-weight: 700; color: #ffb020; background: rgba(255,176,32,.12); border-radius: 8px; padding: 1px 7px; margin-right: 2px; }
 
   .playhead { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
   .playhead .tname { font-weight: 800; font-size: 17px; }
@@ -9709,6 +9710,7 @@ function issueCodeFor(u, name, gcode, pin, grade, showCard, email) {
     if (!(window.TrainerSync && typeof TrainerSync.register === 'function')) return;
     TrainerSync.register(name, gcode, pin, grade, email).then(function (sc) {
       if (!sc) return;
+      mtTrack('register');
       const us = Array.isArray(loadUsers()) ? loadUsers() : [];
       const rec = us.find(x => x.id === u.id);
       if (rec) { rec.studentCode = sc; saveUsers(us); }
@@ -10854,11 +10856,12 @@ function renderChips(list){
     el.appendChild(b);
   });
 }
-function topicCard(t, stats){
+function topicCard(t, stats, showGrade){
   const d = document.createElement('div');
   d.className = 'topic';
   const s = stats[t.id];
-  const statLine = s ? `${s.ok} из ${s.n} верно · точность ${Math.round(s.ok/s.n*100)}%` : 'Ещё не решали';
+  const grHtml = showGrade ? '<span class="tgr">' + (t.g === 10 ? 'ОГЭ' : t.g + ' кл.') + '</span>' : '';
+  const statLine = grHtml + (grHtml ? ' ' : '') + (s ? `${s.ok} из ${s.n} верно · точность ${Math.round(s.ok/s.n*100)}%` : 'Ещё не решали');
   const done = s ? Math.min(1, Math.max(0, s.ok/Math.max(1, s.n))) : 0;
   const barCls = !s ? '' : (done >= 0.8 ? '' : (done >= 0.5 ? ' part' : ' low'));
   const lvBtns = [1,2,3].map(i => {
@@ -10904,10 +10907,26 @@ function renderTopics() {
     renderQTabs(list, ['Все', 'Алгебра', 'Геометрия', 'Вероятность и графики', 'Высказывания', 'Часть 2'], 'p');
     list.filter(t => qTab === 0 || t.p === qTab).forEach(t => el.appendChild(topicCard(t, stats)));
   } else {
-    const q = (topicQuery || '').toLowerCase();
-    const searched = q ? list.filter(t => t.n.toLowerCase().includes(q)) : list;
+    const norm = x => String(x).toLowerCase().replace(/ё/g, 'е');
+    const q = norm(topicQuery || '');
+    const searched = q
+      ? TOPICS.filter(t => norm(t.n).includes(q) || norm(CATS[catOf(t)].n).includes(q))
+      : list;
     renderChips(searched);
     const filtered = searched.filter(t => catTab === 0 || catOf(t) === catTab);
+    if (q) {
+      for (let g = 1; g <= 10; g++) {
+        const arr = filtered.filter(t => t.g === g).sort(topicCmp);
+        if (!arr.length) continue;
+        const w10 = arr.length % 100, w = arr.length % 10;
+        const word = (w10 >= 11 && w10 <= 14) ? 'тем' : (w === 1 ? 'тема' : (w >= 2 && w <= 4 ? 'темы' : 'тем'));
+        const head = document.createElement('div');
+        head.className = 'tribbon';
+        head.textContent = (g === 10 ? 'ОГЭ' : g + ' класс') + ' · ' + arr.length + ' ' + word;
+        el.appendChild(head);
+        arr.forEach(t => el.appendChild(topicCard(t, stats, true)));
+      }
+    } else {
     CATS.forEach((c, i) => {
       if (catTab !== 0 && i !== catTab) return;
       const arr = filtered.filter(t => catOf(t) === i).sort(topicCmp);
@@ -10920,6 +10939,7 @@ function renderTopics() {
       el.appendChild(head);
       arr.forEach(t => el.appendChild(topicCard(t, stats)));
     });
+    }
     if (!filtered.length) {
       const emp = document.createElement('div');
       emp.className = 'tempty';
@@ -11115,6 +11135,7 @@ function showNext() {
 }
 
 function finish() {
+  mtTrack('session_done', { ok: okCount || 0, boss: !!isBoss });
   stopTimer();
   const stars = okCount >= 10 ? 3 : okCount >= 7 ? 2 : okCount >= 4 ? 1 : 0;
   const _u = user || {};
@@ -11166,6 +11187,19 @@ function finish() {
   $('summary').hidden = false;
 }
 
+function mtTrack(name, params) {
+  try { if (window.ym) ym(115260513, 'reachGoal', name, params || null); } catch (e) {}
+}
+var mtSolved = false;
+function mtTrackFirst() {
+  if (!mtSolved) {
+    mtSolved = true;
+    var tid = '';
+    try { tid = (typeof curTid !== 'undefined' && curTid) || (topic && topic.id) || ''; } catch (e) {}
+    mtTrack('first_solve', { topic: tid });
+  }
+}
+
 function submit(userAnswer) {
   if (locked) return;
   if (!cur) { try { nextQuestion(); } catch (e) {} return; }
@@ -11180,6 +11214,7 @@ function submit(userAnswer) {
   try { const ael = $('answer'); if (ael) { ael.classList.remove('ansok', 'ansbad'); void ael.offsetWidth; ael.classList.add(ok ? 'ansok' : 'ansbad'); } } catch (eA) {}
   if (ok) {
     okCount++; streak++;
+    mtTrackFirst();
   if (streak === 10) { awardBadge('streak10'); try { bitShow('fire', 2400); fxBurst(window.innerWidth/2, Math.max(90, window.innerHeight/3), 26); } catch (eFB) {} }
     $('feedback').className = 'feedback ok';
     $('feedback').innerHTML = 'Верно! ' + ic('burst', 18);
