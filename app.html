@@ -10135,14 +10135,14 @@ function renderGrades() {
     const b = document.createElement('button');
     b.textContent = g + ' класс';
     if (g === grade) b.className = 'active';
-    b.onclick = () => { grade = g; qTab = 0; catTab = 0; topicQuery = ''; renderGrades(); renderTopics(); };
+    b.onclick = () => { grade = g; qTab = 0; catTab = -1; topicQuery = ''; renderGrades(); renderTopics(); };
     el.appendChild(b);
   }
   const og = document.createElement('button');
   og.textContent = 'ОГЭ';
   og.style.fontWeight = '800';
   if (grade === 10) og.className = 'active';
-  og.onclick = () => { grade = 10; qTab = 0; catTab = 0; topicQuery = ''; renderGrades(); renderTopics(); };
+  og.onclick = () => { grade = 10; qTab = 0; catTab = -1; topicQuery = ''; renderGrades(); renderTopics(); };
   el.appendChild(og);
 }
 
@@ -10813,7 +10813,7 @@ function iconFor(t){
     return CAT_ICON[CATS[catOf(t)].i]();
   } catch (eI) { console.error('ICON ERR', t.id, eI.message); return ''; }
 }
-let catTab = 0, topicQuery = '';
+let catTab = -1, topicQuery = '';
 (function initTopicSearch(){
   const inp = $('tq'); if (!inp) return;
   inp.addEventListener('input', () => { topicQuery = inp.value.trim(); renderTopics(); });
@@ -10849,10 +10849,11 @@ function renderChips(list){
   CATS.forEach((c, i) => counts.push(list.filter(t => catOf(t) === i).length));
   labels.forEach((lbl, i) => {
     if (i > 0 && !counts[i]) return;
+    const cat = i ? i - 1 : -1;
     const b = document.createElement('button');
-    b.className = 'qtab' + (catTab === i ? ' active' : '');
+    b.className = 'qtab' + (catTab === cat ? ' active' : '');
     b.textContent = lbl + ' · ' + counts[i];
-    b.onclick = () => { catTab = i; renderTopics(); };
+    b.onclick = () => { catTab = cat; renderTopics(); };
     el.appendChild(b);
   });
 }
@@ -10913,7 +10914,7 @@ function renderTopics() {
       ? TOPICS.filter(t => norm(t.n).includes(q) || norm(CATS[catOf(t)].n).includes(q))
       : list;
     renderChips(searched);
-    const filtered = searched.filter(t => catTab === 0 || catOf(t) === catTab);
+    const filtered = searched.filter(t => catTab === -1 || catOf(t) === catTab);
     if (q) {
       for (let g = 1; g <= 10; g++) {
         const arr = filtered.filter(t => t.g === g).sort(topicCmp);
@@ -10928,7 +10929,7 @@ function renderTopics() {
       }
     } else {
     CATS.forEach((c, i) => {
-      if (catTab !== 0 && i !== catTab) return;
+      if (catTab !== -1 && i !== catTab) return;
       const arr = filtered.filter(t => catOf(t) === i).sort(topicCmp);
       if (!arr.length) return;
       const w10 = arr.length % 100, w = arr.length % 10;
