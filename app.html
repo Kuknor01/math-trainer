@@ -839,7 +839,7 @@
   @keyframes starin { from { transform: scale(0) rotate(-45deg); } to { transform: scale(1) rotate(0deg); } }
   /* ---------- Новогоднее оформление ---------- */
   .nybtn.on { border-color:#2e7d32; box-shadow:0 0 0 2px rgba(46,125,50,.22); }
-  #snowfall { position:fixed; inset:0; pointer-events:none; z-index:40; overflow:hidden; }
+  #snowfall { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
   .snow { position:absolute; top:-6vh; color:#8fc4ee; opacity:.7; animation:snowfall linear infinite; }
   body.dark .snow { color:#cfe4ff; opacity:.5; }
   @keyframes snowfall { 0% { transform:translateY(0) translateX(0) rotate(0deg); } 50% { transform:translateY(53vh) translateX(2.6vw) rotate(180deg); } 100% { transform:translateY(108vh) translateX(0) rotate(360deg); } }
@@ -10384,7 +10384,7 @@ const ICON2 = {
   dice7: ()=>icIsv(icBx(7,10,20,20,GRN,GRN)+icDot(13,16,'#fff')+icDot(21,24,'#fff')+icDot(17,20,'#fff')+icC(36,20,7,ACC)+icT(36,23.5,'?',9,ACC)),
   quad8: ()=>icIsv(icT(22,18,'x²−5x+6',9)+icT(22,31,'= 0',10,GRN)),
   pifagor: ()=>icIsv(icP('M8 32 V12 L32 32 Z')+icP('M8 27 h5 v5',GRN)+icT(40,20,'c²',10,ACC)+icT(40,31,'a²',9,BLUE)+icT(40,9,'b²',9,GRN)),
-  system8: ()=>icIsv(icP('M10 8 q-5 6 0 12 q-5 6 0 12','#2f9e44')+icT(27,16,'x+y=5',8.5,'#2f9e44')+icT(27,30,'x−y=1',8.5,'#3b6ef5')),
+  system8: ()=>icIsv(icP('M10 8 q-5 6 0 12 q-5 6 0 12','#2f9e44')+icT(28,16,'x+y=5',8,'#2f9e44',700,1)+icT(28,30,'x−y=1',8,'#3b6ef5',700,1)),
   roots8: ()=>icIsv(icT(22,24,'√16=4',12,ACC)),
   area8: ()=>icIsv(icBx(7,20,16,12,GRN,GRN)+icP('M28 32 L38 12 L46 32 Z',BLUE,BLUE)+icT(15,18,'S',10,ACC)),
   vol8: ()=>icIsv(icP('M8 16 h22 v14 h-22 Z',GRN)+icP('M8 16 L16 8 L38 8 L30 16',GRN)+icL(30,16,38,8,GRN)+icL(30,16,30,30,GRN)+icP('M30 30 L38 22 L38 8',GRN)+icT(19,26,'V',11,ACC)),
@@ -10392,7 +10392,7 @@ const ICON2 = {
   prob8: ()=>icIsv(icT(11,24,'P',11,BLUE)+OP(19,20,'=')+icFR(29,20,'2','5',10)),
   negpow8: ()=>icIsv(icT(12,24,'2⁻³',12)+OP(24,19,'=')+icFR(34,20,'1','8',10)),
   idab8: ()=>icIsv(icT(22,16,'(a+b)²',9)+icT(22,29,'−(a−b)²',9,RED)),
-  wquad8: ()=>icIsv(icBx(7,10,30,20,'#2f9e44')+icT(22,23,'x',10,'#fff')+icT(22,38.7,'x(x+2)',10,'#ffb020')),
+  wquad8: ()=>icIsv(icBx(7,9,30,17,'#2f9e44')+icT(22,21,'x',10,'#fff')+icT(22,37.5,'x(x+2)',9,'#ffb020',700,1)),
   wpct8: ()=>icIsv(icT(12,22,'₽',13,ACC)+icArr(26,14,GRN)+icArr(36,14,GRN)),
   ineq8: ()=>icIsv(icL(7,24,39,24)+icCf(22,24,3,'#2f9e44')+icArr(36,24,'#2f9e44')+icT(22,17,'2',9)+icT(30,36,'x',10,'#3b6ef5')),
   wshadow8: ()=>icIsv(icCf(36,8,3.5,ACC)+icL(10,32,40,32)+icL(20,32,20,16)+icL(20,16,40,32,RED,1)),
@@ -10470,7 +10470,7 @@ const ICON2 = {
   oge17: ()=>icIsv(icP('M10 30 L16 12 L42 12 L48 30 Z',BLUE)+icL(16,12,42,12,ACC)+icT(29,24,'S',10,GRN)),
   oge18: ()=>icIsv(icDot(22,30)+icL(22,30,22,10,BLUE)+icL(22,30,38,16,GRN)+icL(22,30,8,14,ACC)+icP('M22 30 L26.5 26.05 A6 6 0 0 0 22 24 Z',GRN,'none')+icP('M26.5 26.05 A6 6 0 0 0 22 24')),
   oge19: ()=>icIsv(icT(22,24,'√27',12,ACC)+icT(36,24,'?',11,GRN)),
-  oge20: ()=>icIsv(icP('M10 8 q-5 6 0 12 q-5 6 0 12','#2f9e44')+icT(29.5,16,'2x+3y=6',8,'#2f9e44')+icT(29.5,30,'x−y=1',8,'#3b6ef5')),
+  oge20: ()=>icIsv(icP('M10 8 q-5 6 0 12 q-5 6 0 12','#2f9e44')+icT(31.5,16,'2x+3y=6',7.5,'#2f9e44',700,1)+icT(31.5,30,'x−y=1',7.5,'#3b6ef5',700,1)),
   oge21: ()=>icIsv(icDot(8,20,BLUE)+icArr(24.5,20,BLUE)+icDot(28,20,GRN)+icArrL(14,20,GRN)+icT(23,33,'t',11,ACC)),
   oge22: ()=>icIsv(icL(5,32,5,8,BLUE)+icL(5,32,24,32,BLUE)+icL(8,28,22,14,GRN)+icL(29,32,29,8,BLUE)+icL(29,32,48,32,BLUE)+icP('M32 10 Q39 30 46 10',RED)),
   oge23: ()=>icIsv(icP('M10 30 L16 12 L42 12 L48 30 Z',BLUE)+icL(18,21,40,21,ACC,1)+icDot(18,21,GRN)+icDot(40,21,GRN)),
