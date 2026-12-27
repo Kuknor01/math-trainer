@@ -10,9 +10,9 @@
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="1024">
 <title>Математика от Алексеевича — тренажёр для 1–9 классов</title>
-<meta name="description" content="Онлайн-тренажёр математики для 1–9 классов: 342 темы по школьной программе, уровни сложности, боссы, звёзды и шпаргалки. Решай каждый день — и прокорми питомца!">
+<meta name="description" content="Онлайн-тренажёр математики для 1–9 классов: 350 тем по школьной программе, уровни сложности, боссы, звёзды и шпаргалки. Решай каждый день — и прокорми питомца!">
 <meta property="og:title" content="Математика от Алексеевича — тренажёр для 1–9 классов">
-<meta property="og:description" content="Онлайн-тренажёр математики для 1–9 классов: 342 темы по школьной программе, уровни сложности, боссы, звёзды и питомец. Прокачивайся каждый день!">
+<meta property="og:description" content="Онлайн-тренажёр математики для 1–9 классов: 350 тем по школьной программе, уровни сложности, боссы, звёзды и питомец. Прокачивайся каждый день!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mathwithalekseevich.ru/">
 <meta property="og:site_name" content="Математика от Алексеевича">
@@ -1345,7 +1345,7 @@
     <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="#ffb300" d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3z"/></svg>
     <div class="pwtitle">Ознакомительный круг использован</div>
     <div class="pwsub">Разминка удалась! Первая тема позади — впереди уровни, боссы и новые горизонты. Продолжить тренировки поможет подписка: она откроет весь тренажёр сразу.</div>
-    <div class="pwsubs">В подписке: все 342 темы по программе 1–9 классов, все уровни сложности, боссы, статистика прогресса и шпаргалки.</div>
+    <div class="pwsubs">В подписке: все 350 тем по программе 1–9 классов, все уровни сложности, боссы, статистика прогресса и шпаргалки.</div>
     <div class="pwrow">
       <a class="pwopt" id="pwMonth" href="#"><span class="pwp">149 ₽</span><span class="pwt">в месяц</span></a>
       <a class="pwopt" id="pwQuarter" href="#"><span class="pwp">339 ₽</span><span class="pwt">на 3 месяца · ≈113 ₽/мес</span></a>
@@ -2660,6 +2660,276 @@ function gProgN9(L) {
 
 
 
+
+function gDecAdd6(L) {
+  const norm = c => { const int = Math.floor(c/100), rest = c % 100;
+    if (rest === 0) return String(int);
+    if (rest % 10 === 0) return int + ',' + (rest/10);
+    return int + ',' + String(rest).padStart(2, '0'); };
+  if (L === 1) {
+    const s1 = R(1, 25) + ',' + R(0, 9), s2 = R(1, 25) + ',' + R(0, 9) + R(0, 9);
+    const plus = P([0, 1]);
+    const A = Math.round(decNum(s1)*100), B = Math.round(decNum(s2)*100);
+    if (plus) { const c = A + B;
+      return { q: `Вычислите: ${s1} + ${s2}`, a: decNum(norm(c)),
+        hint: 'Запятая под запятой; дополните разряды нулями.',
+        sol: `${s1} + ${s2} = ${norm(c)}` }; }
+    const big = A >= B ? s1 : s2, small = A >= B ? s2 : s1;
+    const c = Math.abs(A - B);
+    return { q: `Вычислите: ${big} − ${small}`, a: decNum(norm(c)),
+      hint: 'Запятая под запятой; вычитаем разряды по порядку.',
+      sol: `${big} − ${small} = ${norm(c)}` };
+  }
+  if (L === 2) {
+    const kind = P([0, 1, 2]);
+    if (kind === 0) { const a = R(2, 15), s2 = R(1, a - 1) + ',' + R(0, 9) + R(0, 9);
+      const c = Math.round(a*100 - decNum(s2)*100);
+      return { q: `Вычислите: ${a} − ${s2}`, a: decNum(norm(c)),
+        hint: `Представьте ${a} как ${a},00 и вычитайте в столбик.`,
+        sol: `${a},00 − ${s2} = ${norm(c)}` }; }
+    if (kind === 1) {
+      const nn = n => { const int = Math.floor(n/1000), rest = n % 1000;
+        if (rest === 0) return String(int); let t = String(rest).padStart(3, '0');
+        while (t.endsWith('0')) t = t.slice(0, -1); return int + ',' + t; };
+      const s1 = R(4, 20) + ',' + R(0, 9) + R(0, 9) + R(0, 9);
+      const s2 = R(1, Math.floor(decNum(s1)) - 1) + ',' + R(0, 9) + R(0, 9);
+      const A = Math.round(decNum(s1)*1000), B = Math.round(decNum(s2)*1000);
+      const c = A - B;
+      return { q: `Вычислите: ${s1} − ${s2}`, a: decNum(nn(c)),
+        hint: 'Дополните второе число нулём до трёх знаков и вычитайте.',
+        sol: `${s1} − ${s2} = ${nn(c)}` }; }
+    const s1 = R(2, 30) + ',' + R(0, 9) + R(0, 9), s2 = R(1, 30) + ',' + R(0, 9) + R(0, 9);
+    const c = Math.round(decNum(s1)*100 + decNum(s2)*100);
+    return { q: `Вычислите: ${s1} + ${s2}`, a: decNum(norm(c)),
+      hint: 'Запятая под запятой.', sol: `${s1} + ${s2} = ${norm(c)}` };
+  }
+  const kind = P([0, 1, 2]);
+  if (kind === 0) { const whole = R(3, 30), s2 = R(1, whole - 2) + ',' + R(0, 9) + R(0, 9);
+    const c = Math.round(whole*100 - decNum(s2)*100);
+    return { q: `У Кати было ${whole} руб. Она потратила ${s2} руб. Сколько рублей осталось?`, a: decNum(norm(c)),
+      hint: `Представьте ${whole} как ${whole},00.`,
+      sol: `${whole},00 − ${s2} = ${norm(c)} руб.` }; }
+  if (kind === 1) { const s1 = R(3, 25) + ',' + R(0, 9) + R(0, 9);
+    let kk = R(50, Math.round(decNum(s1)*100) - 50);
+    while (kk % 100 === 0) kk = R(50, Math.round(decNum(s1)*100) - 50);
+    const s2 = norm(kk);
+    const c = Math.round(decNum(s1)*100 - decNum(s2)*100);
+    return { q: `От мотка провода длиной ${s1} м отрезали ${s2} м. Сколько метров провода осталось?`, a: decNum(norm(c)),
+      hint: 'Вычтите в столбик, запятая под запятой.',
+      sol: `${s1} − ${s2} = ${norm(c)} м` }; }
+  const s1 = R(2, 15) + ',' + R(0, 9) + R(0, 9), s2 = R(1, 15) + ',' + R(0, 9) + R(0, 9), s3 = R(1, 15) + ',' + R(0, 9) + R(0, 9);
+  const c = Math.round(decNum(s1)*100 + decNum(s2)*100 + decNum(s3)*100);
+  return { q: `Масса трёх посылок: ${s1} кг, ${s2} кг и ${s3} кг. Найдите общую массу в килограммах.`, a: decNum(norm(c)),
+    hint: 'Сложите в столбик, запятая под запятой.',
+    sol: `${s1} + ${s2} + ${s3} = ${norm(c)} кг` };
+}
+
+function gDecMul6(L) {
+  const trim = s => { let t = s; while (t.includes(',') && (t.endsWith('0') || t.endsWith(','))) t = t.slice(0, -1); return t; };
+  if (L === 1) {
+    const k = R(11, 99), b = R(2, 9);
+    const c = k * b;
+    return { q: `Вычислите: ${trim((k/100).toFixed(2).replace('.', ','))} × ${b}`, a: c/100,
+      hint: `Умножьте как натуральные: ${k} × ${b}, затем отделите два знака.`,
+      sol: `${k} × ${b} = ${c}\nОтделяем два знака: ${trim((c/100).toFixed(3).replace('.', ','))}` };
+  }
+  if (L === 2) {
+    const s = R(1, 99) + ',' + R(0, 9) + R(0, 9) + R(0, 9);
+    const mult = P(['10', '100', '0,1', '0,01']);
+    const v = decNum(s);
+    let res;
+    if (mult === '10') res = v * 10; else if (mult === '100') res = v * 100;
+    else if (mult === '0,1') res = v / 10; else res = v / 100;
+    return { q: `Вычислите: ${s} × ${mult}`, a: Math.round(res*100000)/100000,
+      hint: (mult === '10' || mult === '100') ? 'При умножении на 10 и 100 запятая уходит вправо.' : 'При умножении на 0,1 и 0,01 запятая уходит влево.',
+      sol: `${s} × ${mult} = ${trim(res.toFixed(5).replace('.', ','))}` };
+  }
+  const kind = P([0, 1]);
+  if (kind === 0) { const pair = P([[125, 32], [125, 64], [125, 16], [125, 8], [125, 56], [115, 4], [125, 40], [135, 40], [145, 40], [125, 24]]);
+    const res = (pair[0]*pair[1])/100;
+    return { q: `Метр ткани стоит ${(pair[0]/10).toFixed(1).replace('.', ',')} руб. Сколько рублей стоят ${(pair[1]/10).toFixed(1).replace('.', ',')} м ткани?`, a: res,
+      hint: 'Умножьте цену на длину: как натуральные числа, а запятую — по числу знаков.',
+      sol: `${(pair[0]/10).toFixed(1).replace('.', ',')} × ${(pair[1]/10).toFixed(1).replace('.', ',')} = ${pair[0]} × ${pair[1]} : 100 = ${trim((res).toFixed(3).replace('.', ','))} руб.` }; }
+  const pair = P([[125, 40], [125, 80], [125, 24], [250, 40], [250, 8], [500, 2], [500, 4], [125, 56], [375, 40], [250, 24]]);
+  const res = pair[0]*pair[1]/100000;
+  return { q: `Вычислите: ${trim((pair[0]/1000).toFixed(3).replace('.', ','))} × ${trim((pair[1]/100).toFixed(2).replace('.', ','))}`, a: res,
+    hint: 'Умножьте как натуральные числа и отделите запятую.',
+    sol: `${trim((pair[0]/1000).toFixed(3).replace('.', ','))} × ${trim((pair[1]/100).toFixed(2).replace('.', ','))} = ${pair[0]} × ${pair[1]} : 100000 = ${trim((res).toFixed(5).replace('.', ','))}` };
+}
+
+function gDecDiv6(L) {
+  const trim = s => { let t = s; while (t.includes(',') && (t.endsWith('0') || t.endsWith(','))) t = t.slice(0, -1); return t; };
+  if (L === 1) {
+    const q = R(11, 99), b = R(2, 9);
+    const div100 = q * b;
+    const dv = trim((div100/100).toFixed(2).replace('.', ','));
+    return { q: `Вычислите: ${dv} : ${b}`, a: q/100,
+      hint: 'Разделите как натуральные числа и поставьте запятую.',
+      sol: `${dv} : ${b} = ${div100} : ${b} = ${trim((q/100).toFixed(2).replace('.', ','))}` };
+  }
+  if (L === 2) {
+    const s = R(1, 99) + ',' + R(0, 9) + R(0, 9) + R(0, 9);
+    const d = P(['10', '100', '0,1', '0,01']);
+    const v = decNum(s);
+    let res;
+    if (d === '10') res = v/10; else if (d === '100') res = v/100;
+    else if (d === '0,1') res = v*10; else res = v*100;
+    return { q: `Вычислите: ${s} : ${d}`, a: Math.round(res*100000)/100000,
+      hint: (d === '10' || d === '100') ? 'При делении на 10 и 100 запятая уходит влево.' : 'При делении на 0,1 и 0,01 запятая уходит вправо.',
+      sol: `${s} : ${d} = ${trim(res.toFixed(5).replace('.', ','))}` };
+  }
+  const q = P([R(2, 12), R(21, 60)/10]);
+  const dd = P([R(2, 9)/10, R(12, 19)/10, R(2, 19)/100]);
+  if (q*dd > 30) return gDecDiv6(3);
+  const dv = Math.round(q*1000*dd)/1000;
+  return { q: `Вычислите: ${trim(dv.toFixed(3).replace('.', ','))} : ${trim(String(dd).replace('.', ','))}`, a: q,
+    hint: 'Сдвиньте запятые так, чтобы делитель стал целым, — одинаково в обоих числах.',
+    sol: `Сдвигаем запятые: делитель становится целым.\n${trim(dv.toFixed(3).replace('.', ','))} : ${trim(String(dd).replace('.', ','))} = ${trim(String(q).replace('.', ','))}` };
+}
+
+function gDecCnv6(L) {
+  const mixed = () => {
+    const pair = P([[1, 8], [3, 8], [5, 8], [7, 8], [1, 25], [3, 25], [7, 25], [9, 25], [13, 25], [1, 50], [3, 50], [7, 50], [9, 50], [1, 40], [3, 40], [7, 40], [9, 40], [13, 40], [21, 40], [1, 16], [3, 16], [5, 16], [7, 16], [11, 16]]);
+    const w = R(1, 9);
+    const dec = pair[0]/pair[1];
+    const ds = String(dec).replace('.', ',');
+    const tail = ds.includes(',') ? ds.split(',')[1] : '0';
+    return { q: `Запишите смешанное число ${w} ${pair[0]}/${pair[1]} в виде десятичной дроби.`, a: w + dec,
+      hint: `Разделите ${pair[0]} на ${pair[1]} — или дополните дробную часть нулями до нужного разряда.`,
+      sol: `${pair[0]} : ${pair[1]} = ${ds}\n${w} ${pair[0]}/${pair[1]} = ${w},${tail}` };
+  };
+  const tofrac = () => {
+    const pair = P([[0.125, '1/8'], [0.375, '3/8'], [0.625, '5/8'], [0.875, '7/8'], [0.04, '1/25'], [0.12, '3/25'], [0.28, '7/25'], [0.36, '9/25'], [0.52, '13/25'], [0.68, '17/25'], [0.84, '21/25'], [0.02, '1/50'], [0.06, '3/50'], [0.14, '7/50'], [0.18, '9/50'], [0.42, '21/50'], [0.58, '29/50'], [0.94, '47/50'], [0.0625, '1/16'], [0.1875, '3/16'], [0.3125, '5/16']]);
+    const s = String(pair[0]).replace('.', ',');
+    return { q: `Запишите десятичную дробь ${s} в виде несократимой обыкновенной дроби (например, 3/4).`, a: pair[1],
+      hint: 'Запиши со знаменателем 10, 100 или 1000 — по числу знаков после запятой — и сократи.',
+      sol: `${s} = ${pair[1]}` };
+  };
+  if (L < 3) return P([mixed, tofrac])();
+  const yesPrim = [[1, 2], [3, 4], [1, 5], [3, 5], [7, 8], [3, 16], [5, 16], [9, 20], [11, 25], [3, 25], [13, 40], [21, 50], [1, 125], [3, 200]];
+  const noPrim = [[1, 3], [2, 3], [1, 6], [5, 6], [1, 7], [2, 7], [3, 7], [1, 9], [5, 9], [2, 15], [7, 12], [5, 21], [4, 21], [1, 14], [3, 14], [11, 30]];
+  const isYes = P([0, 1]);
+  const prim = isYes ? P(yesPrim) : P(noPrim);
+  const k = P([1, 2, 3, 5, 4]);
+  const n = prim[0]*k, d = prim[1]*k;
+  if (d % 10 === 0) return gDecCnv6(3);
+  return Object.assign({ q: `Переводится ли дробь ${n}/${d} в конечную десятичную дробь? Ответ: да или нет.`, a: isYes ? 'да' : 'нет',
+    hint: 'Сначала сократи дробь, потом посмотри на знаменатель: годятся только двойки и пятёрки.',
+    sol: isYes ? `${n}/${d} = ${prim[0]}/${prim[1]}: знаменатель ${prim[1]} состоит из двоек и пятёрок — переводится.` : `${n}/${d} = ${prim[0]}/${prim[1]}: в знаменателе ${prim[1]} есть множители, отличные от 2 и 5, — конечной десятичной дроби не получится.` },
+    { check: v => { const t = String(v).trim().toLowerCase(); return isYes ? (t[0] === 'д' || t === 'yes') : (t[0] === 'н' || t === 'no'); } });
+}
+
+function gSolFig6(L) {
+  if (L < 3) {
+    const kind = P([0, 1, 2, 3, 4]);
+    if (kind === 0) return { q: 'Сколько рёбер у куба (и у прямоугольного параллелепипеда)?', a: 12, hint: 'По 4 ребра в трёх направлениях.', sol: '4 + 4 + 4 = 12 рёбер' };
+    if (kind === 1) return { q: 'Сколько граней у куба (и у прямоугольного параллелепипеда)?', a: 6, hint: 'Верх, низ и 4 боковые грани.', sol: 'Верх + низ + 4 боковые = 6 граней' };
+    if (kind === 2) return { q: 'Сколько вершин у куба (и у прямоугольного параллелепипеда)?', a: 8, hint: 'По 4 вершины сверху и снизу.', sol: '4 + 4 = 8 вершин' };
+    const a = R(3, 15), b = R(3, 15), c = R(3, 15);
+    return { q: `Найдите объём прямоугольного параллелепипеда со сторонами ${a}, ${b} и ${c} см.`, a: a*b*c,
+      hint: 'V = a × b × c.', sol: `V = ${a} × ${b} × ${c} = ${a*b*c} см³` };
+  }
+  if (P([0, 1])) { const a = R(3, 12);
+    return { q: `Найдите площадь полной поверхности куба с ребром ${a} см.`, a: 6*a*a,
+      hint: 'У куба 6 одинаковых квадратных граней: S = 6a².',
+      sol: `S = 6 × ${a}² = 6 × ${a*a} = ${6*a*a} см²` }; }
+  if (P([0, 1])) {
+    const a = R(2, 12), b = R(2, 12), c = R(2, 12);
+    const S = 2*(a*b + b*c + a*c);
+    return { q: `Найдите площадь полной поверхности прямоугольного параллелепипеда со сторонами ${a}, ${b} и ${c} см.`, a: S,
+      hint: 'S = 2(ab + bc + ac) — попарные произведения трёх измерений, удвоенные.',
+      sol: `S = 2 × (${a}×${b} + ${b}×${c} + ${a}×${c}) = 2 × ${a*b + b*c + a*c} = ${S} см²` };
+  }
+  if (P([0, 1])) { const a = R(2, 12);
+    return { q: `Объём куба равен ${a*a*a} см³. Найдите площадь его полной поверхности (в см²).`, a: 6*a*a,
+      hint: 'Сначала найди ребро: подбери число, куб которого равен объёму.',
+      sol: `Ребро: ${a}³ = ${a*a*a}, значит, a = ${a} см.\nS = 6 × ${a}² = ${6*a*a} см²` }; }
+  const a = R(2, 9), b = R(2, 9), c = R(2, 9), V = a*b*c;
+  return { q: `Объём прямоугольного параллелепипеда равен ${V} см³, два его измерения — ${b} см и ${c} см. Найдите площадь его полной поверхности (в см²).`, a: 2*(a*b + b*c + a*c),
+    hint: 'Сначала найди третье измерение: V : b : c.',
+    sol: `Третье измерение: ${V} : ${b} : ${c} = ${a} см.\nS = 2 × (${a}×${b} + ${b}×${c} + ${a}×${c}) = ${2*(a*b + b*c + a*c)} см²` };
+}
+
+function gChart6(L) {
+  if (L < 3) {
+    const kind = P([0, 1, 2]);
+    if (kind === 0) {
+      const days = ['пн', 'вт', 'ср', 'чт', 'пт'];
+      let v;
+      do { v = [R(4, 25), R(4, 25), R(4, 25), R(4, 25), R(4, 25)]; } while (new Set(v).size < 5);
+      if (P([0, 1])) { const i = R(0, 4); let j = R(0, 4); while (j === i) j = R(0, 4);
+        return { q: `По таблице продаж за пять дней: пн — ${v[0]}, вт — ${v[1]}, ср — ${v[2]}, чт — ${v[3]}, пт — ${v[4]}. На сколько больше продано в ${days[i]}, чем в ${days[j]}?`,
+          a: Math.abs(v[i] - v[j]), hint: `Вычти из значения ${days[i]} значение ${days[j]}.`, sol: `${days[i]} — ${v[i]}, ${days[j]} — ${v[j]}; разница — ${Math.abs(v[i] - v[j])}` }; }
+      const sorted = v.slice().sort((x, y) => y - x);
+      return { q: `В таблице оценки за неделю: пн — ${v[0]}, вт — ${v[1]}, ср — ${v[2]}, чт — ${v[3]}, пт — ${v[4]}. Какой день был вторым по величине оценки? Введи номер: 1 — пн, 2 — вт, 3 — ср, 4 — чт, 5 — пт.`,
+        a: v.indexOf(sorted[1]) + 1, hint: 'Расставь значения по убыванию и возьми второе.', sol: `По убыванию: ${sorted.join(', ')}; второе место — ${sorted[1]}, это ${days[v.indexOf(sorted[1])]} (№${v.indexOf(sorted[1]) + 1})` };
+    }
+    if (kind === 1) { const p = P([10, 20, 25, 30, 35, 40]);
+      return { q: `На круговой диаграмме сектор «музыка» занимает ${p}% круга. Сколько градусов в этом секторе?`, a: p*3.6,
+        hint: 'Весь круг — 360°. Найди ' + p + '% от 360.', sol: `360 × ${p} : 100 = ${fmtDec(p*3.6)}°` }; }
+    const ang = P([36, 54, 72, 90, 108, 126, 144, 162]);
+    const pc = ang/3.6;
+    return { q: `Сектор круговой диаграммы равен ${ang}°. Сколько процентов круга он составляет?`, a: pc,
+      hint: 'Весь круг — 360° и 100%. Найди, сколько процентов приходится на один градус.', sol: `${ang} : 3,6 = ${fmtDec(pc)}%` };
+  }
+  const kind = P([0, 1]);
+  if (kind === 0) { const p1 = P([10, 20, 25, 30]), p2 = P([10, 20, 25, 30, 35]);
+    if (p1 + p2 >= 50) return gChart6(3);
+    const rest = 100 - p1 - p2;
+    return { q: `На круговой диаграмме «спорт» — ${p1}%, «чтение» — ${p2}%. Сколько процентов приходится на остальные занятия?`, a: rest,
+      hint: 'Весь круг — 100%.', sol: `100 − ${p1} − ${p2} = ${rest}%` }; }
+  const total = R(4, 9)*10, m = R(1, total/10 - 1)*2;
+  if ((m*100) % total !== 0) return gChart6(3);
+  const pc = m*100/total;
+  return { q: `За неделю похода прошли ${total} км, из них в понедельник — ${m} км. Сколько процентов пути пришлось на понедельник?`, a: pc,
+    hint: `Найди 1% от ${total}, потом ${m}.`, sol: `1% = ${total} : 100 = ${fmtDec(total/100)} км\n${m} км — это ${fmtDec(pc)}%` };
+}
+
+function gRedFrac6(L) {
+  if (L === 1) { const d = R(3, 30), n = R(1, d - 1), k = R(2, 12);
+    if (gcd(n, d) !== 1) return gRedFrac6(1);
+    return { q: `Сократите дробь ${n*k}/${d*k} (ответ — дробь, например 3/4).`, a: frac(n, d),
+      hint: `Оба числа делятся на ${k}: раздели числитель и знаменатель на ${k}.`,
+      sol: `${n*k}/${d*k} = (${n*k} : ${k})/(${d*k} : ${k}) = ${frac(n, d)}` }; }
+  if (L === 2) { const d = R(4, 40), n = R(1, d - 1), k = R(4, 20);
+    if (gcd(n, d) !== 1) return gRedFrac6(2);
+    return { q: `Сократите дробь ${n*k}/${d*k} (ответ — дробь).`, a: frac(n, d),
+      hint: 'Найди наибольший общий делитель числителя и знаменателя и раздели оба числа на него.',
+      sol: `${n*k}/${d*k} = (${n*k} : ${k})/(${d*k} : ${k}) = ${frac(n, d)}` }; }
+  const d = R(3, 30), n = R(1, d - 1), k = R(12, 30);
+  if (gcd(n, d) !== 1) return gRedFrac6(3);
+  return { q: `Сократите дробь ${n*k}/${d*k} (ответ — дробь).`, a: frac(n, d),
+    hint: `Числитель и знаменатель делятся на ${k}.`,
+    sol: `${n*k}/${d*k} = (${n*k} : ${k})/(${d*k} : ${k}) = ${frac(n, d)}` };
+}
+
+function gCommDen6(L) {
+  const l = L || 1;
+  if (l === 1) { const d1 = R(2, 10), d2 = R(2, 10);
+    if (d1 === d2) return gCommDen6(1);
+    const n1 = R(1, d1 - 1), n2 = R(1, d2 - 1);
+    const num = n1*d2 + n2*d1, den = d1*d2;
+    return { q: `Вычислите: ${n1}/${d1} + ${n2}/${d2} (ответ — дробь, например 3/4).`, a: frac(num, den),
+      hint: `Приведи к общему знаменателю ${den}: домножь числители.`,
+      sol: `${n1}/${d1} = ${n1*d2}/${den}, ${n2}/${d2} = ${n2*d1}/${den}\nСумма: ${frac(num, den)}` }; }
+  if (l === 2) { const d1 = R(3, 15), d2 = R(3, 15);
+    if (d1 === d2) return gCommDen6(2);
+    const n1 = R(1, d1 - 1), n2 = R(1, d2 - 1);
+    if (n1/d1 <= n2/d2) return gCommDen6(2);
+    const num = n1*d2 - n2*d1, den = d1*d2;
+    return { q: `Вычислите: ${n1}/${d1} − ${n2}/${d2} (ответ — дробь).`, a: frac(num, den),
+      hint: `Приведи к общему знаменателю ${den} и вычти числители.`,
+      sol: `${n1}/${d1} = ${n1*d2}/${den}, ${n2}/${d2} = ${n2*d1}/${den}\nРазность: ${frac(num, den)}` }; }
+  const d1 = R(4, 12), d2 = R(4, 12);
+  if (d1 === d2) return gCommDen6(3);
+  if ((d1*d2)/gcd(d1, d2) > 80) return gCommDen6(3);
+  const n1 = R(1, d1 + 3), n2 = R(1, d2 + 3);
+  const num = n1*d2 + n2*d1, den = d1*d2;
+  return { q: `Вычислите: ${n1}/${d1} + ${n2}/${d2} (ответ — дробь).`, a: frac(num, den),
+    hint: `Общий знаменатель — ${den}. Сложи числители и сократи результат, если можно.`,
+    sol: `${n1}/${d1} = ${n1*d2}/${den}, ${n2}/${d2} = ${n2*d1}/${den}\nСумма: ${frac(num, den)}` };
+}
+
 // ---------- список тем ----------
 // gen(L) — L: 1 «База», 2 «Средний», 3 «Сложный»
 const TOPICS = [
@@ -2707,7 +2977,7 @@ const TOPICS = [
   { g:6, id:'percentw',  n:'Задачи на проценты',              gen:gPercentWord },
   { g:6, id:'river6',    n:'Движение по реке',                gen:gRiver6 },
 { g:6, id:'wavspd5', n:'Задачи: средняя скорость',            gen:gWAvSpd5 },
-  { g:6, id:'round6',    n:'Округление',                      gen:gRound6 },
+  { g:5, id:'round6',    n:'Округление',                      gen:gRound6 },
      { g:6, id:'neg6',      n:'Отрицательные числа',             gen:gNeg6 },
   { g:6, id:'prop6',     n:'Пропорции',                       gen:gProp },
   { g:6, id:'proptask6', n:'Прямая пропорциональность',       gen:gPropTask6 },
@@ -2725,7 +2995,7 @@ const TOPICS = [
   { g:8, id:'area8',     n:'Площади фигур',                   gen:gArea },
       { g:8, id:'prob8',     n:'Вероятность',                     gen:gProb8 },
   { g:8, id:'negpow8',   n:'Отрицательный показатель степени', gen:gNegPow8 },
-  { g:8, id:'idab8',     n:'(a+b)² − (a−b)²',                 gen:gIdab8 },
+  { g:8, id:'idab8',     n:'Упрощение с формулами сокращённого умножения', gen:gIdab8 },
   { g:9, id:'quad9',     n:'Квадратные уравнения с a≠1',      gen:gQuad2 },
   { g:9, id:'progress',  n:'Арифметическая прогрессия',       gen:gProgress },
   { g:9, id:'work9',     n:'Задачи на работу',                gen:gWork },
@@ -2815,7 +3085,7 @@ const TOPICS = [
   {id:'wtravel4', n:'Задачи: движение с остановкой', g:4, gen:L=>gWTravel4(L)},
   {id:'digits4', n:'Разряды больших чисел', g:4, gen:L=>gDigits4(L)},
   {id:'drnd5', n:'Округление десятичных дробей', g:5, gen:L=>gDRnd5(L)},
-{ g:5, id:'rounddec6', n:'Округление десятичных дробей',    gen:gRoundDec6 },
+{ g:6, id:'rounddec6', n:'Округление десятичных дробей',    gen:gRoundDec6 },
   {id:'vol5', n:'Задачи: объём коробки', g:5, gen:L=>gVol5(L)},
   {id:'wfuel5', n:'Задачи: расход топлива', g:5, gen:L=>gWFuel5(L)},
   {id:'wprice6', n:'Задачи: цена за килограмм', g:6, gen:L=>gWPrice6(L)},
@@ -2970,6 +3240,15 @@ const TOPICS = [
 {id:'bern9',n:'Испытания Бернулли',g:9,gen:L=>gBern9(L)},
 {id:'sym6',n:'Симметрия: осевая и центральная',g:6,gen:L=>gSym6(L)},
 { g:6, id:'circle8',   n:'Окружность и круг',               gen:gCircle8 },
+  { g:6, id:'decadd6',   n:'Сложение и вычитание десятичных дробей', gen:gDecAdd6 },
+  { g:6, id:'decmul6',   n:'Умножение десятичных дробей',            gen:gDecMul6 },
+  { g:6, id:'decdiv6',   n:'Деление десятичных дробей',              gen:gDecDiv6 },
+  { g:6, id:'deccnv6',   n:'Обыкновенные и десятичные дроби',               gen:gDecCnv6 },
+  { g:6, id:'solfig6',   n:'Фигуры в пространстве',            gen:gSolFig6 },
+  { g:6, id:'chart6',    n:'Анализ диаграмм и таблиц',         gen:gChart6 },
+  { g:6, id:'redfrac6',  n:'Сокращение дробей: НОД',           gen:gRedFrac6 },
+  { g:6, id:'commden6',  n:'Дроби: разные знаменатели',        gen:gCommDen6 },
+
 {id:'dval7',n:'Допустимые значения переменных',g:7,gen:L=>gDval7(L)},
 {id:'euler7',n:'Эйлеров путь и графы',g:7,gen:L=>gEuler7(L)},
 {id:'dice7',n:'Монета и игральная кость',g:7,gen:L=>gDice7(L)},
@@ -10818,16 +11097,16 @@ const ICON = {
   fracadd: ()=> icIsv(icFR(7.5,22,'1','2',9.5)+OP(18,22,'+',13,BLUE)+icFR(28,22,'1','4',9.5)),
   fracsub5: ()=> icIsv(icFR(7.5,22,'3','4',9.5)+OP(18,22,'−',13,BLUE)+icFR(28,22,'1','4',9.5)),
   shorten5: ()=> icIsv(icFR(10,22,'6','9',10)+icL(20,22,24,22)+icL(22.5,19.5,24,22)+icL(22.5,24.5,24,22)+icFR(34,22,'2','3',10)),
-  mixed5: ()=> icIsv(icT(13,29,'2',20)+icFR(25,22,'1','2',9)),
-  fracint5: ()=> icIsv(icT(10,29,'1',20)+OP(21,22,'−',15,BLUE)+icFR(31,22,'1','2',11)),
+  mixed5: ()=> icIsv(icT(13,29,'2',20,'',700,1)+icFR(25,22,'1','2',9)),
+  fracint5: ()=> icIsv(icT(10,29,'1',20,'',700,1)+icT(21,27.4,'−',15,BLUE,800,1)+icFR(31,22,'1','2',9.5)),
   lcd5: ()=> icIsv(icFR(8,22,'1','2',10)+OP(18,22,'=',12,BLUE)+icFR(28,22,'3','6',10)),
   recip5: ()=> icIsv(icFR(10,22,'3','4',9)+OP(22,22,'⇄',12,BLUE)+icFR(34,22,'4','3',9)),
   todec5: ()=> icIsv(icFR(8,22,'1','4',10)+icL(15,22,21,22)+icL(18.5,19.5,21,22)+icL(18.5,24.5,21,22)+icT(31.5,25.5,'0,25',9.5)),
-  decimals: ()=> icIsv(icT(22,29,'0,5',20)+icL(8,33,36,33,BLUE)),
+  decimals: ()=> icIsv(icT(22,29,'0,5',20,'',700,1)+icL(8,33,36,33,BLUE)),
   decmul5: ()=> icIsv(icT(22,26.5,'2,4 × 3',12)+icL(9,30,35,30,BLUE)),
   decdiv5: ()=> icIsv(icT(22,26.5,'7,2 : 8',12)+icL(9,30,35,30,BLUE)),
   deccmp5: ()=>icIsv(icT(10.5,26.5,'2,5',11)+icT(21.8,26.5,'&gt;',13,BLUE,800)+icT(33,26.5,'1,9',11)),
-  drnd5: ()=> icIsv(icT(13,26.5,'3,14',10.5)+icL(26,22.5,31,22.5)+icL(28.5,20,31,22.5)+icL(28.5,25,31,22.5)+icT(38,26.5,'3',13)),
+  drnd5: ()=> icIsv(icT(13,26.5,'3,14',10.5)+icL(26,22.5,31,22.5)+icL(28.5,20,31,22.5)+icL(28.5,25,31,22.5)+icT(38,26.5,'3',13,'',700,1)),
   percent5: ()=> icIsv(icC(22,22,14)+icT(22,29,'%',20,'#ffb020',800,1)),
   wdisc5: ()=>icIsv(icP('M5 8 h30 l8 8 l-8 8 h-30 Z')+icT(22.5,19.5,'−25%',10,'#3b6ef5',700)),
   wsale5: ()=> icIsv(icC(22,24,9)+icT(22,29,'₽',13)+icL(36,26,36,13,GRN)+icL(33,16,36,13,GRN)+icL(39,16,36,13,GRN)+icL(8,18,8,31,RED)+icL(5,28,8,31,RED)+icL(11,28,8,31,RED)),
@@ -10841,7 +11120,7 @@ const ICON = {
   wunit5: ()=> icIsv(icL(4,13,12,16)+icP('M12 16 L15 27 H27 L30 16 Z')+icC(17,32,2.5)+icC(25,32,2.5)),
   sq5: ()=> icIsv(icT(17,33,'5',23,'',700,1)+icT(30.5,19,'2',12.5,'#ffb020',800,1)),
   cube5: ()=> icIsv(icT(17,33,'2',23,'',700,1)+icT(30.5,19,'3',12.5,'#ffb020',800,1)),
-  divis5: ()=>icIsv(icT(10,25,'34',13)+'<circle cx="26.5" cy="20" r="7.5" fill="#ffb020" stroke="none"/>'+icT(26.5,25,'0',13,'#3a2c00')+icT(1.4,37,'2',8.5)+icT(8.6,37,'✓',8.5,'#2f9e44')+icT(15.8,37,'5',8.5)+icT(23.0,37,'✓',8.5,'#2f9e44')+icT(32.7,37,'10',8.5)+icT(42.5,37,'✓',8.5,'#2f9e44')),
+  divis5: ()=>icIsv(icT(10,25,'34',13,'',700,1)+'<circle cx="26.5" cy="20" r="7.5" fill="#ffb020" stroke="none"/>'+icT(26.5,25,'0',13,'#3a2c00',700,1)+icT(1.4,37,'2',8.5)+icT(8.6,37,'✓',8.5,'#2f9e44')+icT(15.8,37,'5',8.5)+icT(23.0,37,'✓',8.5,'#2f9e44')+icT(32.7,37,'10',8.5)+icT(42.5,37,'✓',8.5,'#2f9e44')),
   divis39: ()=> icIsv(icT(22,26.5,'54 : 9',12)+icL(9,30,35,30,BLUE)),
   avg5: ()=> icIsv(icP('M8 24 h6 v12 H8 Z')+icP('M19 17 h6 v19 h-6 Z')+icP('M30 26 h6 v10 h-6 Z')+icL(4,23,40,23,'#ffb020',1)+icT(44,18,'ср.',10)),
   fml5: ()=> icIsv(icP('M7 29 h5 q1 -5 7 -5 h9 q6 0 8 5 h3')+icP('M13 24 q2 -6 10 -6 q8 0 11 6')+icC(14,32,3)+icC(31,32,3)+icL(3,38,41,38,'currentColor',1)),
@@ -10852,11 +11131,11 @@ const ICON = {
   colbig4: ()=>icIsv(icT(44,15,'576',8,'',700,1)+icT(32,27,'+',8)+icT(44,27,'242',8)+icL(28.65,31,52.35,31)+icT(44,39,'?',8,ACC)),
   mul3dig4: ()=>icIsv(icT(12.65,24,'34',10,'',700,1)+icT(23.85,24,'×',10,'',800)+icT(38.55,24,'200',10,'',700,1)),
   fraccmp5: ()=>icIsv(icFR(13,18,'3','4',9)+icT(24.5,21.9,'>',10,'',800)+icFR(36,18,'2','5',9)),
-  angkind5: ()=>icIsv(icL(12,32,44,32,BLUE)+icL(12,32,34,10,BLUE)+icP('M20 32 A8 8 0 0 0 15.58 24.84')+icDot(12,32)+icT(28,22,'60°',7.5,'#ffb020',700,1)),
+  angkind5: ()=>icIsv(icL(10,33,46,33,BLUE)+icL(10,33,23,10.5,BLUE)+icP('M21 33 A11 11 0 0 0 15.5 23.47')+icDot(10,33)+icT(25.2,27,'60°',7.5,'#ffb020',700,1)),
   tri7: ()=>icIsv(icP('M7 35 L16 14 L25 35 Z',BLUE)+icP('M29 35 L38 14 L47 35 Z',GRN)),
   vert7: ()=>icIsv(icL(10,10,44,36,ACC)+icL(10,36,44,10,ACC)+icT(27,15,'1',10,RED,700,1)+icT(27,34,'2',10,GRN,700,1)),
   dist9: ()=>icIsv(icDot(10,34)+icDot(38,14)+icL(10,34,38,14,BLUE)+icL(10,34,38,34)+icL(38,34,38,14)+icT(19,18,'d',11,RED,700,1)),
-  fprop9: ()=>icIsv(icT(8,24,'y =',9,'',700,1)+icFR(26,22,'1','x − 3',8)),
+  fprop9: ()=>icIsv(icT(12.4,24.9,'y =',9,'',700,1)+icT(30.4,20.4,'1',8)+icL(21.46,22,39.34,22)+icT(30.4,29.6,'x−3',8)),
   perp7: ()=>icIsv(icL(6,30,46,30,BLUE)+icL(24,30,24,10,BLUE)+icP('M24 25 h5 v5',GRN)),
   parsign7: ()=>icIsv(icL(8,13,44,13,BLUE)+icL(8,29,44,29,BLUE)+icL(17,7,37,35,GRN)),
   cmlh7: ()=>icIsv(icP('M10 34 L26 10 L42 34 Z')+icL(26,10,26,34,GRN)+icDot(26,34,GRN)),
@@ -10873,7 +11152,7 @@ const ICON = {
   circq9: ()=>icIsv(icC(22,22,12)+icDot(22,22)+icDot(30,14,GRN)+icL(22,22,30,14,GRN)),
   regpoly9: ()=>icIsv(icP('M28 8 L46 22 L39 36 L17 36 L10 22 Z')),
   numineq9: ()=>icIsv(icT(14,27,'a',13)+OP(24,23.4,'&lt;',13,BLUE)+icT(34,27,'b',13)),
-  nonsys9: ()=>icIsv(icT(9,27,'{',20)+icT(20,20,'x + y = S',8.5,'',700,1)+icT(20,32,'xy = P',8.5,BLUE,700,1)),
+  nonsys9: ()=>icIsv(icP('M10 8 q-5 6 0 12 q-5 6 0 12','currentColor')+icT(28,16,'x+y=S',8,'',700,1)+icT(28,30,'xy=P',8,BLUE,700,1)),
   radprop8: ()=>icIsv(icT(22,20,'3√5',9.5,'',700,1)+icT(22,33,'√45',9.5,BLUE,700,1)),
   vecadd9: ()=>icIsv(icL(12,30,32,30,BLUE)+icL(32,30,22,13,GRN)+icL(22,13,12,30,ACC)+icT(22,38,'a',8,BLUE,700,1)+icT(31,23,'b',8,GRN,700,1)+icDot(12,30)+icDot(32,30)+icDot(22,13)),
   scal9: ()=>icIsv(icDot(10,30)+icL(10,30,28,30,BLUE)+icL(10,30,22,14,GRN)+icP('M15.5 30 A5.5 5.5 0 0 0 13.3 25.6','none')+icT(24,34,'a',8,BLUE,700,1)+icT(19,12,'b',8,GRN,700,1)),
@@ -11166,7 +11445,15 @@ const ICON2 = {
   oge22: ()=>icIsv(icL(5,32,5,8,BLUE)+icL(5,32,24,32,BLUE)+icL(8,28,22,14,GRN)+icL(29,32,29,8,BLUE)+icL(29,32,48,32,BLUE)+icP('M32 10 Q39 30 46 10',RED)),
   oge23: ()=>icIsv(icP('M10 30 L16 12 L42 12 L48 30 Z',BLUE)+icL(18,21,40,21,ACC,1)+icDot(18,21,GRN)+icDot(40,21,GRN)),
   oge24: ()=>icIsv(icP('M10 30 L22 10 L34 30 Z',BLUE)+icC(22,24,4.5,GRN)+icDot(22,24,ACC)),
-  coladd2: ()=>icIsv(icT(34.6,12,'36',11)+OP(21.0,18.6,'+',12)+icT(34.6,23,'18',11)+icL(26,27,42,27)+icT(34.6,38,'54',11,'#2f9e44'))
+  coladd2: ()=>icIsv(icT(34.6,12,'36',11)+OP(21.0,18.6,'+',12)+icT(34.6,23,'18',11)+icL(26,27,42,27)+icT(34.6,38,'54',11,'#2f9e44')),
+  decadd6: ()=>icIsv(icT(20,16,'3,2',8.5,'',700,1)+icT(20,28,'0,48',8.5,BLUE,700,1)+icT(6.5,29,'+',13,BLUE,700,1)+icL(5,31,29,31)),
+  decmul6: ()=>icIsv(icT(9,24,'2,5',7.5,'',700,1)+OP(18.5,22,'×',13,BLUE)+icT(25.5,24,'3',7.5,'',700,1)+OP(32.5,22,'=',13,BLUE)+icT(41.5,24,'7,5',7.5,'',700,1)),
+  decdiv6: ()=>icIsv(icT(9.5,24,'7,2',7.5,'',700,1)+OP(18,22,':',13,BLUE)+icT(27,24,'0,9',7.5,'',700,1)+OP(37,22,'=',13,BLUE)+icT(44,24,'8',7.5,'',700,1)),
+  deccnv6: ()=>icIsv(icT(9,19.5,'3',8.5,'',700,1)+icL(4.9,22,13.1,22)+icT(9,30,'8',8.5,'',700,1)+OP(18.5,22,'=',13,BLUE)+icT(36,24,'0,375',7.5,'',700,1)),
+  solfig6: ()=>icIsv(icP('M10 22 L34 22 L34 32 L10 32 Z')+icL(10,22,18,16)+icL(34,22,42,16)+icL(34,32,42,26)+icL(18,16,42,16)+icL(42,16,42,26)),
+  chart6: ()=>icIsv(icC(20,21,11)+icP('M20 21 L20 10 A11 11 0 0 1 31 21 Z',BLUE,BLUE)+icT(40,24,'25%',7.5,ACC,700,1)),
+  redfrac6: ()=>icIsv(icT(15,19.2,'48',8,'',700,1)+icL(8.5,22.5,21.5,22.5)+icT(15,30.5,'64',8,'',700,1)+OP(27.5,22,'=',13,BLUE)+icT(39,19.2,'3',8,'',700,1)+icL(32.5,22.5,45.5,22.5)+icT(39,30.5,'4',8,'',700,1)),
+  commden6: ()=>icIsv(icT(15,19.5,'1',7,'',700,1)+icL(11.3,22,18.7,22)+icT(15,29.1,'6',7,'',700,1)+OP(24,22,'+',13,BLUE)+icT(33,19.5,'1',7,'',700,1)+icL(29.3,22,36.7,22)+icT(33,29.1,'4',7,'',700,1))
 };
 Object.assign(ICON, ICON2);
 
@@ -11203,7 +11490,7 @@ count10:[0.0,-3.0],
 count20:[4.0,0.5],
 dday3:[5.4,-2.0],
 decdiv5:[0.0,3.2],
-decimals:[0.0,6.0],
+decimals:[-0.1,2.2],
 decmul5:[0.1,3.2],
 dice7:[3.0,-2.0],
 digits4:[1.5,3.5],
@@ -11211,7 +11498,7 @@ dineq:[1.0,-3.1],
 disp8:[0.6,-7.0],
 div3:[0.2,-2.4],
 divis39:[0.0,3.2],
-divis5:[-0.2,2.8],
+divis5:[-0.3,2.8],
 divsum6:[5.1,0.5],
 doli3:[2.2,-2.1],
 dsum3:[0.0,-2.4],
@@ -11226,7 +11513,7 @@ fracadd:[-4.2,-0.4],
 fraccmp4:[-2.0,-2.4],
 fraceq6:[-4.4,-1.2],
 fracexpr:[-3.0,-2.4],
-fracint5:[0.0,-0.5],
+fracint5:[-0.6,-0.1],
 fracpart:[2.2,-2.1],
 fracrat8:[-2.0,-2.1],
 fracsub5:[-4.2,-0.4],
@@ -11425,7 +11712,7 @@ diff1:[0.5,0.0],
 distr3:[0.0,-0.5],
 distr3b:[0.0,-0.5],
 div2d:[-1.9,-0.5],
-drnd5:[0.0,1.4],
+drnd5:[0.2,0.4],
 eleven4:[-0.4,0.5],
 factorq9:[0.0,-1.5],
 geo9:[1.0,0.0],
@@ -11476,11 +11763,11 @@ wseq9:[1.8,-1.0],
 wtrain5:[0.0,1.4],
 wtwo2:[0.0,0.1]
 };
-Object.assign(ICOFF, {negadd6:[6.9,-1.7], colbig4:[18.5,2.3], mul3dig4:[5.0,-1.7], fraccmp5:[2.5,-4.1], angkind5:[5.2,-0.2], tri7:[5,2.5], vert7:[5,0.4], dist9:[2,1.2], fprop9:[-0.6,0],perp7:[4.0,-2.1], parsign7:[4.0,-1.1], cmlh7:[4.0,0.8], right7:[2.0,-0.1], ident7:[2.0,1.4], common7:[2.0,1.9], rectromb8:[3.0,-1.1], tangchord8:[3.0,-0.6], incirc8:[1.0,-1.1], simsign8:[6.5,0], sqrtgraph8:[5.0,0], incq8:[4.0,2.4], discr8:[4.0,2.6], circq9:[0,0], regpoly9:[6.0,0], numineq9:[2.1,1.2], nonsys9:[-2.0,1.9], radprop8:[0.0,1.1], vecadd9:[0.0,2.2], scal9:[-3.9,-2.1], circ9:[2.0,0.0], rpow9:[0.0,-1.8], qfun9:[2.0,-3.0], wdiv9:[6.0,-1.0], scale6:[0.0,-0.5], avg5:[5.0,2.8], area3:[2.0,-1.0], brackets2:[0.0,-0.5], chain2:[-0.2,-1.1], circle8:[0.0,-2.0], comb8:[2.0,-1.0], compound9:[-2.0,1.1], div3:[0.2,-1.5], divsum6:[5.9,-1.5], doli3:[2.4,-2.0], dsum3:[0.0,-1.5], dval7:[0.1,-1.6], estimate:[-2.0,-0.5], factor7:[0.0,0.1], fracadd:[-4.2,-0.1], fraccmp4:[-2.0,-2.0], fracexpr:[-3.0,-2.0], fracint5:[0.6,-0.2], fracpart:[2.2,-2.0], fracrat8:[-2.0,-2.0], fracsub5:[-4.2,-0.1], frexpr6:[-2.0,-2.0], fsm8:[0.0,-1.5], lcd5:[-4.0,0.0], mexp9:[1.0,-0.9], mixed5:[-1.5,0.0], mul1000:[-2.0,0.0], negmix6:[0.9,-1.5], negpow8:[2.8,-2.1], numfrac4:[1.8,-2.0], oge10:[1.9,-2.0], oge6:[0.1,-2.1], para7:[2.0,-1.0], per3:[1.9,-1.0], percentw:[2.1,-2.0], place3:[-0.4,-1.0], polyang8:[2.0,-1.5], prob8:[-0.4,-2.0], prop6:[-0.2,-1.8], roman4:[0.1,0.5], roots8:[0.1,-1.6], rounddec6:[0.1,-1.4], scos9:[1.2,-1.1], sortfrac:[0.5,-2.1], system8:[1.8,-2.0], times3:[-0.5,-1.5], triple1:[5.3,-1.6], wadd1:[6.0,-1.6], wext7:[5.5,-1.0], wmuldiv3:[-0.2,-1.5], wpart6:[2.2,-2.0], wprob9:[0.2,-2.0], wsplit1:[1.4,-2.0], gcdlcm:[-3.0,1.0], isos7:[0.0,1.2], sincos8:[4.8,-1.0], vertex9:[4.0,1.6], wcons7:[5.8,-2.0], wdisc5:[2.0,-6.0], wopt9:[7.4,-2.0], wtemp6:[5.2,-3.5], pifagor:[3.8,-5.4]});
+Object.assign(ICOFF, {negadd6:[6.9,-1.7], colbig4:[18.5,2.3], mul3dig4:[5.0,-1.7], fraccmp5:[2.5,-4.1], angkind5:[5.15,0.55], tri7:[5,2.5], vert7:[5,0.4], dist9:[2,1.2], fprop9:[-0.6,0],perp7:[4.0,-2.1], parsign7:[4.0,-1.1], cmlh7:[4.0,0.8], right7:[2.0,-0.1], ident7:[2.0,1.4], common7:[2.0,1.9], rectromb8:[3.0,-1.1], tangchord8:[3.0,-0.6], incirc8:[1.0,-1.1], simsign8:[6.5,0], sqrtgraph8:[5.0,0], incq8:[4.0,2.4], discr8:[4.0,2.6], circq9:[0,0], regpoly9:[6.0,0], numineq9:[2.1,1.2], nonsys9:[0.8,-2.0], radprop8:[0.0,1.1], vecadd9:[0.0,2.2], scal9:[-3.9,-2.1], circ9:[2.0,0.0], rpow9:[0.0,-1.8], qfun9:[2.0,-3.0], wdiv9:[6.0,-1.0], scale6:[0.0,-0.5], avg5:[5.0,2.8], area3:[2.0,-1.0], brackets2:[0.0,-0.5], chain2:[-0.2,-1.1], circle8:[0.0,-2.0], comb8:[2.0,-1.0], compound9:[-2.0,1.1], div3:[0.2,-1.5], divsum6:[5.9,-1.5], doli3:[2.4,-2.0], dsum3:[0.0,-1.5], dval7:[0.1,-1.6], estimate:[-2.0,-0.5], factor7:[0.0,0.1], fracadd:[-4.2,-0.1], fraccmp4:[-2.0,-2.0], fracexpr:[-3.0,-2.0], fracint5:[-0.6,-0.1], fracpart:[2.2,-2.0], fracrat8:[-2.0,-2.0], fracsub5:[-4.2,-0.1], frexpr6:[-2.0,-2.0], fsm8:[0.0,-1.5], lcd5:[-4.0,0.0], mexp9:[1.0,-0.9], mixed5:[-2.8,0.0], mul1000:[-2.0,0.0], negmix6:[0.9,-1.5], negpow8:[2.8,-2.1], numfrac4:[1.8,-2.0], oge10:[1.9,-2.0], oge6:[0.1,-2.1], para7:[2.0,-1.0], per3:[1.9,-1.0], percentw:[2.1,-2.0], place3:[-0.4,-1.0], polyang8:[2.0,-1.5], prob8:[-0.4,-2.0], prop6:[-0.2,-1.8], roman4:[0.1,0.5], roots8:[0.1,-1.6], rounddec6:[0.1,-1.4], scos9:[1.2,-1.1], sortfrac:[0.5,-2.1], system8:[1.8,-2.0], times3:[-0.5,-1.5], triple1:[5.3,-1.6], wadd1:[6.0,-1.6], wext7:[5.5,-1.0], wmuldiv3:[-0.2,-1.5], wpart6:[2.2,-2.0], wprob9:[0.2,-2.0], wsplit1:[1.4,-2.0], gcdlcm:[-3.0,1.0], isos7:[0.0,1.2], sincos8:[4.8,-1.0], vertex9:[4.0,1.6], wcons7:[5.8,-2.0], wdisc5:[2.0,-6.0], wopt9:[7.4,-2.0], wtemp6:[5.2,-3.5], pifagor:[3.8,-5.4], decadd6:[-5.4,-1.1], decmul6:[3.2,-0.3], decdiv6:[3.1,0.0], deccnv6:[2.6,-0.3], redfrac6:[5.0,0.0], commden6:[1.9,-0.2], chart6:[5.7,-1.0]});
 const shiftSvg=(svg,o)=>{ if(!o) return svg; return svg.replace('viewBox="0 0 56 40"','viewBox="'+o[0]+' '+o[1]+' 56 40"'); };
 for (const kI in ICON) { if (!Object.prototype.hasOwnProperty.call(ICON,kI)) continue; const fI=ICON[kI], oI=ICOFF[kI]; if (fI && oI) ICON[kI]=function(){ return shiftSvg(fI(),oI); }; }
 
-const CATMAP = {'count10':3,'count20':3,'missing':3,'cmp1':3,'diff1':3,'add100':3,'mul2':3,'round2':3,'money2':2,'chain2':3,'brackets2':3,'div3':3,'order3':3,'word3':2,'rem3':3,'per3':4,'time3':6,'ratio3':3,'multi4':3,'estimate':3,'fracpart':0,'numfrac4':0,'motion4':2,'fraccmp4':0,'units4':6,'compare4':5,'fracadd':0,'fracsub5':0,'decimals':0,'decmul5':0,'deccmp5':0,'shorten5':0,'mixed5':0,'percent5':1,'avg5':7,'fraccmp5':0,'gcdlcm':3,'fracexpr':0,'dineq':5,'sortfrac':0,'percentw':2,'river6':2,'round6':3,'rounddec6':0,'neg6':3,'prop6':7,'proptask6':7,'scale6':7,'lineq':5,'fsm':5,'motion7':2,'brackets7':5,'linfrac7':5,'quad8':5,'incq8':5,'discr8':5,'pifagor':4,'system8':5,'roots8':5,'area8':4,'vol8':4,'circle8':4,'prob8':7,'negpow8':5,'idab8':5,'quad9':5,'progress':5,'work9':2,'geoprog':5,'func9':5,'powsimp9':5,'quadineq9':5,'numineq9':5,'mix9':2,'spdavg9':2,'compound9':1,'progn9':5,'wadd1':2,'wcmp1':2,'wprice2':2,'wtwo2':2,'wshare3':2,'wmuldiv3':2,'mul21':3,'wperf4':2,'wopp4':2,'wparts4':2,'wsale5':1,'wage5':2,'wratio6':7,'coord6':4,'wphys7':2,'wageq7':2,'wquad8':2,'wpct8':2,'wdiv9':2,'wopt9':2,'make1':3,'seq1':3,'place2':3,'addcol2':3,'doli3':0,'wchange3':2,'wtime3':2,'div2d':3,'wchase4':2,'decdiv5':0,'wtrain5':2,'abs6':3,'negmul6':3,'wpage6':2,'factor7':5,'common7':5,'wcons7':2,'ineq8':5,'wshadow8':4,'vertex9':5,'qfun9':5,'rpow9':5,'wgrow9':2,'tens1':3,'triple1':3,'tab2':3,'even2':3,'area3':4,'mmul3':3,'area4':4,'wbus4':2,'fracint5':0,'wavspd5':2,'wsave5':2,'negdiv6':3,'wtemp6':2,'wpipe6':2,'graph7':5,'wmix7':2,'simpl8':5,'radprop8':5,'sqrtgraph8':5,'wtiles8':2,'viet9':5,'wprob9':2,'bigger1':3,'wlen1':2,'sub20':3,'wrow2':2,'mass3':6,'distr3':3,'wtravel4':2,'digits4':3,'drnd5':0,'vol5':2,'wfuel5':2,'wprice6':2,'wpart6':2,'negcmp6':3,'negadd6':3,'ang7':4,'poly7':5,'avgmed8':7,'wtwo8':2,'wabs9':2,'wbuysys9':2,'group1':3,'minof1':3,'units1':6,'half2':0,'len2':6,'wpack2':2,'min3':6,'wpair3':2,'wage4':2,'wpaint4':2,'sq5':3,'wdec5':2,'negmix6':3,'wfreq6':2,'wsm7':4,'wfun7':5,'wpif8':4,'fsm8':5,'wtariff9':2,'wtax9':2,'wtake1':2,'wsplit1':2,'count1':3,'wbus2':2,'wday2':6,'htime2':6,'wmon3':6,'mul1d3':3,'wcook4':2,'wsp4':3,'wdisc5':1,'wton5':6,'brkneg6':5,'wball6':2,'pow7':5,'wext7':4,'wrange8':7,'trig8':4,'wteam9':2,'wmode9':2,'wbuy1':2,'shape1':4,'wlego2':2,'wclock2':6,'wrows3':2,'dday3':6,'times3':3,'angkinds4':4,'angkind5':4,'roman4':3,'eleven4':3,'divis5':3,'todec5':0,'wunit5':2,'prime6':3,'wchain6':2,'para7':4,'perp7':4,'parsign7':4,'isos7':4,'cmlh7':4,'tri7':4,'vert7':4,'std8':3,'comb8':7,'wseq9':2,'invprop6':7,'frexpr6':0,'fraceq6':5,'terms1':3,'tab2b':3,'mmul3b':3,'wmuldiv3b':2,'distr3b':3,'mul1d3b':3,'tab2c':3,'tab2d':3,'eq3':5,'dsum3':3,'round4':3,'fml5':2,'mixedmul6':0,'monom7':5,'parab8':5,'factorq9':5,'wrem3':2,'mul1000':3,'cube5':3,'volcube5':4,'ratio6':7,'polymul7':5,'ident7':5,'polyang8':4,'similar8':4,'simsign8':4,'progsum9':5,'nonsys9':5,'comb9':7,'coladd2':3,'colsub2':3,'colmul3':3,'coldiv3':3,'coldivrem3':3,'coldiv4':3,'colbig4':3,'mul3dig4':3,'coldivrem4':3,'req7':5,'rfrac7':5,'wtimes2':2,'place3':3,'wevent4':2,'divis39':3,'charts5':7,'factor6':3,'absgraph7':5,'graphs7':7,'alfrac8':5,'sysineq8':5,'fracrat8':5,'sincos8':4,'perms9':7,'polylen2':4,'kmml3':6,'compar4':4,'lcd5':0,'divsum6':3,'pdist7':4,'trineq7':4,'right7':4,'partr8':4,'rectromb8':4,'disp8':7,'sets8':7,'biquad9':5,'vec9':4,'vecadd9':4,'scal9':4,'dist9':4,'circq9':4,'bern9':7,'recip5':0,'sym6':4,'dval7':5,'fprop9':5,'medhyp7':4,'euler7':7,'dice7':7,'insang8':4,'tangchord8':4,'incirc8':4,'midline8':4,'tree8':7,'sector9':4,'circ9':4,'scos9':4,'regpoly9':4,'geo9':7,'first9':7,'mexp9':7,'hyper9':5,'oge6':7,'oge7':7,'oge8':7,'oge9':7,'oge10':7,'oge11':7,'oge12':7,'oge13':7,'oge14':7,'oge15':7,'oge16':7,'oge17':7,'oge18':7,'oge19':7,'oge20':7,'oge21':7,'oge22':7,'oge23':7,'oge24':7};
+const CATMAP = {'count10':3,'count20':3,'missing':3,'cmp1':3,'diff1':3,'add100':3,'mul2':3,'round2':3,'money2':2,'chain2':3,'brackets2':3,'div3':3,'order3':3,'word3':2,'rem3':3,'per3':4,'time3':6,'ratio3':3,'multi4':3,'estimate':3,'fracpart':0,'numfrac4':0,'motion4':2,'fraccmp4':0,'units4':6,'compare4':5,'fracadd':0,'fracsub5':0,'decimals':0,'decmul5':0,'deccmp5':0,'shorten5':0,'mixed5':0,'percent5':1,'avg5':7,'fraccmp5':0,'gcdlcm':3,'fracexpr':0,'dineq':5,'sortfrac':0,'percentw':2,'river6':2,'round6':3,'rounddec6':0,'neg6':3,'prop6':7,'proptask6':7,'scale6':7,'lineq':5,'fsm':5,'motion7':2,'brackets7':5,'linfrac7':5,'quad8':5,'incq8':5,'discr8':5,'pifagor':4,'system8':5,'roots8':5,'area8':4,'vol8':4,'circle8':4,'decadd6':0,'decmul6':0,'decdiv6':0,'deccnv6':0,'solfig6':4,'chart6':7,'redfrac6':0,'commden6':0,'prob8':7,'negpow8':5,'idab8':5,'quad9':5,'progress':5,'work9':2,'geoprog':5,'func9':5,'powsimp9':5,'quadineq9':5,'numineq9':5,'mix9':2,'spdavg9':2,'compound9':1,'progn9':5,'wadd1':2,'wcmp1':2,'wprice2':2,'wtwo2':2,'wshare3':2,'wmuldiv3':2,'mul21':3,'wperf4':2,'wopp4':2,'wparts4':2,'wsale5':1,'wage5':2,'wratio6':7,'coord6':4,'wphys7':2,'wageq7':2,'wquad8':2,'wpct8':2,'wdiv9':2,'wopt9':2,'make1':3,'seq1':3,'place2':3,'addcol2':3,'doli3':0,'wchange3':2,'wtime3':2,'div2d':3,'wchase4':2,'decdiv5':0,'wtrain5':2,'abs6':3,'negmul6':3,'wpage6':2,'factor7':5,'common7':5,'wcons7':2,'ineq8':5,'wshadow8':4,'vertex9':5,'qfun9':5,'rpow9':5,'wgrow9':2,'tens1':3,'triple1':3,'tab2':3,'even2':3,'area3':4,'mmul3':3,'area4':4,'wbus4':2,'fracint5':0,'wavspd5':2,'wsave5':2,'negdiv6':3,'wtemp6':2,'wpipe6':2,'graph7':5,'wmix7':2,'simpl8':5,'radprop8':5,'sqrtgraph8':5,'wtiles8':2,'viet9':5,'wprob9':2,'bigger1':3,'wlen1':2,'sub20':3,'wrow2':2,'mass3':6,'distr3':3,'wtravel4':2,'digits4':3,'drnd5':0,'vol5':2,'wfuel5':2,'wprice6':2,'wpart6':2,'negcmp6':3,'negadd6':3,'ang7':4,'poly7':5,'avgmed8':7,'wtwo8':2,'wabs9':2,'wbuysys9':2,'group1':3,'minof1':3,'units1':6,'half2':0,'len2':6,'wpack2':2,'min3':6,'wpair3':2,'wage4':2,'wpaint4':2,'sq5':3,'wdec5':2,'negmix6':3,'wfreq6':2,'wsm7':4,'wfun7':5,'wpif8':4,'fsm8':5,'wtariff9':2,'wtax9':2,'wtake1':2,'wsplit1':2,'count1':3,'wbus2':2,'wday2':6,'htime2':6,'wmon3':6,'mul1d3':3,'wcook4':2,'wsp4':3,'wdisc5':1,'wton5':6,'brkneg6':5,'wball6':2,'pow7':5,'wext7':4,'wrange8':7,'trig8':4,'wteam9':2,'wmode9':2,'wbuy1':2,'shape1':4,'wlego2':2,'wclock2':6,'wrows3':2,'dday3':6,'times3':3,'angkinds4':4,'angkind5':4,'roman4':3,'eleven4':3,'divis5':3,'todec5':0,'wunit5':2,'prime6':3,'wchain6':2,'para7':4,'perp7':4,'parsign7':4,'isos7':4,'cmlh7':4,'tri7':4,'vert7':4,'std8':3,'comb8':7,'wseq9':2,'invprop6':7,'frexpr6':0,'fraceq6':5,'terms1':3,'tab2b':3,'mmul3b':3,'wmuldiv3b':2,'distr3b':3,'mul1d3b':3,'tab2c':3,'tab2d':3,'eq3':5,'dsum3':3,'round4':3,'fml5':2,'mixedmul6':0,'monom7':5,'parab8':5,'factorq9':5,'wrem3':2,'mul1000':3,'cube5':3,'volcube5':4,'ratio6':7,'polymul7':5,'ident7':5,'polyang8':4,'similar8':4,'simsign8':4,'progsum9':5,'nonsys9':5,'comb9':7,'coladd2':3,'colsub2':3,'colmul3':3,'coldiv3':3,'coldivrem3':3,'coldiv4':3,'colbig4':3,'mul3dig4':3,'coldivrem4':3,'req7':5,'rfrac7':5,'wtimes2':2,'place3':3,'wevent4':2,'divis39':3,'charts5':7,'factor6':3,'absgraph7':5,'graphs7':7,'alfrac8':5,'sysineq8':5,'fracrat8':5,'sincos8':4,'perms9':7,'polylen2':4,'kmml3':6,'compar4':4,'lcd5':0,'divsum6':3,'pdist7':4,'trineq7':4,'right7':4,'partr8':4,'rectromb8':4,'disp8':7,'sets8':7,'biquad9':5,'vec9':4,'vecadd9':4,'scal9':4,'dist9':4,'circq9':4,'bern9':7,'recip5':0,'sym6':4,'dval7':5,'fprop9':5,'medhyp7':4,'euler7':7,'dice7':7,'insang8':4,'tangchord8':4,'incirc8':4,'midline8':4,'tree8':7,'sector9':4,'circ9':4,'scos9':4,'regpoly9':4,'geo9':7,'first9':7,'mexp9':7,'hyper9':5,'oge6':7,'oge7':7,'oge8':7,'oge9':7,'oge10':7,'oge11':7,'oge12':7,'oge13':7,'oge14':7,'oge15':7,'oge16':7,'oge17':7,'oge18':7,'oge19':7,'oge20':7,'oge21':7,'oge22':7,'oge23':7,'oge24':7};
 const CATS = [
   {n:'Дроби', i:'frac'}, {n:'Проценты', i:'pct'}, {n:'Задачи', i:'word'}, {n:'Числа', i:'num'},
   {n:'Геометрия', i:'geo'}, {n:'Алгебра', i:'alg'}, {n:'Величины', i:'unit'}, {n:'Прочее', i:'misc'}
@@ -12628,6 +12915,7 @@ const FORMULAS = [
   { g:8, t:'Отрицательный показатель степени', f:'a⁻ⁿ = 1/(aⁿ)', d:'Минус в степени значит «переверни»: 2⁻³ = 1/8.' },
   { g:8, t:'Вершина параболы', f:'x₀ = −b : (2a)', d:'Абсциссу вершины считаем по формуле, ординату находим подстановкой.' },
 { g:8, t:'Свойства квадратного корня', f:'k√a = √(k²a)  (k ≥ 0, a ≥ 0)', d:'Вноси множитель под корень. От иррациональности в знаменателе избавляются умножением на √a/√a.' },
+{ g:8, t:'Формулы сокращённого умножения', f:'(a + b)² = a² + 2ab + b²;  (a − b)² = a² − 2ab + b²;  (a − b)(a + b) = a² − b²;  (a + b)² − (a − b)² = 4ab', d:'(a² + 2ab + b²) − (a² − 2ab + b²) = 4ab — квадраты взаимно уничтожаются, остаётся удвоенное произведение.' },
   // 9 класс
 { g:9, t:'Уравнение окружности и прямой', f:'(x − a)² + (y − b)² = R²;  прямая: y = kx + c', d:'a и b — координаты центра, R — радиус. Прямая: y = kx + c. Вертикальная прямая задаётся как x = c.' },
 { g:9, t:'Правильные многоугольники', f:'сумма углов = (n − 2) · 180°', d:'Угол правильного n-угольника равен 180° − 360°/n.' },
@@ -12785,6 +13073,14 @@ const FORMULAS = [
 {g:4, t:'Продолжительность события', f:'длительность = конец − начало', d:'Знаешь конец и длительность — вычти длительность из конца, получишь начало.'},
 {g:5, t:'Признаки делимости на 3 и 9', f:'сумма цифр делится на 3 (или на 9)', d:'Сложи цифры числа: если сумма делится на 3 — и всё число делится. Для 9 — так же с девяткой.'},
 {g:5, t:'Диаграммы и таблицы', f:'читай подписи и сравнивай высоты', d:'В столбчатой диаграмме сравнивают высоты столбиков, в круговой — доли круга.'},
+{g:6, t:'Десятичные: столбик', f:'дополни нулями и запиши запятую под запятой', d:'Числа с разным числом знаков: 3,25 − 1,5 = 3,25 − 1,50. Дополнение нулями — это выравнивание разрядов, а не ошибка.'},
+{g:6, t:'Умножение на 0,1 и 0,01', f:'запятая уходит влево на число нулей и единиц', d:'3,58 × 0,01 = 0,0358 — запятая сдвинулась на 2 влево. Умножение на 10 и 100 сдвигает её вправо.'},
+{g:6, t:'Деление на десятичную дробь', f:'сдвинь запятые в обоих числах на число знаков делителя', d:'6,3 : 0,9 = 63 : 9 = 7. Делите на 0,06 — сдвиг на 2 знака: делитель станет целым, ответ не изменится.'},
+{g:6, t:'Конечные десятичные дроби', f:'знаменатель после сокращения — только 2 и 5', d:'1/8 = 0,125, ведь 8 = 2 × 2 × 2. У 1/3 знаменатель содержит 3 — получается бесконечная дробь. Сначала сократи: 3/12 = 1/4 — переводится!'},
+{g:6, t:'Фигуры в пространстве', f:'V = a·b·c;  куб: V = a³;  S = 2(ab + bc + ac);  куб: S = 6a²', d:'У куба и параллелепипеда по 6 граней, 12 рёбер и 8 вершин.'},
+{g:6, t:'Круговая диаграмма', f:'весь круг — 100% и 360°', d:'Сектор 90° — четверть круга, то есть 25%. Чтобы найти долю сектора: угол : 3,6.'},
+{g:6, t:'Сокращение через НОД', f:'числитель и знаменатель делим на НОД', d:'84/126: НОД = 42, результат 2/3. Если НОД сразу не виден — дели на небольшие общие множители по очереди.'},
+{g:6, t:'Дроби: разные знаменатели', f:'НОЗ = НОК знаменателей', d:'Приведи обе дроби к наименьшему общему знаменателю, сложи числители и сократи результат.'},
 {g:6, t:'Разложение на простые множители', f:'84 = 2 × 2 × 3 × 7', d:'Дели число на простые числа по порядку: 2, 3, 5, 7… пока не останется 1.'},
 {g:7, t:'Функция y = |x|', f:'|x| = x при x ≥ 0,  |x| = −x при x < 0', d:'Модуль всегда неотрицателен. График — «галочка» с вершиной в нуле.'},
 {g:7, t:'Графы: вершины и рёбра', f:'сумма степеней вершин = 2 × число рёбер', d:'Каждое ребро соединяет две вершины, поэтому прибавляет к сумме степеней двойку.'},
@@ -12968,6 +13264,14 @@ const REF_MAP = {
 'Движение с остановкой': ['wtravel4',1],
 'Разряды больших чисел': ['digits4',1],
 'Округление десятичных дробей': ['drnd5',1],
+  'Десятичные: столбик': ['decadd6',1],
+  'Умножение на 0,1 и 0,01': ['decmul6',2],
+  'Деление на десятичную дробь': ['decdiv6',3],
+  'Конечные десятичные дроби': ['deccnv6',3],
+  'Фигуры в пространстве': ['solfig6',1],
+  'Круговая диаграмма': ['chart6',2],
+  'Сокращение через НОД': ['redfrac6',1],
+  'Дроби: разные знаменатели': ['commden6',1],
   'Округление: до нужного разряда': ['rounddec6',2],
 'Объём коробки': ['vol5',1],
 'Расход топлива': ['wfuel5',1],
@@ -13102,6 +13406,7 @@ const REF_MAP = {
 'Признаки параллельности': ['parsign7',1],
 'Биссектриса, медиана, высота': ['cmlh7',1],
 'Прямоугольный треугольник': ['right7',1],
+'Формулы сокращённого умножения': ['idab8',1],
 'Испытания Бернулли': ['bern9',1],
 'Взаимно обратные числа': ['recip5',1],
 'Симметрия: осевая и центральная': ['sym6',1],
