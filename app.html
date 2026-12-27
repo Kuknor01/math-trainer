@@ -839,7 +839,7 @@
   @keyframes starin { from { transform: scale(0) rotate(-45deg); } to { transform: scale(1) rotate(0deg); } }
   /* ---------- Новогоднее оформление ---------- */
   .nybtn.on { border-color:#2e7d32; box-shadow:0 0 0 2px rgba(46,125,50,.22); }
-  #snowfall { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  #snowfall { position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
   .snow { position:absolute; top:-6vh; color:#8fc4ee; opacity:.7; animation:snowfall linear infinite; }
   body.dark .snow { color:#cfe4ff; opacity:.5; }
   @keyframes snowfall { 0% { transform:translateY(0) translateX(0) rotate(0deg); } 50% { transform:translateY(53vh) translateX(2.6vw) rotate(180deg); } 100% { transform:translateY(108vh) translateX(0) rotate(360deg); } }
@@ -10322,7 +10322,7 @@ const ICON2 = {
   river6: ()=>icIsv(icP('M8 22 h26 l-5 8 h-16 Z',GRN,GRN)+icL(14,22,14,15)+icP('M14 15 h14 v7 h-14 Z',GRN,ACC)+icP('M34 33 q3 -3 6 0 q3 3 5 0',BLUE)),
   round6: ()=>icIsv(icT(9,24,'4,7',12)+OP(21,19,'≈',14,ACC)+icT(30,24,'5',13,GRN)),
   rounddec6: ()=>icIsv(icT(8.3,24,'2,36',10)+OP(25,19.7,'≈',12,ACC)+icT(38.7,24,'2,4',10,GRN)),
-  neg6: ()=>icIsv(icL(4,24,44,24)+icL(22,20.5,22,27.5)+icDot(8,24,RED)+icDot(16,24,RED)+icL(28,21.5,28,26.5)+icL(36,21.5,36,26.5)+icT(8,17,'−2',7.5,RED)+icT(16,17,'−1',7.5,RED)+icT(22,17,'0',7.5)+icT(28,17,'1',7.5)+icT(36,17,'2',7.5)),
+  neg6: ()=>icIsv(icL(2.5,24,47.5,24)+icL(4.6,21.5,4.6,26.5)+icL(15.1,21.5,15.1,26.5)+icL(25.6,20.5,25.6,27.5)+icL(36.1,21.5,36.1,26.5)+icL(46.6,21.5,46.6,26.5)+icDot(4.6,24,RED)+icDot(15.1,24,RED)+icT(4.6,17.5,'-2',7.5,RED,700,1)+icT(15.1,17.5,'-1',7.5,RED,700,1)+icT(25.6,17.5,'0',7.5,'',700,1)+icT(36.1,17.5,'1',7.5,'',700,1)+icT(46.6,17.5,'2',7.5,'',700,1)),
   prop6: ()=>icIsv(icT(8,24,'a:b',11)+OP(22,20,'=',11)+icT(36,24,'c:d',11)),
   proptask6: ()=>icIsv(icBx(7,10,13,18,'#2f9e44','#2f9e44')+icBx(29,10,13,18,'#ffb020','#ffb020')+icArr(26.5,19,'#2563eb')),
   scale6: ()=>icIsv(icP('M7 8 h30 v20 h-30 Z','#2f9e44','none')+icP('M12 14 q6 -6 12 0 q4 6 8 2','#2563eb')+icT(22,36,'1:100',7,'#ffb020')),
@@ -10577,7 +10577,7 @@ mul1d3:[12.0,-0.5],
 mul1d3b:[-2.6,-0.8],
 mul2:[2.9,-3.9],
 mul21:[-2.6,-2.5],
-neg6:[1.9,-2.9],
+neg6:[2.6,-2.3],
 negmix6:[0.1,-2.1],
 negpow8:[0.8,-2.1],
 numfrac4:[1.8,-2.1],
