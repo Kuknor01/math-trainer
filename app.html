@@ -2453,7 +2453,9 @@ function gVol8(L) {
 
 function gProb8(L) {
   if (L === 1) { const k = R(1,9), m = R(1,9);
-    return { q: `В пенале ${k} ручки и ${m} карандаша. Вытащили один предмет. Найдите вероятность, что это карандаш. Ответ — дробь, например 1/2.`, a: frac(m, k+m), hint: 'Всего предметов k + m; благоприятных — m.', sol: `P = ${m}/${k+m} = ${frac(m, k+m)}` }; }
+    const rw = (k === 1) ? 'ручка' : (k <= 4 ? 'ручки' : 'ручек');
+    const pw = (m === 1) ? 'карандаш' : (m <= 4 ? 'карандаша' : 'карандашей');
+    return { q: `В пенале ${k} ${rw} и ${m} ${pw}. Вытащили один предмет. Найдите вероятность, что это карандаш. Ответ — дробь, например 1/2.`, a: frac(m, k+m), hint: 'Всего предметов k + m; благоприятных — m.', sol: `P = ${m}/${k+m} = ${frac(m, k+m)}` }; }
   if (L === 2) { const total = P([4,5,10,20,25,50]), k = R(1,total-1);
     return { q: `В коробке ${total} фломастеров, из них ${k} красных. Вытащили один фломастер. Какова вероятность (в процентах), что он красный?`, a: k*100/total, hint: 'P = k/total. Умножь на 100%.', sol: `P = ${k}/${total} = ${k*100/total}%` }; }
   const kind = P([0,1,2,3]);
@@ -3343,7 +3345,7 @@ function gWPrice2(L) {
 function gWTwo2(L) {
   const l = L || 1;
   if (l === 1) { const k = R(2,5), m = R(2,6), n = R(1,9);
-    return { q: `Продали ${k} коробок по ${m} карандашей, и ещё осталось ${n} карандашей. Сколько карандашей было?`, a: k*m+n, hint: `Сначала проданные: ${k} × ${m}. Потом прибавь остаток.`, sol: `1) ${k} × ${m} = ${k*m}\n2) ${k*m} + ${n} = ${k*m+n}` }; }
+    return { q: `Продали ${k} ${(k <= 4) ? 'коробки' : 'коробок'} по ${m} карандашей, и ещё осталось ${n} карандашей. Сколько карандашей было?`, a: k*m+n, hint: `Сначала проданные: ${k} × ${m}. Потом прибавь остаток.`, sol: `1) ${k} × ${m} = ${k*m}\n2) ${k*m} + ${n} = ${k*m+n}` }; }
   if (l === 2) { const kk = R(2,3), m = kk*R(3,8);
     return { q: `В саду ${m} яблонь, а груш — в ${kk} раза меньше. Сколько всего деревьев в саду?`, a: m + m/kk, hint: `Сначала груши: ${m} : ${kk}. Потом сложи.`, sol: `1) ${m} : ${kk} = ${m/kk}\n2) ${m} + ${m/kk} = ${m + m/kk}` }; }
   const kk2 = R(2,3), m3 = kk2*R(3,8), a = R(50,120);
@@ -6884,13 +6886,14 @@ function ruDec(s) {
 function numRu(v) { return ruDec(v); }
 
 function fracify(s) {
-  s = String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  s = String(s).replace(/<br\s*\/?>/gi, '\n').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const out = [];
   s.split(/(\u0001[^\u0001]*\u0001|\u0001[^\u0001]*$|\(ответ[^)]*\))/g).forEach(seg => {
     if (seg === undefined || seg === '') return;
     if (seg.charAt(0) === '\u0001') { out.push(seg.replace(/\u0001/g, '')); return; }
-    if (seg.indexOf('(ответ') === 0) { out.push(seg); return; }
-    out.push(seg.replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b)));
+    out.push(seg
+      .replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b))
+      .replace(/([0-9]+[a-zA-Z]*|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)\/([0-9]+|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)/g, (m, a, b) => fracHtml(a, b)));
   });
   return out.join('').replace(/\n/g, '<br>');
 }
@@ -13572,7 +13575,7 @@ $('btnSkip').onclick = () => {
   showNext();
 };
 $('btnHint').onclick = () => {
-  $('hintbox').innerHTML = ic('bulb', 16) + ' ' + escTxt(ruDec(ruFixNumWords(cur.hint || '')));
+  $('hintbox').innerHTML = ic('bulb', 16) + ' ' + fracify(ruDec(ruFixNumWords(cur.hint || '')));
   bitConfide($('hintbox'), 0.2);
   $('hintbox').hidden = false;
 };
