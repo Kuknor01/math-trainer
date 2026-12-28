@@ -1962,8 +1962,8 @@ function gSystem(L) {
   const cs = v => v < 0 ? '\u2212' + Math.abs(v) : String(v);
   const eq1 = `${ax(a1)}x ${by(b1)}y = ${cs(c1)}`;
   const eq2 = `${ax(a2)}x ${by(b2)}y = ${cs(c2)}`;
-  if (L === 3) return { q: `Система:\n  ${eq1}\n  ${eq2}\nНайдите x + y.`, qh: `Система: ${sysEqHtml(eq1, eq2)} Найдите x + y.`, a: x+y, hint: 'Найди x и y (сложением или подстановкой), затем сложи их.', sol: `Решение: x = ${x}, y = ${y}\nx + y = ${x+y}` };
-  return { q: `Система:\n  ${eq1}\n  ${eq2}\nНайдите x.`, qh: `Система: ${sysEqHtml(eq1, eq2)} Найдите x.`, a: x, hint: 'Умножь уравнения и вычти одно из другого, чтобы убрать y.', sol: `Решение: x = ${x}, y = ${y}` };
+  if (L === 3) return { q: `Система:\n  ${eq1}\n  ${eq2}\nНайдите x + y.`, qh: `Система: ${sysEqHtml(eq1, eq2)} Найдите x + y.`, a: x+y, hint: 'Найди x и y (сложением или подстановкой), затем сложи их.', sol: `${sysEqHtml(eq1, eq2)} Решение: x = ${x}, y = ${y}, значит x + y = ${x+y}` };
+  return { q: `Система:\n  ${eq1}\n  ${eq2}\nНайдите x.`, qh: `Система: ${sysEqHtml(eq1, eq2)} Найдите x.`, a: x, hint: 'Умножь уравнения и вычти одно из другого, чтобы убрать y.', sol: `${sysEqHtml(eq1, eq2)} Решение: x = ${x}, y = ${y}` };
 }
 
 function gProgress(L) {
@@ -6886,11 +6886,12 @@ function ruDec(s) {
 function numRu(v) { return ruDec(v); }
 
 function fracify(s) {
-  s = String(s).replace(/<br\s*\/?>/gi, '\n').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  s = String(s).replace(/<br\s*\/?>/gi, '\n');
   const out = [];
-  s.split(/(\u0001[^\u0001]*\u0001|\u0001[^\u0001]*$|\(ответ[^)]*\))/g).forEach(seg => {
+  s.split(/(\u0001[^\u0001]*\u0001|\u0001[^\u0001]*$)/g).forEach(seg => {
     if (seg === undefined || seg === '') return;
     if (seg.charAt(0) === '\u0001') { out.push(seg.replace(/\u0001/g, '')); return; }
+    seg = seg.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     out.push(seg
       .replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b))
       .replace(/([0-9]+[a-zA-Z]*|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)\/([0-9]+|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)/g, (m, a, b) => fracHtml(a, b)));
@@ -8490,15 +8491,15 @@ function gAlFrac8(L) {
 function gSysIneq8(L) {
   const l = L || 1;
   if (l === 1) { const a = R(1,8), b = R(1,8), big = Math.max(a,b);
-    return { q: `Решите систему: x > ${a}, x > ${b}. Чему равно наименьшее целое решение?`, a: big+1, hint: 'Число должно быть больше обеих границ.', sol: `x > ${big}; наименьшее целое — ${big+1}` };
+    return { q: `Решите систему:${sysEqHtml('x > ' + a, 'x > ' + b)} Чему равно наименьшее целое решение?`, a: big+1, hint: 'Число должно быть больше обеих границ.', sol: `${sysEqHtml('x > ' + a, 'x > ' + b)} Оба условия выполняются при x > ${big}; наименьшее целое — ${big+1}` };
   }
   if (l === 2) { const a = R(2,9), b = R(1,a-1);
-    return { q: `Решите систему: x > ${b}, x < ${a}. Чему равно наименьшее целое решение?`, a: b+1, hint: 'Решение — числа между границами.', sol: `${b} < x < ${a}; наименьшее целое — ${b+1}` };
+    return { q: `Решите систему:${sysEqHtml('x > ' + b, 'x < ' + a)} Чему равно наименьшее целое решение?`, a: b+1, hint: 'Решение — числа между границами.', sol: `${sysEqHtml('x > ' + b, 'x < ' + a)} Решение — ${b} < x < ${a}; наименьшее целое — ${b+1}` };
   }
   const a = R(1,6), w = R(2,5), b = a + w;
   return Math.random() < 0.5
-    ? { q: `Сколько целых чисел является решением системы: x ≥ ${a}, x ≤ ${b}?`, a: w+1, hint: 'Границы входят: посчитай все целые от a до b.', sol: `это ${a}, ${a+1}, …, ${b} — всего ${w+1}` }
-    : { q: `Сколько целых чисел является решением системы: x > ${a}, x < ${b}?`, a: w-1, hint: 'Границы не входят: убери оба края.', sol: `это ${a+1}, …, ${b-1} — всего ${w-1}` };
+    ? { q: `Сколько целых чисел является решением системы:${sysEqHtml('x ≥ ' + a, 'x ≤ ' + b)}`, a: w+1, hint: 'Границы входят: посчитай все целые от a до b.', sol: `${sysEqHtml('x ≥ ' + a, 'x ≤ ' + b)} Границы входят: это ${a}, ${a+1}, …, ${b} — всего ${w+1}` }
+    : { q: `Сколько целых чисел является решением системы:${sysEqHtml('x > ' + a, 'x < ' + b)}`, a: w-1, hint: 'Границы не входят: убери оба края.', sol: `${sysEqHtml('x > ' + a, 'x < ' + b)} Границы не входят: это ${a+1}, …, ${b-1} — всего ${w-1}` };
 }
 
 function gFracRat8(L) {
@@ -9028,17 +9029,17 @@ function gNonSys9(L) {
   do { m = R(-9, 9); } while (m === 0);
   do { n = R(-9, 9); } while (n === 0 || n === m || m + n === 0);
   if (L === 1) { const S = m + n, PP = m * n;
-    return { q: `Решите систему x + y = ${S}, xy = ${PP}. Найди большее из значений x и y.`, a: Math.max(m, n),
+    return { q: `Решите систему ${sysEqHtml('x + y = ' + S, 'xy = ' + PP)} Найди большее из значений x и y.`, a: Math.max(m, n),
       hint: 'x и y — корни уравнения t² − S·t + P = 0.',
-      sol: `t² ${S>0?'−':'+'} ${Math.abs(S)}t ${PP>0?'+':'−'} ${Math.abs(PP)} = 0\nD = ${S*S} − 4·(${PP}) = ${(m-n)*(m-n)}\nt = (${S} ± ${Math.abs(m-n)}) : 2 → корни ${Math.min(m,n)} и ${Math.max(m,n)}` }; }
+      sol: `${sysEqHtml('x + y = ' + S, 'xy = ' + PP)} Подставляем в t² ${S>0?'−':'+'} ${Math.abs(S)}t ${PP>0?'+':'−'} ${Math.abs(PP)} = 0\nD = ${S*S} − 4·(${PP}) = ${(m-n)*(m-n)}\nt = (${S} ± ${Math.abs(m-n)}) : 2 → корни ${Math.min(m,n)} и ${Math.max(m,n)}` }; }
   if (L === 2) { const S = m + n, C = m*m + n*n;
-    return { q: `Решите систему x + y = ${S}, x² + y² = ${C}. Найди xy.`, a: m * n,
+    return { q: `Решите систему ${sysEqHtml('x + y = ' + S, 'x² + y² = ' + C)} Найди xy.`, a: m * n,
       hint: 'Возведи первое уравнение в квадрат: (x + y)² = x² + 2xy + y².',
-      sol: `(${S})² = ${S*S} = x² + 2xy + y² = ${C} + 2xy\n2xy = ${S*S} − ${C} = ${2*m*n} → xy = ${m*n}` }; }
+      sol: `${sysEqHtml('x + y = ' + S, 'x² + y² = ' + C)} Возводим первое в квадрат: (${S})² = ${S*S} = x² + 2xy + y² = ${C} + 2xy\n2xy = ${S*S} − ${C} = ${2*m*n} → xy = ${m*n}` }; }
   const k = m*m + m;
-  return { q: `Решите систему y = x², x + y = ${k}. Найди большее значение x.`, a: m,
+  return { q: `Решите систему ${sysEqHtml('y = x²', 'x + y = ' + k)} Найди большее значение x.`, a: m,
     hint: 'Подставь y = x² во второе уравнение: x² + x = k.',
-    sol: `x² + x − ${k} = 0\nD = 1 + 4·${k} = ${(2*m+1)*(2*m+1)} = ${(2*m+1)}²\nx = (−1 ± ${(2*m+1)}) : 2 → ${m} и ${-(m+1)}\nБольшее: ${m}.` };
+    sol: `${sysEqHtml('y = x²', 'x + y = ' + k)} Подставляем y = x²: x² + x − ${k} = 0\nD = 1 + 4·${k} = ${(2*m+1)*(2*m+1)} = ${2*m+1}²\nx = (−1 ± ${2*m+1}) : 2 → ${m} и ${-(m+1)}\nБольшее: ${m}.` };
 }
 
 
@@ -10334,9 +10335,9 @@ function gOge20(L) {
     if (x === y) continue;
     const A = 2 * x + 3 * y, B = x - y;
     const q = 'Решите систему уравнений:\n2x + 3y = ' + A + '\nx \u2212 y = ' + ogSign(B) + '\nВ ответе запишите x.';
-    return { q, qh: ogBr('Решите систему уравнений:<br>2x + 3y = ' + A + '<br>x \u2212 y = ' + ogSign(B) + '<br>В ответе запишите x.'), a: String(x),
+    return { q, qh: ogBr('Решите систему уравнений:') + sysEqHtml('2x + 3y = ' + A, 'x \u2212 y = ' + ogSign(B)) + ogBr('<br>В ответе запишите x.'), a: String(x),
       hint: 'Вырази из второго уравнения y = x ' + (B < 0 ? '+ ' + Math.abs(B) : '\u2212 ' + B) + ' и подставь в первое.',
-      sol: '1) Умножим второе уравнение на 3: 3x \u2212 3y = ' + ogSign(3 * B) + '\n2) Складываем с первым: 5x = ' + (A + 3 * B) + '\n3) x = ' + (A + 3 * B) + ' : 5 = ' + x + '\n4) Из второго: y = x ' + (B < 0 ? '+ ' + Math.abs(B) : '\u2212 ' + B) + ' = ' + y };
+      sol: '' + sysEqHtml('2x + 3y = ' + A, 'x \u2212 y = ' + ogSign(B)) + ' 1) Умножим второе уравнение на 3: 3x \u2212 3y = ' + ogSign(3 * B) + '\n2) Складываем с первым: 5x = ' + (A + 3 * B) + '\n3) x = ' + (A + 3 * B) + ' : 5 = ' + x + '\n4) Из второго: y = x ' + (B < 0 ? '+ ' + Math.abs(B) : '\u2212 ' + B) + ' = ' + y };
   }
   return { q: 'Решите уравнение 2x + 4 = 10. В ответе укажите x.', a: '3', hint: 'Перенеси 4 вправо.', sol: '2x = 6\nx = 3' };
 }
