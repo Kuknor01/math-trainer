@@ -3638,13 +3638,13 @@ function gPlace2(L) {
 function gAddCol2(L) {
   const l = L || 1;
   if (l === 1) { const a = R(11,44), b = R(11, 99-a);
-    return { q: `${a} + ${b} = ?`, a: a+b, hint: 'Складывай десятки с десятками, единицы с единицами.', sol: `${a} + ${b} = ${a+b}` }; }
+    return { q: `${a} + ${b} = ?`, a: a+b, aCol: String(a), bCol: String(b), op: '+', hint: 'Складывай десятки с десятками, единицы с единицами.', sol: `${a} + ${b} = ${a+b}` }; }
   if (l === 2) { const a = R(23,89), b = R(12, 99-0);
     const v = Math.random() < 0.5;
-    if (v && a >= b) return { q: `${a} − ${b} = ?`, a: a-b, hint: 'Вычитай поразрядно, при необходимости занимай десяток.', sol: `${a} − ${b} = ${a-b}` };
-    return { q: `${a} + ${b} = ?`, a: a+b, hint: 'Не забудь про переход через десяток.', sol: `${a} + ${b} = ${a+b}` }; }
+    if (v && a >= b) return { q: `${a} − ${b} = ?`, a: a-b, aCol: String(a), bCol: String(b), op: '−', hint: 'Вычитай поразрядно, при необходимости занимай десяток.', sol: `${a} − ${b} = ${a-b}` };
+    return { q: `${a} + ${b} = ?`, a: a+b, aCol: String(a), bCol: String(b), op: '+', hint: 'Не забудь про переход через десяток.', sol: `${a} + ${b} = ${a+b}` }; }
   const a = R(112,799), b = R(23,89);
-  return { q: `${a} + ${b} = ?`, a: a+b, hint: 'Складывай столбиком: единицы, десятки, сотни.', sol: `${a} + ${b} = ${a+b}` };
+  return { q: `${a} + ${b} = ?`, a: a+b, aCol: String(a), bCol: String(b), op: '+', hint: 'Складывай столбиком: единицы, десятки, сотни.', sol: `${a} + ${b} = ${a+b}` };
 }
 
 
@@ -4739,9 +4739,9 @@ function geoIncircle(a, b, c) {
 /* ===== интерактивный столбик с окошками (COLQ) ===== */
 const COLQ = (function () {
   const NAMES = ['единиц', 'десятков', 'сотен', 'тысяч', 'десятков тысяч', 'сотен тысяч', 'миллионов', 'десятков миллионов', 'сотен миллионов'];
-  const TOPS = { coladd2: 1, colsub2: 1, colmul3: 1, coldiv3: 1, coldivrem3: 1, coldiv4: 1, coldivrem4: 1, colbig4: 1 };
+  const TOPS = { addcol2: 1, coladd2: 1, colsub2: 1, colmul3: 1, coldiv3: 1, coldivrem3: 1, coldiv4: 1, coldivrem4: 1, colbig4: 1 };
   let st = null, doneCb = null;
-  let hintsOn = (function () { try { return localStorage.getItem('colHints') !== '0'; } catch (e) { return true; } })();
+  let hintsOn = true;
   function opParts(o) {
     const B = String(o.b);
     if (o.op === '×' && B.length > 1) {
@@ -4851,7 +4851,6 @@ const COLQ = (function () {
     return '<div class="colqwrap">' +
       '<div class="colgrid">' + rows + '</div>' +
       '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
-      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button></div>' +
       '</div>';
   }
   function buildDivSteps(o) {
@@ -4922,7 +4921,6 @@ const COLQ = (function () {
       '<div class="dright"><div class="ddiv">' + d + '</div><div class="bar"></div><div class="crow qrow">' + qCells + '</div></div>' +
       '</div>' +
       '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
-      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button></div>' +
       '</div>';
   }
   function toast(t) { const el = $('colqtutor'); if (el) el.innerHTML = t; }
@@ -5182,7 +5180,6 @@ const COLQ = (function () {
     st.order = inputs;
     st.i = 0; st.done = false;
     inputs.forEach(inp => inp.addEventListener('input', () => (st.o.op === ':' ? onDigitDiv(inp) : onDigit(inp))));
-    const tg = $('colqtgl'); if (tg) tg.onclick = toggleHints;
     if (!curApp.solCol) { curApp.solCol = 1; const t = colSol(); if (t) curApp.sol = t; }
     paintCur();
     if (hintsOn) narrative();
@@ -5302,6 +5299,7 @@ const SVGFUN = {
     const a = c.q.match(/(\d+) \u0441\u043c/);
     return (m && a) ? scaleSvg(Number(a[1]), Number(m[1])) : null;
   },
+  addcol2: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: c.op }),
   coladd2: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '+' }),
   colsub2: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '−' }),
   colmul3: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '×' }),
@@ -14119,6 +14117,7 @@ $('btnSkip').onclick = () => {
   showNext();
 };
 $('btnHint').onclick = () => {
+  if (COLQ.TOP[curTid]) { try { showSolution(); } catch (eHcol) {} return; }
   $('hintbox').innerHTML = ic('bulb', 16) + ' ' + fracify(ruDec(ruFixNumWords(cur.hint || '')));
   bitConfide($('hintbox'), 0.2);
   $('hintbox').hidden = false;
