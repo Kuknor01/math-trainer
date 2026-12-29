@@ -4864,7 +4864,7 @@ const COLQ = (function () {
       steps.push({ p0, chunk: String(cur), q, prod, rem });
       if (idx >= s.length) break;
       steps[steps.length - 1].bring = +s[idx];
-      p0 = idx - String(rem).length;
+      p0 = idx - String(rem * 10 + Number(s[idx])).length + 1;
       cur = rem * 10 + Number(s[idx]);
       idx++;
     }
