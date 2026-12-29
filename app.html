@@ -1518,18 +1518,48 @@ function gNegAdd6(L) {
 }
 
 function gColBig4(L) {
-  if (L === 1) { let A = [], B = [];
-    for (let i = 0; i < 4; i++) { const x = R(i === 3 ? 1 : 0, 8), y = R(0, 9 - x); A.push(x); B.push(y); }
-    const a = Number(A.join('')), b = Number(B.join(''));
-    return { q: `${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+', hint: 'Пишем столбиком: разряд под разрядом. Здесь перехода через десяток не будет.', sol: `${a} + ${b} = ${a + b}` }; }
-  if (L === 2) { let A = [], B = [];
-    for (let i = 0; i < 4; i++) { const x = R(i === 3 ? 1 : 0, 9), y = R(0, x); A.push(x); B.push(y); }
-    const a = Number(A.join('')), b = Number(B.join(''));
-    return { q: `${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−', hint: 'Пишем столбиком: вычитаем поразрядно. Здесь занимать не придётся.', sol: `${a} − ${b} = ${a - b}` }; }
-  if (Math.random() < 0.5) { const a = R(20000, 99999), b = R(1000, 99999 - a);
-    return { q: `${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+', hint: 'Разряд под разрядом; помни о переходе через десяток.', sol: `${a} + ${b} = ${a + b}` }; }
-  const a = R(11000, 99999), b = R(1000, a - 1);
-  return { q: `${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−', hint: 'Разряд под разрядом; при необходимости занимай десяток.', sol: `${a} − ${b} = ${a - b}` };
+  const K = L === 1 ? 0 : (L === 2 ? 1 : R(2, 3));
+  const isAdd = Math.random() < 0.5;
+  const pool = [1, 2, 3];
+  for (let i = pool.length - 1; i > 0; i--) { const j = R(0, i); const t = pool[i]; pool[i] = pool[j]; pool[j] = t; }
+  const pos = pool.slice(0, K);
+  const A = [0, 0, 0, 0], B = [0, 0, 0, 0];
+  if (isAdd) {
+    let carry = 0;
+    for (let i = 3; i >= 1; i--) {
+      if (pos.includes(i)) {
+        A[i] = R(Math.max(1 - carry, 0), 9);
+        B[i] = R(Math.max(0, 10 - A[i] - carry), 9);
+        carry = 1;
+      } else {
+        A[i] = R(0, 9 - carry);
+        B[i] = R(0, 9 - A[i] - carry);
+        carry = 0;
+      }
+    }
+    A[0] = R(1, 9 - carry); B[0] = R(0, 9 - A[0] - carry);
+  } else {
+    let br = 0;
+    for (let i = 3; i >= 1; i--) {
+      if (pos.includes(i)) {
+        A[i] = R(0, 8 + br);
+        B[i] = R(A[i] - br + 1, 9);
+        br = 1;
+      } else {
+        A[i] = R(br ? 1 : 0, 9);
+        B[i] = R(0, A[i] - br);
+        br = 0;
+      }
+    }
+    A[0] = R(1, 9); B[0] = R(0, A[0] - br);
+  }
+  const a = Number(A.join('')), b = Number(B.join(''));
+  const op = isAdd ? '+' : '−';
+  const kTxt = K === 1 ? 'один заём' : (K === 2 ? 'два заёма' : 'три заёма');
+  const hint = isAdd
+    ? (K === 0 ? 'Пишем столбиком: разряд под разрядом. Здесь перехода через десяток не будет.' : `В этом примере ${kTxt} через десяток: если в разряде выходит 10 и больше — десяток переносится в старший разряд.`)
+    : (K === 0 ? 'Пишем столбиком: вычитаем поразрядно. Здесь занимать не придётся.' : `В этом примере ${kTxt}: если из разряда нельзя вычесть — занимай десяток у старшего разряда.`);
+  return { q: `${a} ${op} ${b} = ?`, a: isAdd ? a + b : a - b, aCol: String(a), bCol: String(b), op, hint, sol: `${a} ${op} ${b} = ${isAdd ? a + b : a - b}` };
 }
 
 function gMul3dig4(L) {
@@ -4876,15 +4906,15 @@ const COLQ = (function () {
     const nA = s.length;
     const qDigits = steps.map(x => x.q);
     st = { o, steps, i: 0, done: false, order: [] };
-    // порядок заполнения: для каждого шага частное → произведение (справа налево) → разность (справа налево) → снос
+    // порядок заполнения: для каждого шага частное → произведение (слева направо) → разность (слева направо) → снос
     const ordMap = {};
     let ord = 0;
     steps.forEach((stp, si) => {
       const prod = String(stp.prod), remS = String(stp.rem), lenChunk = stp.chunk.length;
       const rightCol = stp.p0 + lenChunk - 1;
       ordMap['q' + si] = ord++;
-      for (let c = rightCol; c > rightCol - prod.length; c--) ordMap['in' + (si * 2) + '_' + c] = ord++;
-      for (let c = rightCol; c >= rightCol - remS.length + 1; c--) ordMap['in' + (si * 2 + 1) + '_' + c] = ord++;
+      for (let c = rightCol - prod.length + 1; c <= rightCol; c++) ordMap['in' + (si * 2) + '_' + c] = ord++;
+      for (let c = rightCol - remS.length + 1; c <= rightCol; c++) ordMap['in' + (si * 2 + 1) + '_' + c] = ord++;
       if (si < steps.length - 1) ordMap['in' + (si * 2 + 1) + '_' + (stp.p0 + lenChunk)] = ord++;
     });
     const cellEl = (kind, pi, ci, digit) => '<div class="cell"><input class="cellin" id="in' + pi + '_' + ci + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + digit + '" data-pi="' + pi + '" data-c="' + ci + '" data-kind="' + kind + '" data-ord="' + ordMap['in' + pi + '_' + ci] + '"></div>';
