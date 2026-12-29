@@ -4738,7 +4738,7 @@ function geoIncircle(a, b, c) {
 
 /* ===== интерактивный столбик с окошками (COLQ) ===== */
 const COLQ = (function () {
-  const NAMES = ['единиц', 'десятков', 'сотен', 'тысяч', 'десятков тысяч', 'сотен тысяч'];
+  const NAMES = ['единиц', 'десятков', 'сотен', 'тысяч', 'десятков тысяч', 'сотен тысяч', 'миллионов', 'десятков миллионов', 'сотен миллионов'];
   const TOPS = { coladd2: 1, colsub2: 1, colmul3: 1, coldiv3: 1, coldivrem3: 1, coldiv4: 1, coldivrem4: 1, colbig4: 1 };
   let st = null, doneCb = null;
   let hintsOn = (function () { try { return localStorage.getItem('colHints') !== '0'; } catch (e) { return true; } })();
@@ -4851,7 +4851,7 @@ const COLQ = (function () {
     return '<div class="colqwrap">' +
       '<div class="colgrid">' + rows + '</div>' +
       '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
-      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>' +
+      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button></div>' +
       '</div>';
   }
   function buildDivSteps(o) {
@@ -4922,7 +4922,7 @@ const COLQ = (function () {
       '<div class="dright"><div class="ddiv">' + d + '</div><div class="bar"></div><div class="crow qrow">' + qCells + '</div></div>' +
       '</div>' +
       '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
-      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>' +
+      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button></div>' +
       '</div>';
   }
   function toast(t) { const el = $('colqtutor'); if (el) el.innerHTML = t; }
@@ -4955,6 +4955,14 @@ const COLQ = (function () {
     } else {
       inp.classList.remove('ok'); inp.classList.add('bad');
       beepBad();
+      inp.dataset.bad = String((+inp.dataset.bad || 0) + 1);
+      if (+inp.dataset.bad >= 2) {
+        try {
+          showSolution();
+          const fbs = $('feedback');
+          if (fbs) { fbs.className = 'feedback bad'; fbs.textContent = 'Вот порядок действий в разборе ниже — рассмотри его и продолжай.'; }
+        } catch (eSbad) {}
+      }
       if (hintsOn) explain(pi, c);
     }
   }
@@ -5049,6 +5057,14 @@ const COLQ = (function () {
     } else {
       inp.classList.remove('ok'); inp.classList.add('bad');
       beepBad();
+      inp.dataset.bad = String((+inp.dataset.bad || 0) + 1);
+      if (+inp.dataset.bad >= 2) {
+        try {
+          showSolution();
+          const fbs = $('feedback');
+          if (fbs) { fbs.className = 'feedback bad'; fbs.textContent = 'Вот порядок действий в разборе ниже — рассмотри его и продолжай.'; }
+        } catch (eSbad) {}
+      }
       if (hintsOn) explainDiv(inp);
     }
   }
@@ -5090,17 +5106,74 @@ const COLQ = (function () {
       if (k >= 0 && k < NAMES.length) toast('Разряд <b>' + NAMES[k] + '</b>: ' + digAt(A, k) + (o.op === '+' ? ' + ' : ' − ') + digAt(B, k) + ' — сколько получится?' + (o.op === '−' ? ' Если не вычитается — займи десяток у соседа слева.' : ' Если больше 9 — запиши последнюю цифру, а десяток запомни.'));
     }
   }
-  function showSol() {
-    if (!st || st.done) return;
-    st.order.forEach(inp => { inp.value = inp.dataset.d; inp.classList.remove('bad', 'cur'); inp.classList.add('ok'); });
-    if (st.o.op !== ':') { for (let pi = 0; pi < st.parts.length; pi++) for (let c = st.total - 1; c >= 1; c--) markCarry(pi, c); }
-    st.done = true;
-    // «Показать решение» НЕ зачитывается: имитируем btnSkip (locked, markDot false, record false, sol-текст)
-    try {
-      if (!$('btnSkip').hidden) $('btnSkip').click();
-      const fbs = $('feedback');
-      if (fbs) fbs.textContent = 'Вот полное решение. Рассмотри его по клеткам и жми Далее.';
-    } catch (eSsol) { if (doneCb) doneCb(); }
+  function mulSteps(a, m) {
+    const sA = String(a);
+    let car = 0; const segs = [];
+    for (let k = sA.length - 1; k >= 0; k--) {
+      const t = +sA[k] * m + car;
+      segs.push(m + ' × ' + sA[k] + (car ? ' и ' + car + ' в уме' : '') + ' = ' + t + (t >= 10 ? ', пишем ' + (t % 10) + ', запоминаем ' + Math.floor(t / 10) : ''));
+      car = Math.floor(t / 10);
+    }
+    if (car) segs.push('остался перенос ' + car);
+    return segs;
+  }
+  function colSol() {
+    if (!st) return '';
+    const o = st.o;
+    const cap = (x) => x ? x[0].toUpperCase() + x.slice(1) : x;
+    if (o.op === ':') {
+      const d = Number(o.b);
+      const segs = st.steps.map((stp, i) => {
+        let t = (i === 0 ? 'Сколько раз по ' + d + ' помещается в ' + stp.chunk + '? Берём по ' + stp.q + '. ' : 'Дальше делим ' + stp.chunk + ': берём по ' + stp.q + (stp.q === 0 ? ' (не помещается — пишем 0)' : '') + '. ');
+        t += 'Умножаем: ' + d + ' × ' + stp.q + ' = ' + stp.prod + '. Вычитаем: ' + stp.chunk + ' − ' + stp.prod + ' = ' + stp.rem + '.';
+        if (stp.bring !== undefined) t += ' Сносим следующую цифру — ' + stp.bring + ' — получается ' + stp.rem + '' + stp.bring + '.';
+        return t;
+      });
+      const qStr = st.steps.map(x => x.q).join('');
+      const lastRem = st.steps[st.steps.length - 1].rem;
+      return segs.join(' ') + ' Ответ: ' + qStr + (o.rem || lastRem > 0 ? ' (остаток ' + lastRem + ')' : '') + '.';
+    }
+    const total = st.total;
+    const A = String(o.a), B = String(o.b);
+    const pad2 = (x) => String(x).padStart(total - 1, '0');
+    if (o.op === '+') {
+      let car = 0; const segs = [];
+      for (let k = 0; k < total - 1; k++) {
+        const da = +pad2(A)[total - 2 - k], db = +pad2(B)[total - 2 - k];
+        const t = da + db + car;
+        if (da === 0 && db === 0 && car === 0) continue;
+        segs.push('разряд ' + NAMES[k] + ': ' + da + ' + ' + db + (car ? ' и ' + car + ' в уме' : '') + ' = ' + t + (t >= 10 ? ', пишем ' + (t % 10) + ', запоминаем ' + Math.floor(t / 10) : ''));
+        car = Math.floor(t / 10);
+      }
+      if (car) segs.push('запомненный десяток переносим влево');
+      return 'Складываем по разрядам, справа налево. ' + cap(segs.join('; ')) + '. Ответ: ' + A + ' + ' + B + ' = ' + st.parts[0].d + '.';
+    }
+    if (o.op === '−') {
+      let bor = 0; const segs = [];
+      for (let k = 0; k < total - 1; k++) {
+        const raw = +pad2(A)[total - 2 - k], db = +pad2(B)[total - 2 - k];
+        const da = raw - bor;
+        if (raw === 0 && db === 0 && bor === 0) continue;
+        if (da < db) {
+          segs.push('разряд ' + NAMES[k] + ': из ' + da + ' нельзя вычесть ' + db + ' — занимаем десяток у соседа слева, остаётся ' + (da + 10) + ': ' + (da + 10) + ' − ' + db + ' = ' + (da + 10 - db));
+          bor = 1;
+        } else {
+          segs.push('разряд ' + NAMES[k] + ': ' + (bor ? 'здесь заняли десяток, было ' + raw + ', осталось ' + da + ': ' + da + ' − ' + db + ' = ' + (da - db) : da + ' − ' + db + ' = ' + (da - db)));
+          bor = 0;
+        }
+      }
+      return 'Вычитаем по разрядам, справа налево. ' + cap(segs.join('; ')) + '. Ответ: ' + A + ' − ' + B + ' = ' + st.parts[0].d + '.';
+    }
+    if (o.op === '×') {
+      if (B.length === 1) {
+        const segs = mulSteps(A, +B);
+        return 'Умножаем по разрядам, справа налево. ' + cap(segs.join('; ')) + '. Ответ: ' + A + ' × ' + B + ' = ' + st.parts[0].d + '.';
+      }
+      const b1 = +B[B.length - 1], b2 = +B[0];
+      const p1 = st.parts[0].d, p2 = st.parts[1].d, R = st.parts[st.parts.length - 1].d;
+      return 'Умножаем по разрядам множителя. 1) На ' + b1 + ' (единицы): ' + mulSteps(A, b1).join('; ') + ' — получаем ' + p1 + '. 2) На ' + b2 + ' (десятки): ' + mulSteps(A, b2).join('; ') + ' — получаем ' + p2 + ', эту строку записываем со сдвигом на разряд влево. 3) Складываем обе строки: ' + p1 + ' + ' + (p2 * Math.pow(10, st.parts[1].off)) + ' = ' + R + '. Ответ: ' + A + ' × ' + B + ' = ' + R + '.';
+    }
+    return '';
   }
   function mount(curApp) {
     doneCb = () => { try { submit(String(curApp.a)); } catch (e) {} };
@@ -5110,7 +5183,7 @@ const COLQ = (function () {
     st.i = 0; st.done = false;
     inputs.forEach(inp => inp.addEventListener('input', () => (st.o.op === ':' ? onDigitDiv(inp) : onDigit(inp))));
     const tg = $('colqtgl'); if (tg) tg.onclick = toggleHints;
-    const sol = $('colqsol'); if (sol) sol.onclick = showSol;
+    if (!curApp.solCol) { curApp.solCol = 1; const t = colSol(); if (t) curApp.sol = t; }
     paintCur();
     if (hintsOn) narrative();
   }
@@ -5233,9 +5306,9 @@ const SVGFUN = {
   colsub2: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '−' }),
   colmul3: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '×' }),
   coldiv3: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
-  coldivrem3: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
+  coldivrem3: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':', rem: true }),
   coldiv4: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
-  coldivrem4: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
+  coldivrem4: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':', rem: true }),
   colbig4: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: c.op }),
   wlen1: c => svgLen(c),
   wadd1: c => svgWas(c),
