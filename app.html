@@ -6911,8 +6911,20 @@ function fracHtml(n, d) {
 }
 
 // ===== Единый формат: запятая в десятичных, типографский минус =====
-function ruDec(s) {
+const RU_POLITE = { 'найди':'найдите', 'реши':'решите', 'вычисли':'вычислите', 'сравни':'сравните', 'упрости':'упростите', 'приведи':'приведите', 'построй':'постройте', 'впиши':'впишите', 'запиши':'запишите', 'выбери':'выберите', 'переведи':'переведите', 'отметь':'отметьте', 'расставь':'расставьте', 'изобрази':'изобразите', 'оцени':'оцените', 'ответь':'ответьте', 'выполни':'выполните', 'укажи':'укажите', 'определи':'определите', 'подставь':'подставьте', 'восстанови':'восстановите', 'вырази':'выразите', 'сократи':'сократите', 'начерти':'начертите', 'преобразуй':'преобразуйте', 'разложи':'разложите', 'округли':'округлите', 'вставь':'вставьте', 'допиши':'допишите', 'умножь':'умножьте', 'сложи':'сложите', 'вычти':'вычтите', 'раздели':'разделите', 'возведи':'возведите', 'раскрой':'раскройте', 'приравняй':'приравняйте', 'домножь':'домножьте', 'перенеси':'перенесите', 'перечисли':'перечислите', 'проверь':'проверьте', 'покажи':'покажите', 'сгруппируй':'сгруппируйте', 'вынеси':'вынесите', 'посчитай':'посчитайте', 'подбери':'подберите', 'прибавь':'прибавьте', 'отними':'отнимите', 'складывай':'складывайте', 'умножай':'умножайте', 'считай':'считайте', 'возьми':'возьмите', 'используй':'используйте', 'примени':'примените', 'заполни':'заполните', 'сделай':'сделайте', 'составь':'составьте', 'выпиши':'выпишите', 'подпиши':'подпишите', 'нарисуй':'нарисуйте', 'получи':'получите', 'докажи':'докажите', 'заметь':'заметьте', 'избавься':'избавьтесь', 'перепиши':'перепишите', 'вспомни':'вспомните', 'поставь':'поставьте', 'измерь':'измерьте', 'обведи':'обведите', 'прочитай':'прочитайте', 'убери':'уберите', 'напиши':'напишите', 'знаешь':'знаете', 'умеешь':'умеете', 'хочешь':'хотите' };
+const RU_POLITE_RE = new RegExp('(^|[^\u0430-\u044f\u0451\u0410-\u042f\u0401])(' + Object.keys(RU_POLITE).join('|') + ')(?=[^\u0430-\u044f\u0451\u0410-\u042f\u0401]|$)', 'gi');
+function ruPolite(s) {
+  return String(s).replace(RU_POLITE_RE, function(m, pre, w) {
+    const r = RU_POLITE[w.toLowerCase()];
+    if (!r) return m;
+    if (w === w.toUpperCase() && w.length > 1) return pre + r.toUpperCase();
+    return w[0] === w[0].toUpperCase() ? pre + r[0].toUpperCase() + r.slice(1) : pre + r;
+  });
+}
+
+function ruDec(s, polite) {
   s = String(s);
+  if (polite) s = ruPolite(s);
   s = s.replace(/(\d)\.(\d)/g, '$1,$2');
   s = s.replace(/(\d)-(\d)/g, '$1\u2212$2');
   s = s.replace(/(^|[\s(\[=<>+\u00d7:;,])(-)(?=\d)/g, '$1\u2212');
@@ -6928,6 +6940,9 @@ function fracify(s) {
     if (seg.charAt(0) === '\u0001') { out.push(seg.replace(/\u0001/g, '')); return; }
     seg = seg.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     out.push(seg
+      .replace(/\(([^()]{1,60})\)\/\(([^()]{1,60})\)/g, (m, a, b) => fracHtml(a, b))
+      .replace(/\(([^()]{1,60})\)\/([0-9]+[a-zA-Z]*|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)/g, (m, a, b) => fracHtml(a, b))
+      .replace(/([0-9]+[a-zA-Z]*|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)\/\(([^()]{1,60})\)/g, (m, a, b) => fracHtml(a, b))
       .replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b))
       .replace(/([0-9]+[a-zA-Z]*|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)\/([0-9]+|[a-zA-Z][a-zA-Z0-9\u2080-\u2089\u2070-\u209f]*)/g, (m, a, b) => fracHtml(a, b)));
   });
@@ -12059,7 +12074,7 @@ function nextQuestion() {
   locked = false;
   qNum++;
   if (SVGFUN[curTid] && !cur.svg) { try { cur.svg = SVGFUN[curTid](cur); } catch (e) {} }
-  $('qtext').innerHTML = ruDec(cur.qh || fracify(ruFixNumWords(cur.q)));
+  $('qtext').innerHTML = ruDec(cur.qh ? cur.qh.replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b)) : fracify(ruFixNumWords(cur.q)), true);
   const qce = $('qcard'); if (qce) { qce.classList.remove('qenter'); void qce.offsetWidth; qce.classList.add('qenter'); }
   const qsvg = $('qsvg');
   if (cur.svg) { qsvg.innerHTML = cur.svg; qsvg.hidden = false; } else { qsvg.innerHTML = ''; qsvg.hidden = true; }
@@ -13652,7 +13667,7 @@ $('btnExample').onclick = () => {
   });
   steps += '<div class="exstep exfinal">Ответ: ' + numRu(cand.a) + '</div>';
   ex.innerHTML = '<div class="exhead">' + ic('book', 16) + ' Разбор похожего примера</div>'
-    + '<div class="exq">' + ruDec(cand.qh ? cand.qh : fracify(ruFixNumWords(cand.q))) + '</div>' + steps;
+    + '<div class="exq">' + ruDec(cand.qh ? cand.qh.replace(/(\d+)\/(\d+)/g, (m, a, b) => fracHtml(a, b)) : fracify(ruFixNumWords(cand.q)), true) + '</div>' + steps;
   bitConfide(ex, 0.35);
   ex.hidden = false;
 };
