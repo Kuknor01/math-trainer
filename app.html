@@ -5187,8 +5187,18 @@ const COLQ = (function () {
     }
     return '';
   }
+  function qPrompt(o) {
+    const A = String(o.a), B = String(o.b);
+    if (o.op === ':') return 'Разделите уголком.<br>Заполняйте окошки по шагам: цифра частного → умножение → вычитание → снос следующей цифры. Подсказки текущего шага — в жёлтой строке.';
+    if (o.op === '−') return 'Вычислите в столбик: ' + A + ' − ' + B + '.<br>Заполняйте окошки по одной цифре — начинаем справа, с единиц; если из разряда нельзя вычесть — занимайте десяток.';
+    return 'Вычислите в столбик: ' + A + ' ' + (o.op === '×' ? '×' : '+') + ' ' + B + '.<br>Заполняйте окошки по одной цифре — начинаем справа, с единиц.';
+  }
+
   function mount(curApp) {
     hintPending = false;
+    const qt0 = $('qtext');
+    const qN = qPrompt(st.o);
+    if (qt0 && qN) { try { curApp.q = qN; qt0.innerHTML = ruDec(fracify(qN), true); } catch (eQp) {} }
     doneCb = () => {
       try {
         if (st.hasErr || hintPending) {
