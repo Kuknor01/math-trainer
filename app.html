@@ -4742,6 +4742,7 @@ const COLQ = (function () {
   const TOPS = { addcol2: 1, coladd2: 1, colsub2: 1, colmul3: 1, coldiv3: 1, coldivrem3: 1, coldiv4: 1, coldivrem4: 1, colbig4: 1 };
   let st = null, doneCb = null;
   let hintsOn = true;
+  let hintPending = false;
   function opParts(o) {
     const B = String(o.b);
     if (o.op === '×' && B.length > 1) {
@@ -4945,7 +4946,7 @@ const COLQ = (function () {
       beepOk();
       markCarry(pi, c);
       st.i++;
-      if (st.i >= st.order.length) { st.done = true; if (doneCb) doneCb(); return; }
+      if (st.i >= st.order.length) { inp.classList.remove('cur'); st.done = true; if (doneCb) doneCb(); return; }
       const next = st.order[st.i];
       if (next.dataset.pi !== String(pi)) toast(st.parts[+next.dataset.pi].hint);
       moveFocusTo(st.i);
@@ -4953,6 +4954,7 @@ const COLQ = (function () {
     } else {
       inp.classList.remove('ok'); inp.classList.add('bad');
       beepBad();
+      st.hasErr = true;
       inp.dataset.bad = String((+inp.dataset.bad || 0) + 1);
       if (+inp.dataset.bad >= 2) {
         try {
@@ -5049,12 +5051,13 @@ const COLQ = (function () {
       inp.classList.remove('bad'); inp.classList.add('ok');
       beepOk();
       st.i++;
-      if (st.i >= st.order.length) { st.done = true; if (doneCb) doneCb(); return; }
+      if (st.i >= st.order.length) { inp.classList.remove('cur'); st.done = true; if (doneCb) doneCb(); return; }
       moveFocusTo(st.i);
       narrative();
     } else {
       inp.classList.remove('ok'); inp.classList.add('bad');
       beepBad();
+      st.hasErr = true;
       inp.dataset.bad = String((+inp.dataset.bad || 0) + 1);
       if (+inp.dataset.bad >= 2) {
         try {
@@ -5094,9 +5097,20 @@ const COLQ = (function () {
     } else if (o.op === '×') {
       const part = st.parts[+inp.dataset.pi];
       if (part.isSum) {
-        const p2s = st.parts[1].d + '0'.repeat(st.parts[1].off);
-        toast('Теперь складываем: ' + st.parts[0].d + ' + ' + p2s + ' = ' + part.d + ' — по разрядам, не забудь переносы.');
-      } else toast('Возьмём по ' + part.mulBy + ': ' + Number(o.a) + ' × ' + part.mulBy + ' = ' + part.d + ' — записываем по разрядам справа налево.');
+        toast('Теперь складываем обе строки столбиком по разрядам — не забудь переносы.');
+      } else {
+        const total = st.total, c = +inp.dataset.c, As = String(o.a);
+        const di = part.d.length - 1 - ((total - 1 - c) - part.off);
+        const ai = As.length - part.d.length + di;
+        const raw = (di >= 0 && ai >= 0 && ai < As.length) ? As[ai] : null;
+        if (raw === null) {
+          if (di === 0) toast('Этот разряд берётся из переноса — посмотри на цифру над столбцом слева.');
+          else toast(part.hint || 'Продолжай по разрядам справа налево.');
+        } else {
+          const k = total - 1 - c;
+          toast('Разряд <b>' + (k >= 0 && k < NAMES.length ? NAMES[k] : '') + '</b>: ' + raw + ' × ' + part.mulBy + ' — умножай. Если больше 9 — пиши последнюю цифру, а десяток запомни.');
+        }
+      }
     } else {
       const total = st.total, k = total - 1 - (+inp.dataset.c);
       const A = String(o.a), B = String(o.b);
@@ -5174,7 +5188,24 @@ const COLQ = (function () {
     return '';
   }
   function mount(curApp) {
-    doneCb = () => { try { submit(String(curApp.a)); } catch (e) {} };
+    hintPending = false;
+    doneCb = () => {
+      try {
+        if (st.hasErr || hintPending) {
+          const bs = $('btnSkip');
+          if (bs) bs.click();
+          const fbs = $('feedback');
+          if (fbs) {
+            fbs.className = 'feedback bad';
+            fbs.textContent = st.hasErr
+              ? 'Ты исправил ошибку, но пример не засчитан — рассмотри разбор ниже и жми Далее.'
+              : 'Разбор открыт подсказкой — пример не засчитан. Жми Далее.';
+          }
+          return;
+        }
+        submit(String(curApp.a));
+      } catch (e) {}
+    };
     const root = document.getElementById('qsvg');
     const inputs = Array.from(root.querySelectorAll('.cellin')).sort((x, y) => (+x.dataset.ord || 0) - (+y.dataset.ord || 0));
     st.order = inputs;
@@ -5184,7 +5215,7 @@ const COLQ = (function () {
     paintCur();
     if (hintsOn) narrative();
   }
-  return { TOP: TOPS, colHtml, divHtml, mount, focusFirst };
+  return { TOP: TOPS, colHtml, divHtml, mount, focusFirst, markHint: () => { hintPending = true; } };
 })();
 
 const SVGFUN = {
@@ -14117,7 +14148,7 @@ $('btnSkip').onclick = () => {
   showNext();
 };
 $('btnHint').onclick = () => {
-  if (COLQ.TOP[curTid]) { try { showSolution(); } catch (eHcol) {} return; }
+  if (COLQ.TOP[curTid]) { try { COLQ.markHint(); showSolution(); } catch (eHcol) {} return; }
   $('hintbox').innerHTML = ic('bulb', 16) + ' ' + fracify(ruDec(ruFixNumWords(cur.hint || '')));
   bitConfide($('hintbox'), 0.2);
   $('hintbox').hidden = false;
