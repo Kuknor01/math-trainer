@@ -114,11 +114,9 @@
     .sysq { display: inline-flex; align-items: center; vertical-align: middle; }
     .sysbrace { display: inline-block; align-self: stretch; position: relative; width: 14px; margin-right: 6px; }
     .sysbrch { position: absolute; left: -2px; top: 50%; transform: translateY(-50%); font-size: 2.55em; line-height: 1; font-weight: 300; pointer-events: none; }
-    .syseqs { display: inline-flex; flex-direction: column; align-items: stretch; text-align: left; line-height: 1.55; }
-    .sysrow { display: flex; align-items: baseline; }
-    .sysl { flex: 1 1 auto; text-align: right; white-space: nowrap; }
-    .syseq { flex: 0 0 auto; padding: 0 .28em; }
-    .sysr { flex: 0 0 auto; white-space: nowrap; }
+    .syseqs { display: inline-block; text-align: left; line-height: 1.9; }
+    .sysrow { display: block; }
+    .syseq { padding: 0 .28em; }
   #answer {
     flex: 1; min-width: 0; font-size: 19px; padding: 12px 16px; border-radius: 14px; border: 1.5px solid #d9d4c8;
     outline: none; background: #fdfcf9; transition: border-color .15s ease, box-shadow .15s ease;
@@ -13654,7 +13652,7 @@ $('btnExample').onclick = () => {
   });
   steps += '<div class="exstep exfinal">Ответ: ' + numRu(cand.a) + '</div>';
   ex.innerHTML = '<div class="exhead">' + ic('book', 16) + ' Разбор похожего примера</div>'
-    + '<div class="exq">' + ruDec(fracify(ruFixNumWords(cand.q))) + '</div>' + steps;
+    + '<div class="exq">' + ruDec(cand.qh ? cand.qh : fracify(ruFixNumWords(cand.q))) + '</div>' + steps;
   bitConfide(ex, 0.35);
   ex.hidden = false;
 };
