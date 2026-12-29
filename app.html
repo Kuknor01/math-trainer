@@ -1041,11 +1041,12 @@
   body.dark .scodetext { color: #a7a49a; }
 
   /* ===== столбик с окошками (COLQ) ===== */
+  .colqwrap { display: flex; flex-direction: column; align-items: center; width: 100%; }
   .colgrid { display: inline-block; margin: 4px auto 10px; }
   .crow { display: flex; justify-content: flex-end; }
-  .cell { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; position: relative; }
+  .cell { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 25px; font-weight: 700; position: relative; }
   .cell.op { color: #8b877b; font-weight: 400; }
-  .cellin { width: 40px; height: 40px; border: 2px solid #d8d2c0; border-radius: 10px; background: #fffcf2; font: inherit; text-align: center; font-size: 22px; font-weight: 700; color: var(--ink); caret-color: var(--acc); transition: border-color .15s, background .15s, transform .15s; }
+  .cellin { width: 42px; height: 42px; border: 2px solid #d8d2c0; border-radius: 10px; background: #fffcf2; font: inherit; text-align: center; font-size: 23px; font-weight: 700; color: var(--ink); caret-color: var(--acc); transition: border-color .15s, background .15s, transform .15s; }
   .cellin:focus { outline: none; border-color: var(--acc); background: #fff; transform: scale(1.06); }
   .cellin.ok { border-color: var(--ok); background: #eefaf0; color: var(--ok); }
   .cellin.bad { border-color: var(--bad); background: #fdf0ee; color: var(--bad); animation: cqshake .34s; }
@@ -1055,16 +1056,22 @@
   .carr.show { opacity: 1; transform: translateY(0); }
   .bar { height: 3px; background: var(--ink); border-radius: 2px; margin: 2px auto; width: calc(100% - 8px); }
   .bar.r2 { height: 2px; }
-  .tutor { margin-top: 12px; min-height: 46px; background: linear-gradient(135deg, #fffbe8, #fff4cf); border: 1px solid #f2e3a4; border-radius: 12px; padding: 10px 14px; font-size: 14.5px; color: #6d5b22; }
+  .tutor { margin-top: 10px; min-height: 40px; max-width: 560px; width: 100%; background: linear-gradient(135deg, #fffbe8, #fff4cf); border: 1px solid #f2e3a4; border-radius: 12px; padding: 9px 14px; font-size: 14.5px; color: #6d5b22; text-align: center; }
+  .tutor:empty { display: none; }
   .tutor b { color: #4d3f10; }
-  .colbtns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .colbtns { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
   .colqmini { padding: 7px 14px; font-size: 13px; border-radius: 10px; }
-  .divwrap { display: flex; align-items: flex-start; gap: 12px; justify-content: flex-start; }
+  .divwrap { display: flex; align-items: flex-start; gap: 12px; justify-content: center; }
   .divwrap > .colgrid { flex: 0 0 auto; margin: 0; }
   .dvert { width: 3px; background: var(--ink); border-radius: 2px; align-self: stretch; }
   .dright { flex: 0 0 auto; display: flex; flex-direction: column; }
   .ddiv { font-weight: 800; font-size: 30px; text-align: center; padding: 2px 12px; }
   .qrow { margin-top: 6px; }
+  @media (max-width: 480px) {
+    .cell { width: 40px; height: 40px; font-size: 21px; }
+    .cellin { width: 34px; height: 34px; font-size: 19px; }
+    .ddiv { font-size: 24px; }
+  }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -4798,7 +4805,7 @@ const COLQ = (function () {
       '<div class="cell" style="height:14px"><span class="carr" id="car' + pi + '_' + c + '"></span></div>').join('') + '</div>';
     const rowCells = (cells) => '<div class="crow">' + cells.map(c => '<div class="cell' + (c.cls ? ' ' + c.cls : '') + '">' + (c.html || '') + '</div>').join('') + '</div>';
     let ord = 0;
-    const inpEl = (pi, c, d) => '<input class="cellin" id="in' + pi + '_' + c + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + d + '" data-pi="' + pi + '" data-c="' + c + '" data-kind="p" data-ord="' + (ord++) + '">';
+    const inpEl = (pi, c, d, rnk) => '<input class="cellin" id="in' + pi + '_' + c + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + d + '" data-pi="' + pi + '" data-c="' + c + '" data-kind="p" data-ord="' + (ord + rnk) + '">';
     const aCells = Array.from({ length: total }, (_, c) => ({ html: c === 0 ? '' : (c >= total - A.length ? A[c - (total - A.length)] : '') }));
     let rows = (hasCarryInPart(0) ? carryRow(0) : '') + rowCells(aCells);
     const opCol = total - B.length - 1;
@@ -4812,6 +4819,21 @@ const COLQ = (function () {
     parts.forEach((part, pi) => {
       if (pi > 0 && hasCarryInPart(pi)) rows += carryRow(pi);
       const plusCol = pi > 0 && !part.isSum ? 0 : -1;
+      // столбцы с инпутами этой части, в DOM-порядке (c растёт)
+      const cList = [];
+      for (let c = 0; c < total; c++) {
+        if (c === plusCol) continue;
+        if (part.off === 1 && c === total - 1) continue;
+        const dIdx = (total - 1 - c) - part.off;
+        if (dIdx < 0) continue;
+        const di = part.d.length - 1 - dIdx;
+        if (di < 0) continue;
+        cList.push(c);
+      }
+      // ранг заполнения: правый столбец раньше (ранг 0 у самого правого)
+      const k = cList.length;
+      const rankOf = {};
+      cList.forEach((c, i) => { rankOf[c] = k - 1 - i; });
       const cells = Array.from({ length: total }, (_, c) => {
         if (c === plusCol) return { html: '+', cls: 'op' };
         const dIdx = (total - 1 - c) - part.off;
@@ -4819,15 +4841,18 @@ const COLQ = (function () {
         if (dIdx < 0) return { html: '' };
         const di = part.d.length - 1 - dIdx;
         if (di < 0) return { html: '' };
-        return { html: inpEl(pi, c, part.d[di]) };
+        return { html: inpEl(pi, c, part.d[di], rankOf[c]) };
       });
       rows += rowCells(cells);
       if (parts.length > 1 && pi === parts.length - 2) rows += '<div class="bar"></div>';
+      ord += k;
     });
     const startTxt = hintsOn ? (parts.length > 1 ? parts[0].hint + ' Работай справа налево.' : 'Начни с <b>единиц</b> — правая клетка.') : '';
-    return '<div class="colgrid">' + rows + '</div>' +
+    return '<div class="colqwrap">' +
+      '<div class="colgrid">' + rows + '</div>' +
       '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
-      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Подсказки: вкл' : 'Подсказки: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>';
+      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>' +
+      '</div>';
   }
   function buildDivSteps(o) {
     const d = Number(o.b), s = String(o.a);
@@ -4851,8 +4876,18 @@ const COLQ = (function () {
     const nA = s.length;
     const qDigits = steps.map(x => x.q);
     st = { o, steps, i: 0, done: false, order: [] };
+    // порядок заполнения: для каждого шага частное → произведение (справа налево) → разность (справа налево) → снос
+    const ordMap = {};
     let ord = 0;
-    const cellEl = (kind, pi, ci, digit) => '<div class="cell"><input class="cellin" id="in' + pi + '_' + ci + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + digit + '" data-pi="' + pi + '" data-c="' + ci + '" data-kind="' + kind + '" data-ord="' + (ord++) + '"></div>';
+    steps.forEach((stp, si) => {
+      const prod = String(stp.prod), remS = String(stp.rem), lenChunk = stp.chunk.length;
+      const rightCol = stp.p0 + lenChunk - 1;
+      ordMap['q' + si] = ord++;
+      for (let c = rightCol; c > rightCol - prod.length; c--) ordMap['in' + (si * 2) + '_' + c] = ord++;
+      for (let c = rightCol; c >= rightCol - remS.length + 1; c--) ordMap['in' + (si * 2 + 1) + '_' + c] = ord++;
+      if (si < steps.length - 1) ordMap['in' + (si * 2 + 1) + '_' + (stp.p0 + lenChunk)] = ord++;
+    });
+    const cellEl = (kind, pi, ci, digit) => '<div class="cell"><input class="cellin" id="in' + pi + '_' + ci + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + digit + '" data-pi="' + pi + '" data-c="' + ci + '" data-kind="' + kind + '" data-ord="' + ordMap['in' + pi + '_' + ci] + '"></div>';
     const blankEl = '<div class="cell" style="background:transparent;border-color:transparent;box-shadow:none"></div>';
     const rows = [];
     rows.push('<div class="crow">' + s.split('').map(ch => '<div class="cell">' + ch + '</div>').join('') + '</div>');
@@ -4878,15 +4913,17 @@ const COLQ = (function () {
       }
       rows.push('<div class="crow">' + cells + '</div>');
     });
-    const qCells = qDigits.map((q, i) => '<div class="cell"><input class="cellin qin" id="qin' + i + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + q + '" data-c="' + i + '" data-kind="q" data-ord="' + (ord++) + '"></div>').join('');
+    const qCells = qDigits.map((q, i) => '<div class="cell"><input class="cellin qin" id="qin' + i + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + q + '" data-c="' + i + '" data-kind="q" data-ord="' + ordMap['q' + i] + '"></div>').join('');
     const startTxt = hintsOn ? 'Начни с первой цифры частного: сколько раз по ' + d + ' помещается в ' + steps[0].chunk + '?' : '';
-    return '<div class="divwrap">' +
+    return '<div class="colqwrap">' +
+      '<div class="divwrap">' +
       '<div class="colgrid">' + rows.join('') + '</div>' +
       '<div class="dvert"></div>' +
       '<div class="dright"><div class="ddiv">' + d + '</div><div class="bar"></div><div class="crow qrow">' + qCells + '</div></div>' +
       '</div>' +
       '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
-      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Подсказки: вкл' : 'Подсказки: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>';
+      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Шаги: вкл' : 'Шаги: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>' +
+      '</div>';
   }
   function toast(t) { const el = $('colqtutor'); if (el) el.innerHTML = t; }
   function paintCur() {
@@ -5025,7 +5062,7 @@ const COLQ = (function () {
   function toggleHints() {
     hintsOn = !hintsOn;
     try { localStorage.setItem('colHints', hintsOn ? '1' : '0'); } catch (e) {}
-    const tg = $('colqtgl'); if (tg) tg.textContent = hintsOn ? 'Подсказки: вкл' : 'Подсказки: выкл';
+    const tg = $('colqtgl'); if (tg) tg.textContent = hintsOn ? 'Шаги: вкл' : 'Шаги: выкл';
     if (st && !st.done) narrative(); else toast('');
   }
   function narrative() {
