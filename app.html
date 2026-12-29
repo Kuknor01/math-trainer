@@ -5095,7 +5095,12 @@ const COLQ = (function () {
     st.order.forEach(inp => { inp.value = inp.dataset.d; inp.classList.remove('bad', 'cur'); inp.classList.add('ok'); });
     if (st.o.op !== ':') { for (let pi = 0; pi < st.parts.length; pi++) for (let c = st.total - 1; c >= 1; c--) markCarry(pi, c); }
     st.done = true;
-    if (doneCb) doneCb();
+    // «Показать решение» НЕ зачитывается: имитируем btnSkip (locked, markDot false, record false, sol-текст)
+    try {
+      if (!$('btnSkip').hidden) $('btnSkip').click();
+      const fbs = $('feedback');
+      if (fbs) fbs.textContent = 'Вот полное решение. Рассмотри его по клеткам и жми Далее.';
+    } catch (eSsol) { if (doneCb) doneCb(); }
   }
   function mount(curApp) {
     doneCb = () => { try { submit(String(curApp.a)); } catch (e) {} };
