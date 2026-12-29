@@ -1039,6 +1039,32 @@
   body.dark .scodetitle { color: #ffd95c; }
   .scodetext { font-size: 12.5px; color: #6d6a61; margin-top: 3px; }
   body.dark .scodetext { color: #a7a49a; }
+
+  /* ===== столбик с окошками (COLQ) ===== */
+  .colgrid { display: inline-block; margin: 4px auto 10px; }
+  .crow { display: flex; justify-content: flex-end; }
+  .cell { width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, monospace; font-size: 24px; font-weight: 700; position: relative; }
+  .cell.op { color: #8b877b; font-weight: 400; }
+  .cellin { width: 40px; height: 40px; border: 2px solid #d8d2c0; border-radius: 10px; background: #fffcf2; font: inherit; text-align: center; font-size: 22px; font-weight: 700; color: var(--ink); caret-color: var(--acc); transition: border-color .15s, background .15s, transform .15s; }
+  .cellin:focus { outline: none; border-color: var(--acc); background: #fff; transform: scale(1.06); }
+  .cellin.ok { border-color: var(--ok); background: #eefaf0; color: var(--ok); }
+  .cellin.bad { border-color: var(--bad); background: #fdf0ee; color: var(--bad); animation: cqshake .34s; }
+  @keyframes cqshake { 20% { transform: translateX(-4px);} 45% { transform: translateX(4px);} 70% { transform: translateX(-2px);} }
+  .cellin.cur { border-color: var(--sun); box-shadow: 0 0 0 4px rgba(255,201,60,.22); background: #fff; }
+  .carr { font-size: 13px; color: #b3452c; font-weight: 700; height: 14px; opacity: 0; transform: translateY(4px); transition: opacity .35s, transform .35s; font-family: ui-monospace, monospace; }
+  .carr.show { opacity: 1; transform: translateY(0); }
+  .bar { height: 3px; background: var(--ink); border-radius: 2px; margin: 2px auto; width: calc(100% - 8px); }
+  .bar.r2 { height: 2px; }
+  .tutor { margin-top: 12px; min-height: 46px; background: linear-gradient(135deg, #fffbe8, #fff4cf); border: 1px solid #f2e3a4; border-radius: 12px; padding: 10px 14px; font-size: 14.5px; color: #6d5b22; }
+  .tutor b { color: #4d3f10; }
+  .colbtns { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+  .colqmini { padding: 7px 14px; font-size: 13px; border-radius: 10px; }
+  .divwrap { display: flex; align-items: flex-start; gap: 12px; justify-content: flex-start; }
+  .divwrap > .colgrid { flex: 0 0 auto; margin: 0; }
+  .dvert { width: 3px; background: var(--ink); border-radius: 2px; align-self: stretch; }
+  .dright { flex: 0 0 auto; display: flex; flex-direction: column; }
+  .ddiv { font-weight: 800; font-size: 30px; text-align: center; padding: 2px 12px; }
+  .qrow { margin-top: 6px; }
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -1488,15 +1514,15 @@ function gColBig4(L) {
   if (L === 1) { let A = [], B = [];
     for (let i = 0; i < 4; i++) { const x = R(i === 3 ? 1 : 0, 8), y = R(0, 9 - x); A.push(x); B.push(y); }
     const a = Number(A.join('')), b = Number(B.join(''));
-    return { q: `${a} + ${b} = ?`, a: a + b, hint: 'Пишем столбиком: разряд под разрядом. Здесь перехода через десяток не будет.', sol: `${a} + ${b} = ${a + b}` }; }
+    return { q: `${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+', hint: 'Пишем столбиком: разряд под разрядом. Здесь перехода через десяток не будет.', sol: `${a} + ${b} = ${a + b}` }; }
   if (L === 2) { let A = [], B = [];
     for (let i = 0; i < 4; i++) { const x = R(i === 3 ? 1 : 0, 9), y = R(0, x); A.push(x); B.push(y); }
     const a = Number(A.join('')), b = Number(B.join(''));
-    return { q: `${a} − ${b} = ?`, a: a - b, hint: 'Пишем столбиком: вычитаем поразрядно. Здесь занимать не придётся.', sol: `${a} − ${b} = ${a - b}` }; }
+    return { q: `${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−', hint: 'Пишем столбиком: вычитаем поразрядно. Здесь занимать не придётся.', sol: `${a} − ${b} = ${a - b}` }; }
   if (Math.random() < 0.5) { const a = R(20000, 99999), b = R(1000, 99999 - a);
-    return { q: `${a} + ${b} = ?`, a: a + b, hint: 'Разряд под разрядом; помни о переходе через десяток.', sol: `${a} + ${b} = ${a + b}` }; }
+    return { q: `${a} + ${b} = ?`, a: a + b, aCol: String(a), bCol: String(b), op: '+', hint: 'Разряд под разрядом; помни о переходе через десяток.', sol: `${a} + ${b} = ${a + b}` }; }
   const a = R(11000, 99999), b = R(1000, a - 1);
-  return { q: `${a} − ${b} = ?`, a: a - b, hint: 'Разряд под разрядом; при необходимости занимай десяток.', sol: `${a} − ${b} = ${a - b}` };
+  return { q: `${a} − ${b} = ?`, a: a - b, aCol: String(a), bCol: String(b), op: '−', hint: 'Разряд под разрядом; при необходимости занимай десяток.', sol: `${a} − ${b} = ${a - b}` };
 }
 
 function gMul3dig4(L) {
@@ -4702,6 +4728,353 @@ function geoIncircle(a, b, c) {
   s += gTxt((A[0] + B[0]) / 2 + 19, (A[1] + C[1]) / 2 + 11, c, 'middle', 'currentColor');
   return geoSvg(242, 144, s);
 }
+
+/* ===== интерактивный столбик с окошками (COLQ) ===== */
+const COLQ = (function () {
+  const NAMES = ['единиц', 'десятков', 'сотен', 'тысяч', 'десятков тысяч', 'сотен тысяч'];
+  const TOPS = { coladd2: 1, colsub2: 1, colmul3: 1, coldiv3: 1, coldivrem3: 1, coldiv4: 1, coldivrem4: 1, colbig4: 1 };
+  let st = null, doneCb = null;
+  let hintsOn = (function () { try { return localStorage.getItem('colHints') !== '0'; } catch (e) { return true; } })();
+  function opParts(o) {
+    const B = String(o.b);
+    if (o.op === '×' && B.length > 1) {
+      const b1 = +B[B.length - 1], b2 = +B[0];
+      return [
+        { d: String(Number(o.a) * b1), off: 0, mulBy: b1, hint: 'Сначала умножь на ' + b1 + ' — это единицы множителя.' },
+        { d: String(Number(o.a) * b2), off: 1, mulBy: b2, hint: 'Теперь умножь на ' + b2 + ' — это десятки. Строка сдвинута на разряд влево.' },
+        { d: String(Number(o.a) * Number(o.b)), off: 0, isSum: true, hint: 'Сложи две строки — как в обычном столбике сложения.' }
+      ];
+    }
+    if (o.op === '×') return [{ d: String(Number(o.a) * Number(o.b)), off: 0, mulBy: Number(o.b), hint: 'Умножай по разрядам справа налево.' }];
+    const r = o.op === '+' ? Number(o.a) + Number(o.b) : Number(o.a) - Number(o.b);
+    return [{ d: String(r), off: 0 }];
+  }
+  function colHtml(o) {
+    const A = String(o.a), B = String(o.b);
+    const parts = opParts(o);
+    const last = parts[parts.length - 1];
+    const width = Math.max(A.length, B.length, last.d.length + last.off);
+    const total = width + 1;
+    st = { o, parts, total, i: 0, done: false, order: [] };
+    const hasCarryInPart = (pi) => {
+      const part = parts[pi];
+      if (o.op === '+' || o.op === '−') {
+        const A2 = String(o.a).padStart(total - 1, '0'), B2 = String(o.b).padStart(total - 1, '0');
+        let x = 0;
+        for (let r = total - 2; r >= 0; r--) {
+          if (o.op === '+') { const t = +A2[r] + +B2[r] + x; x = t >= 10 ? 1 : 0; }
+          else { x = (+A2[r] - x < +B2[r]) ? 1 : 0; }
+          if (x) return true;
+        }
+        return false;
+      }
+      if (part.isSum) {
+        const d1 = String(parts[0].d), d2 = String(parts[1].d);
+        let x = 0;
+        for (let r = total - 2; r >= 0; r--) {
+          const v1 = +((d1.padStart(total - 1, '0')[r]) || 0);
+          const w = r - 1;
+          const v2 = (w >= 0 && w < d2.length) ? +d2[d2.length - 1 - w] : 0;
+          x = (v1 + v2 + x) >= 10 ? 1 : 0;
+          if (x) return true;
+        }
+        return false;
+      }
+      if (part.mulBy !== undefined) {
+        const A2 = String(o.a);
+        let x = 0;
+        for (let cc = total - 1; cc >= 1; cc--) {
+          const di = part.d.length - 1 - ((total - 1 - cc) - part.off);
+          const ai = A2.length - part.d.length + di;
+          if (di < 0 || ai < 0 || ai >= A2.length) break;
+          x = Math.floor((+A2[ai]) * part.mulBy + x) / 10;
+          if (x >= 1) return true;
+        }
+        return false;
+      }
+      return false;
+    };
+    const carryRow = (pi) => '<div class="crow">' + Array.from({ length: total }, (_, c) =>
+      '<div class="cell" style="height:14px"><span class="carr" id="car' + pi + '_' + c + '"></span></div>').join('') + '</div>';
+    const rowCells = (cells) => '<div class="crow">' + cells.map(c => '<div class="cell' + (c.cls ? ' ' + c.cls : '') + '">' + (c.html || '') + '</div>').join('') + '</div>';
+    let ord = 0;
+    const inpEl = (pi, c, d) => '<input class="cellin" id="in' + pi + '_' + c + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + d + '" data-pi="' + pi + '" data-c="' + c + '" data-kind="p" data-ord="' + (ord++) + '">';
+    const aCells = Array.from({ length: total }, (_, c) => ({ html: c === 0 ? '' : (c >= total - A.length ? A[c - (total - A.length)] : '') }));
+    let rows = (hasCarryInPart(0) ? carryRow(0) : '') + rowCells(aCells);
+    const opCol = total - B.length - 1;
+    const bCells = Array.from({ length: total }, (_, c) => {
+      if (c === opCol) return { html: o.op, cls: 'op' };
+      if (c > opCol) return { html: B[c - opCol - 1] };
+      return {};
+    });
+    rows += rowCells(bCells);
+    rows += '<div class="bar"></div>';
+    parts.forEach((part, pi) => {
+      if (pi > 0 && hasCarryInPart(pi)) rows += carryRow(pi);
+      const plusCol = pi > 0 && !part.isSum ? 0 : -1;
+      const cells = Array.from({ length: total }, (_, c) => {
+        if (c === plusCol) return { html: '+', cls: 'op' };
+        const dIdx = (total - 1 - c) - part.off;
+        if (part.off === 1 && c === total - 1) return { html: '' };
+        if (dIdx < 0) return { html: '' };
+        const di = part.d.length - 1 - dIdx;
+        if (di < 0) return { html: '' };
+        return { html: inpEl(pi, c, part.d[di]) };
+      });
+      rows += rowCells(cells);
+      if (parts.length > 1 && pi === parts.length - 2) rows += '<div class="bar"></div>';
+    });
+    const startTxt = hintsOn ? (parts.length > 1 ? parts[0].hint + ' Работай справа налево.' : 'Начни с <b>единиц</b> — правая клетка.') : '';
+    return '<div class="colgrid">' + rows + '</div>' +
+      '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
+      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Подсказки: вкл' : 'Подсказки: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>';
+  }
+  function buildDivSteps(o) {
+    const d = Number(o.b), s = String(o.a);
+    let len = 1; while (Number(s.slice(0, len)) < d) len++;
+    let cur = Number(s.slice(0, len)), idx = len, p0 = 0;
+    const steps = [];
+    while (true) {
+      const q = Math.floor(cur / d), prod = d * q, rem = cur - prod;
+      steps.push({ p0, chunk: String(cur), q, prod, rem });
+      if (idx >= s.length) break;
+      steps[steps.length - 1].bring = +s[idx];
+      p0 = idx - String(rem).length;
+      cur = rem * 10 + Number(s[idx]);
+      idx++;
+    }
+    return steps;
+  }
+  function divHtml(o) {
+    const d = Number(o.b), s = String(o.a);
+    const steps = buildDivSteps(o);
+    const nA = s.length;
+    const qDigits = steps.map(x => x.q);
+    st = { o, steps, i: 0, done: false, order: [] };
+    let ord = 0;
+    const cellEl = (kind, pi, ci, digit) => '<div class="cell"><input class="cellin" id="in' + pi + '_' + ci + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + digit + '" data-pi="' + pi + '" data-c="' + ci + '" data-kind="' + kind + '" data-ord="' + (ord++) + '"></div>';
+    const blankEl = '<div class="cell" style="background:transparent;border-color:transparent;box-shadow:none"></div>';
+    const rows = [];
+    rows.push('<div class="crow">' + s.split('').map(ch => '<div class="cell">' + ch + '</div>').join('') + '</div>');
+    steps.forEach((stp, si) => {
+      const prod = String(stp.prod), lenChunk = stp.chunk.length;
+      const rightCol = stp.p0 + lenChunk - 1;
+      let cells = '';
+      for (let c = 0; c < nA; c++) {
+        const di = rightCol - c;
+        if (di < 0 || di >= prod.length) cells += blankEl;
+        else cells += cellEl('prod', si * 2, c, prod[prod.length - 1 - di]);
+      }
+      rows.push('<div class="crow">' + cells + '</div>');
+      rows.push('<div class="bar r2"></div>');
+      const isLast = si === steps.length - 1;
+      const remS = String(stp.rem);
+      cells = '';
+      for (let c = 0; c < nA; c++) {
+        if (!isLast && c === stp.p0 + lenChunk) { cells += cellEl('bring', si * 2 + 1, c, String(stp.bring)); continue; }
+        const di = stp.p0 + lenChunk - 1 - c;
+        if (di < 0 || di >= remS.length) cells += blankEl;
+        else cells += cellEl('rem', si * 2 + 1, c, remS[remS.length - 1 - di]);
+      }
+      rows.push('<div class="crow">' + cells + '</div>');
+    });
+    const qCells = qDigits.map((q, i) => '<div class="cell"><input class="cellin qin" id="qin' + i + '" inputmode="numeric" maxlength="1" autocomplete="off" data-d="' + q + '" data-c="' + i + '" data-kind="q" data-ord="' + (ord++) + '"></div>').join('');
+    const startTxt = hintsOn ? 'Начни с первой цифры частного: сколько раз по ' + d + ' помещается в ' + steps[0].chunk + '?' : '';
+    return '<div class="divwrap">' +
+      '<div class="colgrid">' + rows.join('') + '</div>' +
+      '<div class="dvert"></div>' +
+      '<div class="dright"><div class="ddiv">' + d + '</div><div class="bar"></div><div class="crow qrow">' + qCells + '</div></div>' +
+      '</div>' +
+      '<div class="tutor" id="colqtutor">' + startTxt + '</div>' +
+      '<div class="colbtns"><button class="btn btn-ghost colqmini" id="colqtgl" type="button">' + (hintsOn ? 'Подсказки: вкл' : 'Подсказки: выкл') + '</button><button class="btn btn-ghost colqmini" id="colqsol" type="button">Показать решение</button></div>';
+  }
+  function toast(t) { const el = $('colqtutor'); if (el) el.innerHTML = t; }
+  function paintCur() {
+    document.querySelectorAll('#qsvg .cellin').forEach(x => x.classList.remove('cur'));
+    if (st && !st.done && st.order[st.i]) st.order[st.i].classList.add('cur');
+  }
+  function focusFirst() { if (st && st.order[0]) st.order[0].focus(); paintCur(); }
+  function moveFocusTo(i) { if (st && i < st.order.length) st.order[i].focus(); paintCur(); }
+  function beepOk() { try { beep(660, 0.05, 0, 'sine', 0.05); } catch (e) {} }
+  function beepBad() { try { beep(190, 0.13, 0, 'sine', 0.07); } catch (e) {} }
+  function onDigit(inp) {
+    if (!st) return;
+    if (st.done) { inp.value = ''; return; }
+    if (inp !== st.order[st.i]) { inp.value = ''; return; }
+    const want = +inp.dataset.d, got = inp.value.replace(/\D/g, '');
+    inp.value = got;
+    if (got === '') { inp.classList.remove('ok', 'bad'); return; }
+    const pi = +inp.dataset.pi, c = +inp.dataset.c;
+    if (+got === want) {
+      inp.classList.remove('bad'); inp.classList.add('ok');
+      beepOk();
+      markCarry(pi, c);
+      st.i++;
+      if (st.i >= st.order.length) { st.done = true; if (doneCb) doneCb(); return; }
+      const next = st.order[st.i];
+      if (next.dataset.pi !== String(pi)) toast(st.parts[+next.dataset.pi].hint);
+      moveFocusTo(st.i);
+      narrative();
+    } else {
+      inp.classList.remove('ok'); inp.classList.add('bad');
+      beepBad();
+      if (hintsOn) explain(pi, c);
+    }
+  }
+  function explain(pi, c) {
+    const o = st.o, part = st.parts[pi], total = st.total;
+    const A = String(o.a), B = String(o.b);
+    const digAt = (str, k) => +(str.padStart(total - 1, '0')[total - 2 - k] || 0);
+    if (o.op === '+') {
+      const k = total - 1 - c;
+      toast('Разряд <b>' + NAMES[k] + '</b>: ' + digAt(A, k) + ' + ' + digAt(B, k) + ' — сколько получится? Если больше 9, запиши последнюю цифру, а десяток запомни.');
+    } else if (o.op === '−') {
+      const k = total - 1 - c;
+      let bor = 0;
+      for (let r = total - 2; r >= c; r--) { if (+A.padStart(total - 1, '0')[r] - bor < +B.padStart(total - 1, '0')[r]) bor = 1; else bor = 0; }
+      const eff = digAt(A, k) - bor;
+      if (bor) toast('Разряд <b>' + NAMES[k] + '</b>. Здесь уже заняли десяток: осталось ' + eff + '. Если из ' + eff + ' не вычесть ' + digAt(B, k) + ' — займи ещё у соседа слева.');
+      else toast('Разряд <b>' + NAMES[k] + '</b>. Если из ' + digAt(A, k) + ' не вычесть ' + digAt(B, k) + ' — займи десяток у соседа слева.');
+    } else if (part.isSum) {
+      const k = total - 1 - c;
+      const x1 = digAt(st.parts[0].d, k);
+      const x2 = k >= 1 ? digAt(st.parts[1].d, k - 1) : 0;
+      toast('Разряд <b>' + NAMES[k] + '</b>: складываем ' + x1 + ' и ' + x2 + (x2 ? '' : ' (во второй строке пусто — считаем как 0)') + '.');
+    } else {
+      const di = part.d.length - 1 - ((total - 1 - c) - part.off);
+      const ai = A.length - part.d.length + di;
+      const raw = (di >= 0 && ai >= 0 && ai < A.length) ? A[ai] : null;
+      const aDigit = raw === null ? null : +raw;
+      if (aDigit !== null) {
+        const full = aDigit * part.mulBy;
+        toast(part.mulBy + ' × ' + aDigit + ' = ' + full + (full > 9 ? '. Пиши последнюю цифру, а ' + Math.floor(full / 10) + ' запомни — она уйдёт в перенос.' : '.'));
+      } else if (di === 0) toast('Этот разряд берётся из переноса: здесь цифра ' + part.d[0] + ' — посмотри на разряд над столбцом слева.');
+      else toast(part.hint);
+    }
+  }
+  function markCarry(pi, c) {
+    const o = st.o, part = st.parts[pi], total = st.total;
+    const nextCol = c - 1;
+    if (nextCol < 1) return;
+    const el = $('car' + pi + '_' + nextCol);
+    if (!el) return;
+    let show = null;
+    if (o.op === '+') {
+      const A = String(o.a).padStart(total - 1, '0'), B = String(o.b).padStart(total - 1, '0');
+      let car = 0;
+      for (let r = total - 2; r >= c - 1; r--) { const t = +A[r] + +B[r] + car; car = t >= 10 ? 1 : 0; }
+      if (car) show = '1';
+    } else if (o.op === '−') {
+      const A = String(o.a).padStart(total - 1, '0'), B = String(o.b).padStart(total - 1, '0');
+      let bor = 0;
+      for (let r = total - 2; r >= c - 1; r--) { if (+A[r] - bor < +B[r]) bor = 1; else bor = 0; }
+      if (bor) show = '·1';
+    } else if (part.isSum) {
+      const d1 = String(st.parts[0].d), d2 = String(st.parts[1].d);
+      let car = 0;
+      for (let r = total - 2; r >= c - 1; r--) {
+        const v1 = +((d1.padStart(total - 1, '0')[r]) || 0);
+        const w = r - 1;
+        const v2 = (w >= 0 && w < d2.length) ? +d2[d2.length - 1 - w] : 0;
+        const t = v1 + v2 + car; car = t >= 10 ? 1 : 0;
+      }
+      if (car) show = '1';
+    } else if (part.mulBy !== undefined) {
+      const A = String(o.a);
+      const leftA = total - A.length;
+      if (nextCol < leftA) return;
+      let car = 0;
+      for (let cc = total - 1; cc >= c; cc--) {
+        const di = part.d.length - 1 - ((total - 1 - cc) - part.off);
+        const ai = A.length - part.d.length + di;
+        if (di < 0 || ai < 0 || ai >= A.length) break;
+        const t = (+A[ai]) * part.mulBy + car;
+        car = Math.floor(t / 10);
+      }
+      if (car) show = String(car);
+    }
+    if (show) { el.textContent = show; el.classList.add('show'); }
+  }
+  function onDigitDiv(inp) {
+    if (!st) return;
+    if (st.done) { inp.value = ''; return; }
+    if (inp !== st.order[st.i]) { inp.value = ''; return; }
+    const want = +inp.dataset.d, got = inp.value.replace(/\D/g, '');
+    inp.value = got;
+    if (got === '') { inp.classList.remove('ok', 'bad'); return; }
+    if (+got === want) {
+      inp.classList.remove('bad'); inp.classList.add('ok');
+      beepOk();
+      st.i++;
+      if (st.i >= st.order.length) { st.done = true; if (doneCb) doneCb(); return; }
+      moveFocusTo(st.i);
+      narrative();
+    } else {
+      inp.classList.remove('ok'); inp.classList.add('bad');
+      beepBad();
+      if (hintsOn) explainDiv(inp);
+    }
+  }
+  function explainDiv(inp) {
+    const d = Number(st.o.b), kind = inp.dataset.kind, si = +inp.dataset.pi >> 1, stp = st.steps[si];
+    if (kind === 'q') { if (stp.q === 0) toast('В ' + stp.chunk + ' по ' + d + ' не помещается ни разу — пиши в частном 0.'); else toast('Сколько раз по ' + d + ' помещается в ' + stp.chunk + '? Подбирай: ' + d + ' × ' + (stp.q - 1) + ' = ' + d * (stp.q - 1) + ', а ' + d + ' × ' + (stp.q + 1) + ' = ' + d * (stp.q + 1) + '.'); }
+    else if (kind === 'prod') toast('Умножай: ' + d + ' × ' + stp.q + ' = ' + stp.prod + '. Пиши по разрядам под ' + stp.chunk + '.');
+    else if (kind === 'bring') toast('Сносим следующую цифру делимого: ' + stp.bring + '. Приписываем справа к остатку ' + stp.rem + ' — получится ' + stp.rem + '' + stp.bring + '.');
+    else toast('Вычитай: ' + stp.chunk + ' − ' + stp.prod + ' = ' + stp.rem + '.');
+  }
+  function toggleHints() {
+    hintsOn = !hintsOn;
+    try { localStorage.setItem('colHints', hintsOn ? '1' : '0'); } catch (e) {}
+    const tg = $('colqtgl'); if (tg) tg.textContent = hintsOn ? 'Подсказки: вкл' : 'Подсказки: выкл';
+    if (st && !st.done) narrative(); else toast('');
+  }
+  function narrative() {
+    if (!hintsOn || !st || st.done) return;
+    const inp = st.order[st.i];
+    if (!inp) return;
+    const kind = inp.dataset.kind;
+    const o = st.o;
+    if (o.op === ':') {
+      const d = Number(o.b), stp = st.steps[+inp.dataset.pi >> 1], last = (+inp.dataset.pi >> 1) === st.steps.length - 1;
+      if (kind === 'q') { const qst = st.steps[+inp.dataset.c]; toast('Шаг ' + (+inp.dataset.c + 1) + '. Сколько раз по ' + d + ' помещается в ' + qst.chunk + '?'); }
+      else if (kind === 'prod') toast('Возьмём по ' + stp.q + ': ' + d + ' × ' + stp.q + ' = ' + stp.prod + ' — записываем под ' + stp.chunk + '.');
+      else if (kind === 'bring') toast('Сносим следующую цифру делимого — ' + stp.bring + '.');
+      else toast('Вычтем из ' + stp.chunk + ' число ' + stp.prod + ': получится ' + stp.rem + '.' + (last ? ' Готово!' : ' Дальше сносим цифру ' + stp.bring + '.'));
+    } else if (o.op === '×') {
+      const part = st.parts[+inp.dataset.pi];
+      if (part.isSum) {
+        const p2s = st.parts[1].d + '0'.repeat(st.parts[1].off);
+        toast('Теперь складываем: ' + st.parts[0].d + ' + ' + p2s + ' = ' + part.d + ' — по разрядам, не забудь переносы.');
+      } else toast('Возьмём по ' + part.mulBy + ': ' + Number(o.a) + ' × ' + part.mulBy + ' = ' + part.d + ' — записываем по разрядам справа налево.');
+    } else {
+      const total = st.total, k = total - 1 - (+inp.dataset.c);
+      const A = String(o.a), B = String(o.b);
+      const digAt = (str, kk) => +(str.padStart(total - 1, '0')[total - 2 - kk] || 0);
+      if (k >= 0 && k < NAMES.length) toast('Разряд <b>' + NAMES[k] + '</b>: ' + digAt(A, k) + (o.op === '+' ? ' + ' : ' − ') + digAt(B, k) + ' — сколько получится?' + (o.op === '−' ? ' Если не вычитается — займи десяток у соседа слева.' : ' Если больше 9 — запиши последнюю цифру, а десяток запомни.'));
+    }
+  }
+  function showSol() {
+    if (!st || st.done) return;
+    st.order.forEach(inp => { inp.value = inp.dataset.d; inp.classList.remove('bad', 'cur'); inp.classList.add('ok'); });
+    if (st.o.op !== ':') { for (let pi = 0; pi < st.parts.length; pi++) for (let c = st.total - 1; c >= 1; c--) markCarry(pi, c); }
+    st.done = true;
+    if (doneCb) doneCb();
+  }
+  function mount(curApp) {
+    doneCb = () => { try { submit(String(curApp.a)); } catch (e) {} };
+    const root = document.getElementById('qsvg');
+    const inputs = Array.from(root.querySelectorAll('.cellin')).sort((x, y) => (+x.dataset.ord || 0) - (+y.dataset.ord || 0));
+    st.order = inputs;
+    st.i = 0; st.done = false;
+    inputs.forEach(inp => inp.addEventListener('input', () => (st.o.op === ':' ? onDigitDiv(inp) : onDigit(inp))));
+    const tg = $('colqtgl'); if (tg) tg.onclick = toggleHints;
+    const sol = $('colqsol'); if (sol) sol.onclick = showSol;
+    paintCur();
+    if (hintsOn) narrative();
+  }
+  return { TOP: TOPS, colHtml, divHtml, mount, focusFirst };
+})();
+
 const SVGFUN = {
   wclock2: c => {
     const m = c.q.match(/\u043f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u044e\u0442 (\d+):(\d+)/) || c.q.match(/\u043d\u0430\u0447\u0430\u043b\u0441\u044f \u0432 (\d+):(\d+)/);
@@ -4814,13 +5187,14 @@ const SVGFUN = {
     const a = c.q.match(/(\d+) \u0441\u043c/);
     return (m && a) ? scaleSvg(Number(a[1]), Number(m[1])) : null;
   },
-  coladd2: c => colSvg(c.aCol, c.bCol, '+'),
-  colsub2: c => colSvg(c.aCol, c.bCol, '−'),
-  colmul3: c => colSvg(c.aCol, c.bCol, '×'),
-  coldiv3: c => colDivSvg(c.aCol, c.bCol),
-  coldivrem3: c => colDivSvg(c.aCol, c.bCol),
-  coldiv4: c => colDivSvg(c.aCol, c.bCol),
-  coldivrem4: c => colDivSvg(c.aCol, c.bCol),
+  coladd2: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '+' }),
+  colsub2: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '−' }),
+  colmul3: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: '×' }),
+  coldiv3: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
+  coldivrem3: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
+  coldiv4: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
+  coldivrem4: c => COLQ.divHtml({ a: c.aCol, b: c.bCol, op: ':' }),
+  colbig4: c => COLQ.colHtml({ a: c.aCol, b: c.bCol, op: c.op }),
   wlen1: c => svgLen(c),
   wadd1: c => svgWas(c),
   wcmp1: c => svgCmp(c),
@@ -12078,6 +12452,7 @@ function nextQuestion() {
   const qce = $('qcard'); if (qce) { qce.classList.remove('qenter'); void qce.offsetWidth; qce.classList.add('qenter'); }
   const qsvg = $('qsvg');
   if (cur.svg) { qsvg.innerHTML = cur.svg; qsvg.hidden = false; } else { qsvg.innerHTML = ''; qsvg.hidden = true; }
+  if (cur.svg && COLQ.TOP[curTid]) { try { COLQ.mount(cur); } catch (eCq) {} }
   const fp = $('fracpick');
   if (fp) {
     let ft = null;
@@ -12111,6 +12486,8 @@ function nextQuestion() {
   $('answer').value = '';
   $('answer').disabled = false;
   try { $('answer').classList.remove('ansok', 'ansbad'); } catch (eA2) {}
+  const arowCq = $('answer').closest('.answer-row');
+  if (arowCq) arowCq.hidden = !!COLQ.TOP[curTid];
   const fracHint = (typeof cur.a === 'string' && cur.a.indexOf('/') >= 0) || cur.q.indexOf('(ответ') >= 0;
   $('anshint').hidden = !fracHint;
   if (fracHint) $('anshint').textContent = (typeof cur.a === 'string' && fracDec(cur.a) !== null)
@@ -12142,11 +12519,11 @@ function nextQuestion() {
   } else mcb.hidden = true;
   $('feedback').textContent = ''; $('feedback').className = 'feedback';
   $('hintbox').hidden = true; $('solution').hidden = true; $('exbox').hidden = true;
-  $('btnCheck').hidden = false; $('btnNext').hidden = true; $('btnSkip').hidden = false; $('btnHint').hidden = false;
+  $('btnCheck').hidden = !!COLQ.TOP[curTid]; $('btnNext').hidden = true; $('btnSkip').hidden = false; $('btnHint').hidden = false;
   $('btnNext').textContent = 'Дальше';
   paintStreak(); $('stOk').textContent = okCount; popEl($('stOk')); $('stTotal').textContent = 10;
   if (qNum === 1) newDots();
-  $('answer').focus();
+  if (COLQ.TOP[curTid] && cur.svg) { try { COLQ.focusFirst(); } catch (eFq) {} } else $('answer').focus();
   startTimer();
 }
 
@@ -12705,6 +13082,7 @@ setSndBtn();
    а ответ — целое число 0..200, показать 4 кнопки-варианта. */
 function autoChoices(cur, tp) {
   if (typeof cur.check === 'function') return null;
+  if (COLQ.TOP[curTid]) return null;
   try { if (tp && FRACTAP[tp.id] && FRACTAP[tp.id](cur)) return null; } catch (e0) {}
   const na = Number(String(cur.a).trim().replace(',', '.'));
   if (!isFinite(na) || !Number.isInteger(na) || na < 0 || na > 200) return null;
